@@ -1,0 +1,101 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% 							SETTINGS 							%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[12pt]{article}
+
+\usepackage{
+	amsmath,
+	amssymb,
+	geometry
+}
+
+\geometry{margin=1in}
+
+\author{Álvaro Fernández Barrero and Vicente Gabriel Piñar Ojeda}
+\title{Abstract algebra}
+\date{18-09-2026}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% 							DOCUMENT 							%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+	\maketitle
+	
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	% 							MONOID 							%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	
+	% Author: Álvaro Fernández Barrero
+	% Date: 2026-12-11
+	\section{Monoids}
+	
+	A monoid $(\mathcal{M}, \ast)$ is defined as set $\mathcal{M}$ with a binary operator $\ast : \mathcal{M} \times \mathcal{M} \to \mathcal{M}$ that satisfies:
+	
+	\begin{itemize}
+		\item Associativity: $(m_1 \ast m_2) \ast m_3 = m_1 \ast (m_2 \ast m_3); \quad m_1, m_2, m_3 \in \mathcal{M}$
+		\item Existence of the neutral element: $\exists m_e \in \mathcal{M} : \forall m \in \mathcal{M}, m \ast m_e = m_e \ast m = m$
+	\end{itemize}
+	
+	% Author: Álvaro Fernández Barrero
+	% Date: 2026-12-11
+	\subsection{Abelian monoids}
+	
+	An abelian or commutative monoid is a monoid $(\mathcal{M}, \ast)$ which additionally satisfies:
+	
+	\begin{itemize}
+		\item Commutativity: $\forall m_1, m_1 \in \mathcal{M}, m_1 \ast m_2 = m_2 \ast m_1$
+	\end{itemize}
+	
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	% 							GROUP 							%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	
+	% Author: Álvaro Fernández Barrero
+	% Date: 2026-12-11
+	\section{Groups}
+	
+	A group $(G, \ast)$ is a monoid that obeys the following additional condition:
+	
+	\begin{itemize}
+		\item Inverse: $\forall g \in G, \exists g^{-1} : g \ast g^{-1} = g^{-1} \ast g = g_e$
+	\end{itemize}
+	
+	Where $g_e$ is the neutral element of the group.
+	
+	% Author: Álvaro Fernández Barrero
+	% Date: 2026-12-11
+	\subsection{Abelian groups}
+	
+	An abelian or commutative group is a group $(G, \ast)$ which also satisfies:
+	
+	\begin{itemize}
+		\item Commutativity: $\forall g_1, g_2 \in G, g_1 \ast g_2 = g_2 \ast g_1$
+	\end{itemize}
+	
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	% 							RING 							%
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	
+	% Author: Álvaro Fernández Barrero
+	% Date: 2026-12-11
+	\section{Rings}
+	
+	A ring $(R, \ast, \cdot)$ is defined as a set $R$ with two binary operations $\ast : R \times R \to R$, $\cdot : R \times R \to R$ where:
+	
+	\begin{itemize}
+		\item $(R, \ast)$ is an abelian group.
+		\item $(R, \cdot)$ is a monoid.
+		\item $\cdot$ is distributive with respect to $\ast$. $\forall r_1, r_2, r_3 \in R$:
+		\subitem $(r_1 \ast r_2) \cdot r_3 = (r_1 \cdot r_3) \ast (r_2 \cdot r_3)$
+		\subitem $r_1 \cdot (r_2 \ast r_3) = (r_1 \cdot r_2) \ast (r_1 \cdot r_3)$
+	\end{itemize}
+	
+	% Author: Álvaro Fernández Barrero
+	% Date: 2026-12-11
+	\section{Abelian rings}
+	
+	An abelian or commutative ring $(R, \ast, \cdot)$ is a ring that satisfies that $(R, \cdot)$ is an abelian monoid.
+	
+\end{document}
