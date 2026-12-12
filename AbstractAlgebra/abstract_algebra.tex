@@ -7,14 +7,21 @@
 \usepackage{
 	amsmath,
 	amssymb,
-	geometry
+	geometry,
+	fancyhdr
 }
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\leftmark}
+\fancyfoot[C]{\thepage}
 
 \geometry{margin=1in}
 
+
 \author{Álvaro Fernández Barrero and Vicente Gabriel Piñar Ojeda}
 \title{Abstract algebra}
-\date{18-09-2026}
+\date{2026-12-11}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % 							DOCUMENT 							%
@@ -31,7 +38,7 @@
 	% Date: 2026-12-11
 	\section{Monoids}
 	
-	A monoid $(\mathcal{M}, \ast)$ is defined as set $\mathcal{M}$ with a binary operator $\ast : \mathcal{M} \times \mathcal{M} \to \mathcal{M}$ that satisfies:
+	A monoid $(\mathcal{M}, \ast)$ is defined as non-empty set $\mathcal{M}$ with a binary operator $\ast : \mathcal{M} \times \mathcal{M} \to \mathcal{M}$ that satisfies:
 	
 	\begin{itemize}
 		\item Associativity: $(m_1 \ast m_2) \ast m_3 = m_1 \ast (m_2 \ast m_3); \quad m_1, m_2, m_3 \in \mathcal{M}$
@@ -45,7 +52,7 @@
 	An abelian or commutative monoid is a monoid $(\mathcal{M}, \ast)$ which additionally satisfies:
 	
 	\begin{itemize}
-		\item Commutativity: $\forall m_1, m_1 \in \mathcal{M}, m_1 \ast m_2 = m_2 \ast m_1$
+		\item Commutativity: $\forall m_1, m_2 \in \mathcal{M}, m_1 \ast m_2 = m_2 \ast m_1$
 	\end{itemize}
 	
 	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -82,7 +89,7 @@
 	% Date: 2026-12-11
 	\section{Rings}
 	
-	A ring $(R, \ast, \cdot)$ is defined as a set $R$ with two binary operations $\ast : R \times R \to R$, $\cdot : R \times R \to R$ where:
+	A ring $(R, \ast, \cdot)$ is defined as a non-empty set $R$ with two binary operations $\ast : R \times R \to R$, $\cdot : R \times R \to R$ where:
 	
 	\begin{itemize}
 		\item $(R, \ast)$ is an abelian group.
@@ -94,7 +101,7 @@
 	
 	% Author: Álvaro Fernández Barrero
 	% Date: 2026-12-11
-	\section{Abelian rings}
+	\subsection{Abelian rings}
 	
 	An abelian or commutative ring $(R, \ast, \cdot)$ is a ring that satisfies that $(R, \cdot)$ is an abelian monoid.
 	
