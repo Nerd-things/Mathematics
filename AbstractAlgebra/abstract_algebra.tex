@@ -41,8 +41,9 @@
 	A monoid $(\mathcal{M}, \ast)$ is defined as non-empty set $\mathcal{M}$ with a binary operator $\ast : \mathcal{M} \times \mathcal{M} \to \mathcal{M}$ that satisfies:
 	
 	\begin{itemize}
+		\item Closure: $\forall m_1, m_2 \in \mathcal{M}, m_1 \ast m_2 \in \mathcal{M}$
 		\item Associativity: $(m_1 \ast m_2) \ast m_3 = m_1 \ast (m_2 \ast m_3); \quad m_1, m_2, m_3 \in \mathcal{M}$
-		\item Existence of the neutral element: $\exists m_e \in \mathcal{M} : \forall m \in \mathcal{M}, m \ast m_e = m_e \ast m = m$
+		\item Existence of identity: $\exists m_e \in \mathcal{M} : \forall m \in \mathcal{M}, m \ast m_e = m_e \ast m = m$
 	\end{itemize}
 	
 	% Author: Álvaro Fernández Barrero
@@ -54,6 +55,80 @@
 	\begin{itemize}
 		\item Commutativity: $\forall m_1, m_2 \in \mathcal{M}, m_1 \ast m_2 = m_2 \ast m_1$
 	\end{itemize}
+	
+	% Author: Álvaro Fernández Barrero
+	% Date: 2026-12-12
+	\subsection{Identity uniqueness}
+	
+	let $m_e, m_e' \in \mathcal{M}$ be two neuter elements (identities) of the monoid $(\mathcal{M}, \ast)$. Then:
+	
+	\[
+		m_e = m_e \ast m_e' = m_e' \implies m_e = m_e'
+	\]
+	
+	Therefore, we can ensure that there exist only a single identity in a monoid: there cannot be more.
+	
+	% Author: Álvaro Fernández Barrero
+	% Date: 2026-12-12
+	\subsection{Inverse uniqueness}
+	
+	Let $m_1^{-1}, m_2^{-1} \in \mathcal{M}$ be inverses of the element $m \in \mathcal{M}$ and $m_e \in \mathcal{M}$ be the identity in the monoid $(\mathcal{M}, \ast)$. Thus:
+	
+	\[
+		m_1^{-1}
+		= m_1^{-1} \ast m_e
+		= m_1^{-1} \ast (m \ast m_2^{-1})
+		= (m_1^{-1} \ast m) \ast m_2^{-1}
+		= m_e \ast m_2^{-1}
+		= m_2^{-1}
+	\]
+	
+	Therefore, as $m_1^{-1} = m_2^{-1}$, there can only be a single inverse for any element $m$ in the monoid.
+	
+	% Author: Álvaro Fernández Barrero
+	% Date: 2026-12-12
+	\subsection{Cancelation law}
+	
+	Let $m_1, m_2, m_3 \in \mathcal{M}$ be two elements in the monoid  $(\mathcal{M}, \ast)$ where $m_1 \ast m_2 = m_1 \ast m_3$. by applying the operator $\ast$ both parts of the equiation by $m_1^{-1}$:
+	
+	
+	\[
+		\begin{aligned}
+			& m_1^{-1} \ast (m_1 \ast m_2) = m_1^{-1} \ast (m_1 \ast m_3)
+			\\
+			& (m_1^{-1} \ast m_1) \ast m_2 = (m_1^{-1} \ast m_1) \ast m_3
+			\\
+			& m_e \ast m_2 = m_e \ast m_3
+			\\
+			& m_2 = m_3
+		\end{aligned}
+	\]
+	
+	% Author: Álvaro Fernández Barrero
+	% Date: 2026-12-12
+	\subsection{The Socks-Shoes property}
+	
+	Let $m_1, m_2 \in \mathcal{M}$ be two elements in the monoid $(\mathcal{M}, \ast)$. Thus:
+	
+	\[
+		(m_1 \ast m_2) \ast (m_2^{-1} \ast m_1^{-1})
+		= m_1 \ast (m_2 \ast m_2^{-1}) \ast m_1^{-1}
+		= m_1 \ast m_e \ast m_1^{-1}
+		= m_1 \ast m_1^{-1}
+		= m_e
+	\]
+	
+	Hence:
+	
+	\[
+		\begin{aligned}
+		& (m_1 \ast m_2) \ast (m_2^{-1} \ast m_1^{-1})
+		= m_e
+		= (m_1 \ast m_2) \ast (m_1 \ast m_2)^{-1}
+		\\
+		& \implies m_2^{-1} \ast m_1^{-1} = (m_1 \ast m_2)^{-1}
+		\end{aligned}
+	\]
 	
 	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 	% 							GROUP 							%
@@ -89,20 +164,20 @@
 	% Date: 2026-12-11
 	\section{Rings}
 	
-	A ring $(R, \ast, \cdot)$ is defined as a non-empty set $R$ with two binary operations $\ast : R \times R \to R$, $\cdot : R \times R \to R$ where:
+	A ring $(R, \ast, \circ)$ is defined as a non-empty set $R$ with two binary operations $\ast : R \times R \to R$, $\circ : R \times R \to R$ where:
 	
 	\begin{itemize}
 		\item $(R, \ast)$ is an abelian group.
-		\item $(R, \cdot)$ is a monoid.
-		\item $\cdot$ is distributive with respect to $\ast$. $\forall r_1, r_2, r_3 \in R$:
-		\subitem $(r_1 \ast r_2) \cdot r_3 = (r_1 \cdot r_3) \ast (r_2 \cdot r_3)$
-		\subitem $r_1 \cdot (r_2 \ast r_3) = (r_1 \cdot r_2) \ast (r_1 \cdot r_3)$
+		\item $(R, \circ)$ is a monoid.
+		\item $\circ$ is distributive with respect to $\ast$. $\forall r_1, r_2, r_3 \in R$:
+		\subitem $(r_1 \ast r_2) \circ r_3 = (r_1 \circ r_3) \ast (r_2 \circ r_3)$
+		\subitem $r_1 \circ (r_2 \ast r_3) = (r_1 \circ r_2) \ast (r_1 \circ r_3)$
 	\end{itemize}
 	
 	% Author: Álvaro Fernández Barrero
 	% Date: 2026-12-11
 	\subsection{Abelian rings}
 	
-	An abelian or commutative ring $(R, \ast, \cdot)$ is a ring that satisfies that $(R, \cdot)$ is an abelian monoid.
+	An abelian or commutative ring $(R, \ast, \circ)$ is a ring that satisfies that $(R, \circ)$ is an abelian monoid.
 	
 \end{document}
