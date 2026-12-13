@@ -238,9 +238,9 @@
 	
 	Let $H \le \langle g \rangle$ and $h \in H \implies h \in \langle g \rangle \implies h = g^\mu, \mu \in \mathbb{Z}$. Furthermore, let's define another number as $\xi = \min\{n \in \mathbb{Z}^+ : g^n \in \langle g \rangle\}$.
 	
-	By the Euclid's division lemma, we can find three numbers $q, r \in \mathbb{Z}$ where $0 \leqslant r < \xi$ such that $\mu = \xi q + r \implies r = \mu - q \xi $. Hence:
+	By the Euclid's division lemma, we can find three numbers $q, r \in \mathbb{Z}$ where $0 \leqslant r < \xi$ such that $\mu = \xi q + r \implies r = \mu - \xi q$. Hence:
 	\[
-		g^r = g^{\mu - \xi q} = g^\xi \ast (g^q)^{-\mu} \in H
+		g^r = g^{\mu - \xi q} = g^\mu \ast (g^\xi)^{-q} \in H
 	\]
 	
 	By how we have defined $\xi$, r must be 0 and, therefore, $g^\mu = g^{\xi q} = (g^\xi)^q \in \langle g^\xi \rangle$.
