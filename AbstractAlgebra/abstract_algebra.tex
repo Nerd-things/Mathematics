@@ -4,6 +4,7 @@
 
 \documentclass[12pt]{article}
 
+\usepackage[skip=0pt, indent=0pt]{parskip}
 \usepackage{
 	amsmath,
 	amssymb,
@@ -17,7 +18,6 @@
 \fancyfoot[C]{\thepage}
 
 \geometry{margin=1in}
-
 
 \author{Álvaro Fernández Barrero and Vicente Gabriel Piñar Ojeda}
 \title{Abstract algebra}
@@ -86,11 +86,30 @@
 	Therefore, as $m_1^{-1} = m_2^{-1}$, there can only be a single inverse for any element $m$ in the monoid.
 	
 	% Author: Álvaro Fernández Barrero
+	% Date: 2026-12-13
+	\subsection{Inverse of an inverse}
+	
+	Let $m, m_e \in \mathcal{M}$ in the monoid $(\mathcal{M}, \ast)$ where $m_e$ is the identity. Therefore:
+	
+	\[
+		\begin{aligned}
+			& (m^{-1})^{-1} \ast m^{-1} = m_e
+			\\
+			& m \ast m^{-1} = m_e
+		\end{aligned}
+	\]
+	
+	Hence:
+	
+	\[
+		m = (m^{-1})^{-1}
+	\]
+	
+	% Author: Álvaro Fernández Barrero
 	% Date: 2026-12-12
 	\subsection{Cancelation law}
 	
 	Let $m_1, m_2, m_3 \in \mathcal{M}$ be two elements in the monoid  $(\mathcal{M}, \ast)$ where $m_1 \ast m_2 = m_1 \ast m_3$. by applying the operator $\ast$ both parts of the equiation by $m_1^{-1}$:
-	
 	
 	\[
 		\begin{aligned}
@@ -109,7 +128,6 @@
 	\subsection{The Socks-Shoes property}
 	
 	Let $m_1, m_2 \in \mathcal{M}$ be two elements in the monoid $(\mathcal{M}, \ast)$. Thus:
-	
 	\[
 		(m_1 \ast m_2) \ast (m_2^{-1} \ast m_1^{-1})
 		= m_1 \ast (m_2 \ast m_2^{-1}) \ast m_1^{-1}
@@ -134,6 +152,8 @@
 	% 							GROUP 							%
 	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 	
+	\newpage
+	
 	% Author: Álvaro Fernández Barrero
 	% Date: 2026-12-11
 	\section{Groups}
@@ -156,9 +176,82 @@
 		\item Commutativity: $\forall g_1, g_2 \in G, g_1 \ast g_2 = g_2 \ast g_1$
 	\end{itemize}
 	
+	% Author: Álvaro Fernández Barrero
+	% Date: 2026-12-12
+	\subsection{Subgroups}
+	
+	Let $(G, \ast)$ be a group and $H \subseteq G$ where $H \ne \varnothing$. If it happens that $(H, \ast)$ is a group under the same operation $\ast$, then $H$ is a subgroup of $G$ written as $H \le G$.
+	
+	There are two essential subgroups to any subgroup:
+	
+	\begin{itemize}
+		\item Trivial group: $(\{g_e\}, \ast) \le G$. Where $g_e$ is the group's identity.
+		\item The group itself: $G \le G$
+	\end{itemize}
+	
+	Furthermore, if $H \le G$, $h_e = g_e$ where $h_e$ is the identity of $H$ and $g_e$ is the identity of $G$.
+	
+	% Author: Álvaro Fernández Barrero
+	% Date: 2026-12-12
+	\subsubsection{Subgroups intersection}
+	
+	Let $(H_\mu, \ast) \le (G, \ast)$ where $\mu \in M \subseteq \mathbb{N}_0$ and $h_{\mu_1}, h_{\mu_2} \in \bigcap_{\mu \in M}H_\mu$. That means that $\forall H_\mu, h_{\mu_1}, h_{\mu_2} \in H_\mu$. As $H_\mu \le G$ and $h_{\mu_1} \ast h_{\mu_2}^{-1} \in H_\mu$, $\forall \mu \in M \implies h_{\mu_1} \ast h_{\mu_2}^{-1} \in \bigcap_{\mu \in M}H_\mu$. Therefore:
+	
+	\[
+		\bigcap_{\mu \in M}H_\mu \le G
+	\]
+	
+	% Author: Álvaro Fernández Barrero
+	% Date: 2026-12-12
+	\subsection{Cyclic groups}
+	
+	A cyclic group $(G, \ast)$ is a group that contains an element $g \in G$ such that: 
+	\[
+		G = \langle g \rangle = \{g^n : n \in \mathbb{Z}\}
+	\]
+	
+	% Author: Álvaro Fernández Barrero
+	% Date: 2026-12-12
+	\subsubsection{Cyclic subgroups}
+	
+	Let $g \in G$ be an element of the group $(G, \ast)$ and $g_1', g_2' \in \langle g \rangle$. We can trivially state that $g \in \langle g \rangle$ as well. These two elements can be written as $g_1' = g^\mu, g_2' = g^\nu, \mu,\nu \in \mathbb{Z}$. Hence:
+	\[
+		g_1' \ast g_2' = g^\mu \ast (g^\nu)^{-1} = g^\mu \ast g^{-\nu} = g^{\mu - \nu} \in \langle g \rangle
+	\]
+	
+	Therefore, $\langle g \rangle \le G$.
+	
+	% Author: Álvaro Fernández Barrero
+	% Date: 2026-12-12
+	\subsubsection{Abelian cyclic groups}
+	
+	Let $g^\mu, g^\nu \in \langle g \rangle, \mu,\nu \in \mathbb{Z}$. Hence:
+	\[
+		g^\mu \ast g^\nu = g^{\mu + \nu} = g^{\nu + \mu} = g^\nu \ast g^\mu
+	\]
+	
+	Therefore, any cyclic group is abelian.
+	
+	% Author: Álvaro Fernández Barrero
+	% Date: 2026-12-12
+	\subsubsection{Subgroups of cyclic groups are also cyclic}
+	
+	Let $H \le \langle g \rangle$ and $h \in H \implies h \in \langle g \rangle \implies h = g^\mu, \mu \in \mathbb{Z}$. Furthermore, let's define another number as $\xi = \min\{n \in \mathbb{Z}^+ : g^n \in \langle g \rangle\}$.
+	
+	By the Euclid's division lemma, we can find three numbers $q, r \in \mathbb{Z}$ where $0 \leqslant r < \xi$ such that $\mu = \xi q + r \implies r = \mu - q \xi $. Hence:
+	\[
+		g^r = g^{\mu - \xi q} = g^\xi \ast (g^q)^{-\mu} \in H
+	\]
+	
+	By how we have defined $\xi$, r must be 0 and, therefore, $g^\mu = g^{\xi q} = (g^\xi)^q \in \langle g^\xi \rangle$.
+	
+	Hence, $H = \langle g^\xi \rangle$ and, as $H$ is any arbitrary subgroup of $\langle g \rangle$, we can claim that any subgroup of a cyclic group is, indeed, another cyclic group.
+	
 	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 	% 							RING 							%
 	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	
+	\newpage
 	
 	% Author: Álvaro Fernández Barrero
 	% Date: 2026-12-11
