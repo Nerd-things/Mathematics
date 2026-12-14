@@ -1,0 +1,19 @@
+% Author: Álvaro Fernández Barrero
+% Date: 2026-12-11
+\section{Rings}
+
+A ring $(R, \ast, \circ)$ is defined as a non-empty set $R$ with two binary operations $\ast : R \times R \to R$, $\circ : R \times R \to R$ where:
+
+\begin{itemize}
+	\item $(R, \ast)$ is an abelian group.
+	\item $(R, \circ)$ is a monoid.
+	\item $\circ$ is distributive with respect to $\ast$. $\forall r_1, r_2, r_3 \in R$:
+	\subitem $(r_1 \ast r_2) \circ r_3 = (r_1 \circ r_3) \ast (r_2 \circ r_3)$
+	\subitem $r_1 \circ (r_2 \ast r_3) = (r_1 \circ r_2) \ast (r_1 \circ r_3)$
+\end{itemize}
+
+% Author: Álvaro Fernández Barrero
+% Date: 2026-12-11
+\subsection{Abelian rings}
+
+An abelian or commutative ring $(R, \ast, \circ)$ is a ring that satisfies that $(R, \circ)$ is an abelian monoid.
