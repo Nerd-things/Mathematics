@@ -1,0 +1,33 @@
+% Author: Álvaro Fernández Barrero
+% Date: 2026-12-11
+\section{Monoids}
+
+A monoid $(\mathcal{M}, \ast)$ is defined as non-empty set $\mathcal{M}$ with a binary operator $\ast : \mathcal{M} \times \mathcal{M} \to \mathcal{M}$ that satisfies:
+
+\begin{itemize}
+	\item \textbf{Closure:} $\forall m_1, m_2 \in \mathcal{M}, m_1 \ast m_2 \in \mathcal{M}$
+	\item \textbf{Associativity:} $(m_1 \ast m_2) \ast m_3 = m_1 \ast (m_2 \ast m_3); \quad m_1, m_2, m_3 \in \mathcal{M}$
+	\item \textbf{Existence of identity:} $\exists m_e \in \mathcal{M} : \forall m \in \mathcal{M}, m \ast m_e = m_e \ast m = m$
+\end{itemize}
+
+% Author: Álvaro Fernández Barrero
+% Date: 2026-12-11
+\subsection{Abelian monoids}
+
+An abelian or commutative monoid is a monoid $(\mathcal{M}, \ast)$ which additionally satisfies:
+
+\begin{itemize}
+	\item \textbf{Commutativity:} $\forall m_1, m_2 \in \mathcal{M}, m_1 \ast m_2 = m_2 \ast m_1$
+\end{itemize}
+
+% Author: Álvaro Fernández Barrero
+% Date: 2026-12-12
+\subsection{Identity uniqueness}
+
+let $m_e, m_e' \in \mathcal{M}$ be two neuter elements (identities) of the monoid $(\mathcal{M}, \ast)$. Then:
+
+\[
+m_e = m_e \ast m_e' = m_e' \implies m_e = m_e'
+\]
+
+Therefore, we can ensure that there exist only a single identity in a monoid: there cannot be more.
