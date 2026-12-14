@@ -1,0 +1,111 @@
+\documentclass[12pt]{article}
+
+\usepackage[skip=0pt, indent=0pt]{parskip}
+\usepackage{
+	geometry,
+	amsmath, amssymb,
+	fancyhdr, titling, titlesec, enumitem,
+	xcolor
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% 							STYLE 							%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\definecolor{navy}{HTML}{203950}
+\definecolor{gold}{HTML}{D8C167}
+
+\newcommand{\sectionornament}{%
+	\textcolor{gold}{%
+		\rule[0.6ex]{0.23\textwidth}{0.5pt}
+		\quad $\blacklozenge$ \quad
+		\rule[0.6ex]{0.23\textwidth}{0.5pt}
+	}%
+}
+
+\titleformat{\section}[hang]
+	{\LARGE\bfseries\color{navy}}
+	{
+		\textcolor{gold}{\normalfont\Roman{section}}
+		\enspace
+		\textcolor{gold}{\rule[-3pt]{1pt}{23pt}}
+	}
+	{0.6em}{}
+	
+	\titlespacing*{\section}{0pt}{24pt}{16pt}
+
+\titleformat{\subsection}
+{\Large\bfseries\color{navy}}
+{
+	\thesubsection\quad
+	\textcolor{gold}{\rule[-2pt]{1.2pt}{15pt}}
+}
+{0.6em}{}
+
+\titleformat{\subsubsection}
+{\large\bfseries\color{navy}}
+{\thesubsubsection}{0.75em}{}
+
+\titlespacing*{\section}{0pt}{30pt}{25pt}
+\titlespacing*{\subsection}{0pt}{24pt}{12pt}
+\titlespacing*{\subsubsection}{0pt}{18pt}{8pt}
+
+\pretitle{\begin{center}\Huge\bfseries\color{navy}}
+	\posttitle{\par\end{center}\vspace{0.5em}}
+
+\preauthor{\begin{center}\large}
+	\postauthor{\par\end{center}}
+
+\predate{\begin{center}\small}
+	\postdate{\par\end{center}}
+
+\setlength{\droptitle}{-2em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Abstract Algebra}
+\fancyhead[R]{\small\nouppercase{\leftmark}}
+\fancyfoot[C]{\thepage}
+
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\setlength{\headheight}{15pt}
+
+\setlist[itemize]{
+	itemsep=5pt,
+	topsep=10pt,
+	parsep=0pt,
+	partopsep=0pt,
+	leftmargin=2.5em
+}
+
+\geometry{margin=1in}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% 							COMMANDS 							%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand\chapter[1]{\newpage\input{#1}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% 							SETTINGS 							%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\title{Abstract algebra}
+\author{Álvaro Fernández Barrero \& Vicente Gabriel Piñar Ojeda}
+\date{2026-12-11}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% 							DOCUMENT 							%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+	\maketitle
+	\tableofcontents
+	
+	\chapter{chapters/monoids.tex}
+	\chapter{chapters/groups.tex}
+	\chapter{chapters/groups.tex}
+	\chapter{chapters/fields.tex}
+\end{document}
