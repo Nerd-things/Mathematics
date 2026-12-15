@@ -1,28 +1,20 @@
-\contentsline {section}{\numberline {1}Monoids}{2}{}%
-\contentsline {subsection}{\numberline {1.1}Abelian monoids}{2}{}%
-\contentsline {subsection}{\numberline {1.2}Identity uniqueness}{2}{}%
-\contentsline {section}{\numberline {2}Groups}{3}{}%
-\contentsline {subsection}{\numberline {2.1}Abelian groups}{3}{}%
-\contentsline {subsection}{\numberline {2.2}Inverse uniqueness}{3}{}%
-\contentsline {subsection}{\numberline {2.3}Inverse of an inverse}{3}{}%
-\contentsline {subsection}{\numberline {2.4}Cancelation law}{3}{}%
-\contentsline {subsection}{\numberline {2.5}The Socks-Shoes property}{4}{}%
-\contentsline {subsection}{\numberline {2.6}Subgroups}{4}{}%
-\contentsline {subsubsection}{\numberline {2.6.1}Subgroups intersection}{4}{}%
-\contentsline {subsection}{\numberline {2.7}Cyclic groups}{4}{}%
-\contentsline {subsubsection}{\numberline {2.7.1}Cyclic subgroups}{5}{}%
-\contentsline {subsubsection}{\numberline {2.7.2}Abelian cyclic groups}{5}{}%
-\contentsline {subsubsection}{\numberline {2.7.3}Subgroups of cyclic groups are also cyclic}{5}{}%
-\contentsline {section}{\numberline {3}Groups}{6}{}%
-\contentsline {subsection}{\numberline {3.1}Abelian groups}{6}{}%
-\contentsline {subsection}{\numberline {3.2}Inverse uniqueness}{6}{}%
-\contentsline {subsection}{\numberline {3.3}Inverse of an inverse}{6}{}%
-\contentsline {subsection}{\numberline {3.4}Cancelation law}{6}{}%
-\contentsline {subsection}{\numberline {3.5}The Socks-Shoes property}{7}{}%
-\contentsline {subsection}{\numberline {3.6}Subgroups}{7}{}%
-\contentsline {subsubsection}{\numberline {3.6.1}Subgroups intersection}{7}{}%
-\contentsline {subsection}{\numberline {3.7}Cyclic groups}{7}{}%
-\contentsline {subsubsection}{\numberline {3.7.1}Cyclic subgroups}{8}{}%
-\contentsline {subsubsection}{\numberline {3.7.2}Abelian cyclic groups}{8}{}%
-\contentsline {subsubsection}{\numberline {3.7.3}Subgroups of cyclic groups are also cyclic}{8}{}%
+\contentsline {section}{\numberline {1}Monoids}{3}{}%
+\contentsline {subsection}{\numberline {1.1}Abelian monoids}{3}{}%
+\contentsline {subsection}{\numberline {1.2}Identity uniqueness}{3}{}%
+\contentsline {section}{\numberline {2}Groups}{4}{}%
+\contentsline {subsection}{\numberline {2.1}Abelian groups}{4}{}%
+\contentsline {subsection}{\numberline {2.2}Inverse uniqueness}{4}{}%
+\contentsline {subsection}{\numberline {2.3}Inverse of an inverse}{4}{}%
+\contentsline {subsection}{\numberline {2.4}Cancelation law}{4}{}%
+\contentsline {subsection}{\numberline {2.5}The Socks-Shoes property}{5}{}%
+\contentsline {subsection}{\numberline {2.6}Subgroups}{5}{}%
+\contentsline {subsubsection}{\numberline {2.6.1}Subgroups intersection}{5}{}%
+\contentsline {subsection}{\numberline {2.7}Cyclic groups}{5}{}%
+\contentsline {subsubsection}{\numberline {2.7.1}Cyclic subgroups}{6}{}%
+\contentsline {subsubsection}{\numberline {2.7.2}Abelian cyclic groups}{6}{}%
+\contentsline {subsubsection}{\numberline {2.7.3}Subgroups of cyclic groups are also cyclic}{6}{}%
+\contentsline {subsection}{\numberline {2.8}Homomorphisms}{6}{}%
+\contentsline {subsubsection}{\numberline {2.8.1}Identity leads to identity}{6}{}%
+\contentsline {section}{\numberline {3}Rings}{8}{}%
+\contentsline {subsection}{\numberline {3.1}Abelian rings}{8}{}%
 \contentsline {section}{\numberline {4}Fields}{9}{}%
