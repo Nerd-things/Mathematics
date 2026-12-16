@@ -211,3 +211,39 @@ Since $\phi(g_{e_1}) \in G_2$, we have in both sides of the equation an element 
 \[
 	g_{e_2} = g_{e_2} \ast \phi(g_{e_1}) = \phi(g_{e_1})
 \]
+
+% Author: Álvaro Fernández Barrero
+% Date: 2026-12-16
+\subsubsection{Inverse of a homomorphism}
+
+Let $\phi : G_1 \to G_2$ be a homomorphism between the groups $(G_1, \ast)$, $(G_2. \ast)$, $g_1 \in G_1$ and $g_2 \in G_2$ be two elements of these groups and $g_{e_1} \in G_1$, $g_{e_2} \in G_2$ the identities of each group. By the last theorem proven:
+
+\[
+	\phi(g_{e_1}) = \phi(g_1^{-1} \ast g_1) = g_{e_2}
+\]
+
+By the homomorphism's definition:
+
+\[
+	\phi(g_1^{-1} \ast g_1) = \phi(g_1^{-1}) \ast \phi(g_1) = g_{e_2}
+\]
+
+We add to both sides of the equation the term $\phi(g_1)^{-1}$:
+
+\[
+	\begin{aligned}
+		& \phi(g_1^{-1}) \ast \phi(g_1) \ast \phi(g_1)^{-1} = g_{e_2} \ast \phi(g_1)^{-1}
+		\\
+		& \implies \phi(g_1^{-1}) \ast g_{e_2} = \phi(g_1)^{-1}
+		\\
+		& \implies \phi(g_1^{-1}) = \phi(g_1)^{-1}
+	\end{aligned}
+\]
+
+Therefore, the inverse of the homomorphism of an arbitrary element of a group is the same as the proper homomorphism of the inverse fo that arbitrary element.
+
+% Author: Álvaro Fernández Barrero
+% Date: 2026-12-16
+\subsection{Isomorphism}
+
+A isomorphism $\phi : G_1 \to G_2$ is a bijective homomorphism.
