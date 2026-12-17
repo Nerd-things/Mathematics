@@ -26,54 +26,54 @@ An abelian or commutative group is a group $(G, \ast)$ which also satisfies:
 % Date: 2026-12-12
 \subsection{Inverse uniqueness}
 
-Let $m_1^{-1}, m_2^{-1} \in \mathcal{M}$ be inverses of the element $m \in \mathcal{M}$ and $m_e \in \mathcal{M}$ be the identity in the monoid $(\mathcal{M}, \ast)$. Thus:
+Let $g_1^{-1}, g_2^{-1} \in G$ be inverses of the element $g \in G$ and $g_e \in G$ be the identity in the group $(G, \ast)$. Thus:
 
 \[
-	m_1^{-1}
-	= m_1^{-1} \ast m_e
-	= m_1^{-1} \ast (m \ast m_2^{-1})
-	= (m_1^{-1} \ast m) \ast m_2^{-1}
-	= m_e \ast m_2^{-1}
-	= m_2^{-1}
+	g_1^{-1}
+	= g_1^{-1} \ast g_e
+	= g_1^{-1} \ast (g \ast g_2^{-1})
+	= (g_1^{-1} \ast g) \ast g_2^{-1}
+	= g_e \ast g_2^{-1}
+	= g_2^{-1}
 \]
 
-Therefore, as $m_1^{-1} = m_2^{-1}$, there can only be a single inverse for any element $m$ in the monoid.
+Therefore, as $g_1^{-1} = g_2^{-1}$, there can only be a single inverse for any element $g$ in the group.
 
 % Author: Álvaro Fernández Barrero
 % Date: 2026-12-13
 \subsection{Inverse of an inverse}
 
-Let $m, m_e \in \mathcal{M}$ in the monoid $(\mathcal{M}, \ast)$ where $m_e$ is the identity. Therefore:
+Let $g, g_e \in G$ in the group$(G, \ast)$ where $g_e$ is the identity. Therefore:
 
 \[
 	\begin{aligned}
-		& (m^{-1})^{-1} \ast m^{-1} = m_e
+		& (g^{-1})^{-1} \ast g^{-1} = g_e
 		\\
-		& m \ast m^{-1} = m_e
+		& g \ast g^{-1} = g_e
 	\end{aligned}
 \]
 
 Hence:
 
 \[
-	m = (m^{-1})^{-1}
+	g = (g^{-1})^{-1}
 \]
 
 % Author: Álvaro Fernández Barrero
 % Date: 2026-12-12
 \subsection{Cancelation law}
 
-Let $m_1, m_2, m_3 \in \mathcal{M}$ be two elements in the monoid  $(\mathcal{M}, \ast)$ where $m_1 \ast m_2 = m_1 \ast m_3$. by applying the operator $\ast$ both parts of the equiation by $m_1^{-1}$:
+	Let $g_1, g_2, g_3 \in G$ be three elements in the group  $(G, \ast)$ where $g_1 \ast g_2 = g_1 \ast g_3$. by applying the operator $\ast$ both parts of the equiation by $g_1^{-1}$:
 
 \[
 	\begin{aligned}
-		& m_1^{-1} \ast (m_1 \ast m_2) = m_1^{-1} \ast (m_1 \ast m_3)
+		& g_1^{-1} \ast (g_1 \ast g_2) = g_1^{-1} \ast (g_1 \ast g_3)
 		\\
-		& (m_1^{-1} \ast m_1) \ast m_2 = (m_1^{-1} \ast m_1) \ast m_3
+		& (g_1^{-1} \ast g_1) \ast g_2 = (g_1^{-1} \ast g_1) \ast g_3
 		\\
-		& m_e \ast m_2 = m_e \ast m_3
+		& g_e \ast g_2 = g_e \ast g_3
 		\\
-		& m_2 = m_3
+		& g_2 = g_3
 	\end{aligned}
 \]
 
@@ -81,24 +81,24 @@ Let $m_1, m_2, m_3 \in \mathcal{M}$ be two elements in the monoid  $(\mathcal{M}
 % Date: 2026-12-12
 \subsection{The Socks-Shoes property}
 
-Let $m_1, m_2 \in \mathcal{M}$ be two elements in the monoid $(\mathcal{M}, \ast)$. Thus:
+Let $g_1, g_2 \in G$ be two elements in the group $(G, \ast)$. Thus:
 \[
-	(m_1 \ast m_2) \ast (m_2^{-1} \ast m_1^{-1})
-	= m_1 \ast (m_2 \ast m_2^{-1}) \ast m_1^{-1}
-	= m_1 \ast m_e \ast m_1^{-1}
-	= m_1 \ast m_1^{-1}
-	= m_e
+	(g_1 \ast g_2) \ast (g_2^{-1} \ast g_1^{-1})
+	= g_1 \ast (g_2 \ast g_2^{-1}) \ast g_1^{-1}
+	= g_1 \ast g_e \ast g_1^{-1}
+	= g_1 \ast g_1^{-1}
+	= g_e
 \]
 
 Hence:
 
 \[
 	\begin{aligned}
-		& (m_1 \ast m_2) \ast (m_2^{-1} \ast m_1^{-1})
-		= m_e
-		= (m_1 \ast m_2) \ast (m_1 \ast m_2)^{-1}
+		& (g_1 \ast g_2) \ast (g_2^{-1} \ast g_1^{-1})
+		= g_e
+		= (g_1 \ast g_2) \ast (g_1 \ast g_2)^{-1}
 		\\
-		& \implies m_2^{-1} \ast m_1^{-1} = (m_1 \ast m_2)^{-1}
+		& \implies g_2^{-1} \ast g_1^{-1} = (g_1 \ast g_2)^{-1}
 	\end{aligned}
 \]
 
@@ -180,43 +180,43 @@ Hence, $H = \langle g^\xi \rangle$ and, as $H$ is any arbitrary subgroup of $\la
 A homomorphism is a map $\phi : G_1 \to G_2$ such that:
 
 \begin{itemize}
-	\item $(G_1, \ast)$ and $(G_2, \ast)$ are two groups with the same binary operator
-	\item $\forall g_1, g_2 \in G_1, \phi(g_1 \ast g_2) = \phi(g_1) \ast \phi(g_2)$
+	\item $(G_1, \ast)$ and $(G_2, \circ)$ are two groups that may or may not have the same operator.
+	\item $\forall g_1, g_2 \in G_1, \phi(g_1 \ast g_2) = \phi(g_1) \circ \phi(g_2)$
 \end{itemize}
 
 % Author: Álvaro Fernández Barrero
 % Date: 2026-12-15
 \subsubsection{Identity leads to identity}
 
-Let $\phi : G_1 \to G_2$ be a homomorphism from the group $(G_1, \ast)$ to the group $(G_2, \ast)$ and $g_{e_1} \in G_1, g_{e_2} \in G_2$ be the identities of their respective groups. Then:
+Let $\phi : G_1 \to G_2$ be a homomorphism from the group $(G_1, \ast)$ to the group $(G_2, \circ)$ and $g_{e_1} \in G_1, g_{e_2} \in G_2$ be the identities of their respective groups. Then:
 
 \[
-	\phi(g_{e_1}) =	\phi(g_{e_1} \ast g_{e_1}) = \phi(g_{e_1}) \ast \phi(g_{e_1})
+	\phi(g_{e_1}) =	\phi(g_{e_1} \ast g_{e_1}) = \phi(g_{e_1}) \circ \phi(g_{e_1})
 \]
 
 Thus, we are left with the equation:
 
 \[
-	\phi(g_{e_1}) = \phi(g_{e_1}) \ast \phi(g_{e_1})
+	\phi(g_{e_1}) = \phi(g_{e_1}) \circ \phi(g_{e_1})
 \]
 
 As the inverse must exist, we can add to both sides of the equation the inverse of the result:
 
 \[
-	\phi(g_{e_1})^{-1} \ast \phi(g_{e_1}) = \phi(g_{e_1})^{-1} \ast \phi(g_{e_1}) \ast \phi(g_{e_1})
+	\phi(g_{e_1})^{-1} \circ \phi(g_{e_1}) = \phi(g_{e_1})^{-1} \circ \phi(g_{e_1}) \circ \phi(g_{e_1})
 \]
 
 Since $\phi(g_{e_1}) \in G_2$, we have in both sides of the equation an element of the group $G_2$ with its inverse, which gave the identity:
 
 \[
-	g_{e_2} = g_{e_2} \ast \phi(g_{e_1}) = \phi(g_{e_1})
+	g_{e_2} = g_{e_2} \circ \phi(g_{e_1}) = \phi(g_{e_1})
 \]
 
 % Author: Álvaro Fernández Barrero
 % Date: 2026-12-16
 \subsubsection{Inverse of a homomorphism}
 
-Let $\phi : G_1 \to G_2$ be a homomorphism between the groups $(G_1, \ast)$, $(G_2. \ast)$, $g_1 \in G_1$ and $g_2 \in G_2$ be two elements of these groups and $g_{e_1} \in G_1$, $g_{e_2} \in G_2$ the identities of each group. By the last theorem proven:
+Let $\phi : G_1 \to G_2$ be a homomorphism between the groups $(G_1, \ast)$, $(G_2. \circ)$, $g_1 \in G_1$ and $g_2 \in G_2$ be two elements of these groups and $g_{e_1} \in G_1$, $g_{e_2} \in G_2$ the identities of each group. By the last theorem proven:
 
 \[
 	\phi(g_{e_1}) = \phi(g_1^{-1} \ast g_1) = g_{e_2}
@@ -225,16 +225,16 @@ Let $\phi : G_1 \to G_2$ be a homomorphism between the groups $(G_1, \ast)$, $(G
 By the homomorphism's definition:
 
 \[
-	\phi(g_1^{-1} \ast g_1) = \phi(g_1^{-1}) \ast \phi(g_1) = g_{e_2}
+	\phi(g_1^{-1} \ast g_1) = \phi(g_1^{-1}) \circ \phi(g_1) = g_{e_2}
 \]
 
 We add to both sides of the equation the term $\phi(g_1)^{-1}$:
 
 \[
 	\begin{aligned}
-		& \phi(g_1^{-1}) \ast \phi(g_1) \ast \phi(g_1)^{-1} = g_{e_2} \ast \phi(g_1)^{-1}
+		& \phi(g_1^{-1}) \circ \phi(g_1) \circ \phi(g_1)^{-1} = g_{e_2} \circ \phi(g_1)^{-1}
 		\\
-		& \implies \phi(g_1^{-1}) \ast g_{e_2} = \phi(g_1)^{-1}
+		& \implies \phi(g_1^{-1}) \circ g_{e_2} = \phi(g_1)^{-1}
 		\\
 		& \implies \phi(g_1^{-1}) = \phi(g_1)^{-1}
 	\end{aligned}
@@ -243,7 +243,26 @@ We add to both sides of the equation the term $\phi(g_1)^{-1}$:
 Therefore, the inverse of the homomorphism of an arbitrary element of a group is the same as the proper homomorphism of the inverse fo that arbitrary element.
 
 % Author: Álvaro Fernández Barrero
+% Date: 2026-12-17
+\subsubsection{Power of a homomorphism}
+
+Let $\phi : G_1 \to G_2$ be a homomorphism between two groups $(G_1, \ast)$ and $(G_2, \circ)$ and $g \in G_1$ be an element in the domain. Thus, we can state by the homomorphisms's definition that:
+
+\[
+	\phi(g^\mu)
+	= \phi(g \ast g \ast g \ast \cdots \ast g)
+	= \phi(g) \circ \phi(g) \circ \phi(g) \circ \cdots \circ \phi(g)
+	= \phi(g)^\mu
+\]
+
+Therefore:
+
+\[
+	\phi(g^\mu) = \phi(g)^\mu
+\]
+
+% Author: Álvaro Fernández Barrero
 % Date: 2026-12-16
 \subsection{Isomorphism}
 
-A isomorphism $\phi : G_1 \to G_2$ is a bijective homomorphism.
+An isomorphism $\phi : G_1 \to G_2$ is a bijective homomorphism.
