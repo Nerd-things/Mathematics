@@ -5,15 +5,23 @@
 	geometry,
 	amsmath, amssymb,
 	fancyhdr, titling, titlesec, enumitem,
-	xcolor
+	xcolor, tikz, lmodern
 }
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% 							STYLE 							%
+%                         COLOURS                           %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \definecolor{navy}{HTML}{203950}
 \definecolor{gold}{HTML}{D8C167}
+
+\definecolor{gradient1}{HTML}{D5C9ED}
+\definecolor{gradient2}{HTML}{FAF1F8}
+\definecolor{darkcolor}{HTML}{615080}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                          STYLE                            %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \newcommand{\sectionornament}{%
 	\textcolor{gold}{%
@@ -24,15 +32,13 @@
 }
 
 \titleformat{\section}[hang]
-	{\LARGE\bfseries\color{navy}}
-	{
-		\textcolor{gold}{\normalfont\Roman{section}}
-		\enspace
-		\textcolor{gold}{\rule[-3pt]{1pt}{23pt}}
-	}
-	{0.6em}{}
-	
-	\titlespacing*{\section}{0pt}{24pt}{16pt}
+{\LARGE\bfseries\color{navy}}
+{
+	\textcolor{gold}{\normalfont\Roman{section}}
+	\enspace
+	\textcolor{gold}{\rule[-3pt]{1pt}{23pt}}
+}
+{0.6em}{}
 
 \titleformat{\subsection}
 {\Large\bfseries\color{navy}}
@@ -49,17 +55,6 @@
 \titlespacing*{\section}{0pt}{30pt}{25pt}
 \titlespacing*{\subsection}{0pt}{24pt}{12pt}
 \titlespacing*{\subsubsection}{0pt}{18pt}{8pt}
-
-\pretitle{\begin{center}\Huge\bfseries\color{navy}}
-	\posttitle{\par\end{center}\vspace{0.5em}}
-
-\preauthor{\begin{center}\large}
-	\postauthor{\par\end{center}}
-
-\predate{\begin{center}\small}
-	\postdate{\par\end{center}}
-
-\setlength{\droptitle}{-2em}
 
 \pagestyle{fancy}
 \fancyhf{}
@@ -82,26 +77,97 @@
 
 \geometry{margin=1in}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% 							COMMANDS 							%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                         SETTINGS                          %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\newcommand\chapter[1]{\newpage\input{#1}}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% 							SETTINGS 							%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-\title{Abstract algebra}
+\title{Abstract Algebra}
 \author{Álvaro Fernández Barrero \& Vicente Gabriel Piñar Ojeda}
 \date{2026-12-11}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% 							DOCUMENT 							%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usetikzlibrary{calc}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                         COMMANDS                          %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\chapter}[1]{\newpage\input{#1}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                        DOCUMENT                           %
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \begin{document}
+	
+	\begin{titlepage}
+		\thispagestyle{empty}
+		\null
+		
+		\begin{tikzpicture}[remember picture, overlay]
+			\shade[left color=gradient2, right color=gradient1, shading angle=45]
+				(current page.south west)
+				rectangle
+				(current page.north east);
+			
+			\draw[white, opacity=0.8, rounded corners=8pt, line width=0.8pt]
+				([xshift=0.6cm, yshift=0.6cm] current page.south west)
+				rectangle
+				([xshift=-0.6cm, yshift=-0.6cm] current page.north east);
+			
+			\node[anchor=north, text=darkcolor, font=\sffamily\fontsize{10}{12}\selectfont] at
+				([yshift=-2.5cm] current page.north)
+				{L E C T U R E \quad N O T E S};
+			
+			\node[anchor=north, text=darkcolor, font=\rmfamily\bfseries\fontsize{50}{60}\selectfont] at
+				([yshift=-4cm] current page.north)
+				{\pdfliteral{2 Tr 0.6 w}Abstract Algebra\pdfliteral{0 Tr}};
+			
+			\draw[darkcolor, opacity=0.75, line width=0.7pt]
+				([xshift=-5cm, yshift=-6.5cm ]current page.north)
+				--
+				([xshift=-0.4cm, yshift=-6.5cm] current page.north);
+			
+			\node[text=darkcolor, font=\small] at
+				([yshift=-6.5cm] current page.north)
+				{$\blacklozenge$};
+			
+			\draw[darkcolor, opacity=0.75, line width=0.7pt]
+				([xshift=0.4cm, yshift=-6.5cm]current page.north)
+				--
+				([xshift=5cm, yshift=-6.5cm]current page.north);
+			
+			\node[anchor=center, text=darkcolor, opacity=0.75, font=\itshape\fontsize{18}{22}\selectfont] at
+				([yshift=1.8cm] current page.center)
+				{First Isomorphism Theorem};
+			
+			\node[anchor=center, text=darkcolor, align=center, font=\fontsize{38}{46}\selectfont] at
+				(current page.center)
+				{$G/\ker(\varphi)\cong\operatorname{im}(\varphi)$};
+				
+			\node[anchor=center, text=darkcolor, opacity=0.75, font=\fontsize{20}{24}\selectfont] at
+				([yshift=-1.5cm]current page.center)
+				{$\varphi:G\longrightarrow H$};
+			
+			\draw[darkcolor, opacity=0.8, line width=0.6pt]
+				([xshift=1.3cm, yshift=4.5cm] current page.south west)
+				-- ++(2.5cm,0);
+			
+			\node[anchor=south west, text=darkcolor, align=left, font=\itshape\bfseries\fontsize{20}{25}\selectfont] at
+				([xshift=1.3cm, yshift=1.9cm]current page.south west)
+				{
+					Álvaro Fernández Barrero\\
+					\& Vicente Gabriel Piñar Ojeda
+				};
+			
+			\node[anchor=south west, text=darkcolor, font=\sffamily\fontsize{10}{12}\selectfont] at
+			([xshift=1.3cm, yshift=1cm] current page.south west)
+			{2 0 2 6 \quad -- \quad 2 0 2 7};
+		\end{tikzpicture}
+	\end{titlepage}
+	
+	\newpage
 	\maketitle
+	
 	\newpage
 	\tableofcontents
 	
@@ -109,4 +175,5 @@
 	\chapter{chapters/groups.tex}
 	\chapter{chapters/rings.tex}
 	\chapter{chapters/fields.tex}
+	
 \end{document}
