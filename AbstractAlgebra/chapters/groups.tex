@@ -186,7 +186,7 @@ Let $(H, \ast) \leq (G, \ast)$ and $g \in G$. Then, a coset is defined as:
 And the set of all cosets can be defined as:
 
 \[
-	G/H := \{gH, g \in G\} \hspace{6em} H \ G := \{Hg, g \in G\}
+	G/H := \{gH, g \in G\} \hspace{6em} H \setminus G := \{Hg, g \in G\}
 \]
 
 Cosets can be ither disjoint or equal, which means that given any two elements $g_1, g_2  \in G$, either $g_1H = g_2H$ or $g_1 H \cap g_2 H = \varnothing$.
@@ -195,7 +195,7 @@ Cosets can be ither disjoint or equal, which means that given any two elements $
 % Date: 2026-12-19
 \subsection{Normal subgroups}
 
-A group $H \unlhd G$ is a normal subgroup to another if and only if $gHg^{-1} \subset H, \forall g \in G$.
+A group $H \unlhd G$ is a normal subgroup to another if and only if $gHg^{-1} \subseteq H, \forall g \in G$.
 
 % Author: Álvaro Fernández Barrero
 % Date: 2026-12-14
@@ -286,7 +286,64 @@ Therefore:
 \]
 
 % Author: Álvaro Fernández Barrero
+% Date: 2026-12-19
+\subsubsection{Kernel \& image}
+
+Let $\phi : G_1 \to G_2$ be a homomorphism where $(G_1, \ast)$ and $(G_2, \ast)$ are groups and $g_{e_2} \in G_2$ be identity if $G_2$. Given this situation, we can define two new essential concepts:
+
+\begin{itemize}
+	\item The \textbf{kernel} of $\phi$ as $\ker(\phi) := \{g \in G_1 : \phi(g) = g_{e_2}$\}
+	\item The \textbf{image} of $\phi$ as $\operatorname{im}(\phi) := \{\phi(g) : g \in G_1\}$
+\end{itemize}
+
+% Author: Álvaro Fernández Barrero
+% Date: 2026-12-19
+\subsubsection{Injectivity, surjectivity \& bijectivity}
+
+Given an homomorphism $\phi : G_1 \to G_2$ between two groups $(G_1, \ast)$ and $(G_2, \circ)$ with identities $g_{e_1} \in G_1$ and $g_{e_2} \in G_2$ respectively, we can analyze the behaviour of it and defined a few more concepts to describe it:
+
+\begin{itemize}
+	\item
+	\textbf{Injectivity:} $\forall g_1, g_1' \in G_1, \phi(g_1) = \phi(g_1') \iff g_1 = g_1' \implies \ker(\phi) = \{g_{e_2}\}$
+	
+	Another way to think if injectivity is following the definition's equation:
+	
+	\[
+	\phi(g_1) = \phi(g_1') \iff g_1 = g_1'
+	\]
+	
+	If we include in both sides of the equation the term $\phi(g_1')^{-1}$:
+	
+	\[
+	\begin{aligned}
+		& \phi(g_1) \circ \phi(g_1')^{-1} = \phi(g_1') \circ \phi(g_1')^{-1}
+		\\
+		& \phi(g_1) \circ \phi(g_1'^{-1}) = g_{e_2}
+		\\
+		& \phi(g_1 \ast g_1'^{-1}) = g_{e_2}
+	\end{aligned}
+	\]
+	
+	As we know by definition that $g_1$ must be equal to $g_1'$, $g_1 \ast g_1'^{-1} = g_{e_1}$:
+	
+	\[
+	\phi(g_1 \ast g_1'^{-1}) = \phi(g_{e_1}) = g_{e_2}
+	\]
+	
+	Thus, we see that necessarily, the only element in $G_1$ that maps to $g_{e_2}$ assuming injectivity is $g_{e_1}$, which allow us to write another definition of injectivity as:
+	
+	$\ker(\phi) = \{g_{e_1}\}$.
+	
+	\item \textbf{Surjectivity:} $\forall g_2 \in G_2, \exists g_1 : \phi(g_1) = g_2 \implies \operatorname{im}(\phi) = G_2$
+	\item \textbf{Bijectivity:}: The homomorphism is both injective and surjective.
+\end{itemize}
+
+% Author: Álvaro Fernández Barrero
 % Date: 2026-12-16
 \subsection{Isomorphism}
 
 An isomorphism $\phi : G_1 \to G_2$ is a bijective homomorphism.
+
+% Author: Álvaro Fernández Barrero
+% Date: 2026-12-19
+\subsubsection{First isomorphism theorem}
