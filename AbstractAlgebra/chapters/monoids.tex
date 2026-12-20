@@ -31,3 +31,27 @@ m_e = m_e \ast m_e' = m_e' \implies m_e = m_e'
 \]
 
 Therefore, we can ensure that there exist only a single identity in a monoid: there cannot be more.
+
+% Author: Álvaro Fernández Barrero
+% Date: 2026-12-20
+\subsection{Powers}
+
+Given a monoid $(\mathcal{M}, \ast)$ and an arbitrary element $m \in \mathcal{M}$, if we need to apply over and over this $\ast$ operation, we can just simplify the notation writing and defining:
+
+\[
+	m^\mu = \underbrace{m \ast m \ast m \ast \cdots \ast m}_{\mu\text{ times}}
+\]
+
+It naturally has some properties has:
+
+\[
+	m^\mu \ast m^\nu
+	= \underbrace{m \ast m \ast m \ast \cdots \ast m}_{\mu\text{ times}} \ast  \underbrace{m \ast m \ast m \ast \cdots \ast m}_{\nu\text{ times}}
+	= m^{\mu + \nu}
+\]
+
+\[
+	(m^\mu)^\nu
+	= \underbrace{\underbrace{m \ast m \cdots \ast m}_{\mu\text{ times}} \ast \underbrace{m \ast m \cdots \ast m}_{\mu\text{ times}} \ast \cdots \ast \underbrace{m \ast m \cdots \ast m}_{\mu\text{ times}}}_{\nu\text{ times}}
+	= m^{\mu\nu}
+\]
