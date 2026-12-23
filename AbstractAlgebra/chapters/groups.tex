@@ -1,6 +1,6 @@
 % Author: Álvaro Fernández Barrero
 % Date: 2026-12-11
-\section{Groups}
+\section{Group theory}
 
 A group $(G, \ast)$ is a monoid that obeys the following additional condition:
 
@@ -204,43 +204,43 @@ A group $H \unlhd G$ is a normal subgroup to another if and only if $gHg^{-1} \s
 A homomorphism is a map $\phi : G_1 \to G_2$ such that:
 
 \begin{itemize}
-	\item $(G_1, \ast)$ and $(G_2, \circ)$ are two groups that may or may not have the same operator.
-	\item $\forall g_1, g_2 \in G_1, \phi(g_1 \ast g_2) = \phi(g_1) \circ \phi(g_2)$
+	\item $(G_1, \ast)$ and $(G_2, \odot)$ are two groups that may or may not have the same operator.
+	\item $\forall g_1, g_2 \in G_1, \phi(g_1 \ast g_2) = \phi(g_1) \odot \phi(g_2)$
 \end{itemize}
 
 % Author: Álvaro Fernández Barrero
 % Date: 2026-12-15
 \subsubsection{Identity leads to identity}
 
-Let $\phi : G_1 \to G_2$ be a homomorphism from the group $(G_1, \ast)$ to the group $(G_2, \circ)$ and $g_{e_1} \in G_1, g_{e_2} \in G_2$ be the identities of their respective groups. Then:
+Let $\phi : G_1 \to G_2$ be a homomorphism from the group $(G_1, \ast)$ to the group $(G_2, \odot)$ and $g_{e_1} \in G_1, g_{e_2} \in G_2$ be the identities of their respective groups. Then:
 
 \[
-	\phi(g_{e_1}) =	\phi(g_{e_1} \ast g_{e_1}) = \phi(g_{e_1}) \circ \phi(g_{e_1})
+	\phi(g_{e_1}) =	\phi(g_{e_1} \ast g_{e_1}) = \phi(g_{e_1}) \odot \phi(g_{e_1})
 \]
 
 Thus, we are left with the equation:
 
 \[
-	\phi(g_{e_1}) = \phi(g_{e_1}) \circ \phi(g_{e_1})
+	\phi(g_{e_1}) = \phi(g_{e_1}) \odot \phi(g_{e_1})
 \]
 
 As the inverse must exist, we can add to both sides of the equation the inverse of the result:
 
 \[
-	\phi(g_{e_1})^{-1} \circ \phi(g_{e_1}) = \phi(g_{e_1})^{-1} \circ \phi(g_{e_1}) \circ \phi(g_{e_1})
+	\phi(g_{e_1})^{-1} \odot \phi(g_{e_1}) = \phi(g_{e_1})^{-1} \odot \phi(g_{e_1}) \odot \phi(g_{e_1})
 \]
 
 Since $\phi(g_{e_1}) \in G_2$, we have in both sides of the equation an element of the group $G_2$ with its inverse, which gave the identity:
 
 \[
-	g_{e_2} = g_{e_2} \circ \phi(g_{e_1}) = \phi(g_{e_1})
+	g_{e_2} = g_{e_2} \odot \phi(g_{e_1}) = \phi(g_{e_1})
 \]
 
 % Author: Álvaro Fernández Barrero
 % Date: 2026-12-16
 \subsubsection{Inverse of a homomorphism}
 
-Let $\phi : G_1 \to G_2$ be a homomorphism between the groups $(G_1, \ast)$, $(G_2. \circ)$, $g_1 \in G_1$ and $g_2 \in G_2$ be two elements of these groups and $g_{e_1} \in G_1$, $g_{e_2} \in G_2$ the identities of each group. By the last theorem proven:
+Let $\phi : G_1 \to G_2$ be a homomorphism between the groups $(G_1, \ast)$, $(G_2. \odot)$, $g_1 \in G_1$ and $g_2 \in G_2$ be two elements of these groups and $g_{e_1} \in G_1$, $g_{e_2} \in G_2$ the identities of each group. By the last theorem proven:
 
 \[
 	\phi(g_{e_1}) = \phi(g_1^{-1} \ast g_1) = g_{e_2}
@@ -249,16 +249,16 @@ Let $\phi : G_1 \to G_2$ be a homomorphism between the groups $(G_1, \ast)$, $(G
 By the homomorphism's definition:
 
 \[
-	\phi(g_1^{-1} \ast g_1) = \phi(g_1^{-1}) \circ \phi(g_1) = g_{e_2}
+	\phi(g_1^{-1} \ast g_1) = \phi(g_1^{-1}) \odot \phi(g_1) = g_{e_2}
 \]
 
 We add to both sides of the equation the term $\phi(g_1)^{-1}$:
 
 \[
 	\begin{aligned}
-		& \phi(g_1^{-1}) \circ \phi(g_1) \circ \phi(g_1)^{-1} = g_{e_2} \circ \phi(g_1)^{-1}
+		& \phi(g_1^{-1}) \odot \phi(g_1) \odot \phi(g_1)^{-1} = g_{e_2} \odot \phi(g_1)^{-1}
 		\\
-		& \implies \phi(g_1^{-1}) \circ g_{e_2} = \phi(g_1)^{-1}
+		& \implies \phi(g_1^{-1}) \odot g_{e_2} = \phi(g_1)^{-1}
 		\\
 		& \implies \phi(g_1^{-1}) = \phi(g_1)^{-1}
 	\end{aligned}
@@ -270,12 +270,12 @@ Therefore, the inverse of the homomorphism of an arbitrary element of a group is
 % Date: 2026-12-17
 \subsubsection{Power of a homomorphism}
 
-Let $\phi : G_1 \to G_2$ be a homomorphism between two groups $(G_1, \ast)$ and $(G_2, \circ)$ and $g \in G_1$ be an element in the domain. Thus, we can state by the homomorphisms's definition that:
+Let $\phi : G_1 \to G_2$ be a homomorphism between two groups $(G_1, \ast)$ and $(G_2, \odot)$ and $g \in G_1$ be an element in the domain. Thus, we can state by the homomorphisms's definition that:
 
 \[
 	\phi(g^\mu)
 	= \phi(g \ast g \ast g \ast \cdots \ast g)
-	= \phi(g) \circ \phi(g) \circ \phi(g) \circ \cdots \circ \phi(g)
+	= \phi(g) \odot \phi(g) \odot \phi(g) \odot \cdots \odot \phi(g)
 	= \phi(g)^\mu
 \]
 
@@ -300,7 +300,7 @@ Let $\phi : G_1 \to G_2$ be a homomorphism where $(G_1, \ast)$ and $(G_2, \ast)$
 % Date: 2026-12-19
 \subsubsection{Injectivity, surjectivity \& bijectivity}
 
-Given an homomorphism $\phi : G_1 \to G_2$ between two groups $(G_1, \ast)$ and $(G_2, \circ)$ with identities $g_{e_1} \in G_1$ and $g_{e_2} \in G_2$ respectively, we can analyze the behaviour of it and defined a few more concepts to describe it:
+Given an homomorphism $\phi : G_1 \to G_2$ between two groups $(G_1, \ast)$ and $(G_2, \odot)$ with identities $g_{e_1} \in G_1$ and $g_{e_2} \in G_2$ respectively, we can analyze the behaviour of it and defined a few more concepts to describe it:
 
 \begin{itemize}
 	\item
@@ -316,9 +316,9 @@ Given an homomorphism $\phi : G_1 \to G_2$ between two groups $(G_1, \ast)$ and 
 	
 	\[
 	\begin{aligned}
-		& \phi(g_1) \circ \phi(g_1')^{-1} = \phi(g_1') \circ \phi(g_1')^{-1}
+		& \phi(g_1) \odot \phi(g_1')^{-1} = \phi(g_1') \odot \phi(g_1')^{-1}
 		\\
-		& \phi(g_1) \circ \phi(g_1'^{-1}) = g_{e_2}
+		& \phi(g_1) \odot \phi(g_1'^{-1}) = g_{e_2}
 		\\
 		& \phi(g_1 \ast g_1'^{-1}) = g_{e_2}
 	\end{aligned}
@@ -347,3 +347,48 @@ An isomorphism $\phi : G_1 \to G_2$ is a bijective homomorphism.
 % Author: Álvaro Fernández Barrero
 % Date: 2026-12-19
 \subsubsection{First isomorphism theorem}
+
+% Author: Álvaro Fernández Barrero
+% Date: 2026-12-19
+\subsubsection{Second isomorphism theorem}
+
+% Author: Álvaro Fernández Barrero
+% Date: 2026-12-19
+\subsubsection{Third isomorphism theorem}
+
+% Author: Álvaro Fernández Barrero
+% Date: 2026-12-23
+\subsection{Permutation groups}
+
+We can define a permutation as an isomorphism $\phi : S \to S$ from a set to itself. Following this definition, we can state a few laws permutations have:
+
+\begin{itemize}
+	\item \textbf{Composition:} Let $\alpha, \beta$ be two permutations over an arbitrary set $S$. By definition, everything that comes out of a these maps are permutations, if we have the composition $\alpha \circ \beta$ is also a permutation.
+	
+	\item \textbf{Associativity:} Given three permutations $\alpha, \beta, \gamma$ over a set $S$ where $s \in S$, the permutation $[\alpha \circ (\beta \circ \gamma)](s) = \alpha((\beta \circ \gamma)(s)) = \alpha(\beta(\gamma(s)))$, by definition, can be expressed as $\alpha(\beta(\gamma(s))) = (\alpha \circ \beta)(\gamma(s)) = [(\alpha \circ \beta) \circ \gamma](s)$. Thus: $[\alpha \circ (\beta \circ \gamma)](s) = [(\alpha \circ \beta) \circ \gamma](s)$.
+	
+	\item \textbf{Closure:} As a composition of permutations is also a permutation, they also satisfy this law.
+	
+	\item \textbf{Identity:}  Let $S$ be a set and $\varepsilon : S \to S$ be a permutation identity where $\varepsilon(s) = s, \forall s \in S$. Furthermore, by that definition, we can additionally state that, being $\phi : S \to S$ a permutation:
+	
+	\[
+		\begin{aligned}
+			& \varepsilon \circ \phi = \phi \circ \varepsilon = \phi
+			\\
+			& \varepsilon \circ \phi(s) = \varepsilon(\phi(s)) = \phi(s)
+			\\
+			& \phi \circ \varepsilon = \phi(\varepsilon(s)) = \phi(s)
+		\end{aligned}
+	\]
+	
+	\item \textbf{Inverse:} Every isomorphism has an inverse which is also an isomorphism. Thus, as a permutation is an isomorphism by definition, we can ensure every permutation has an inverse such that:
+	
+	\[
+		\phi \circ \phi^{-1} = \phi^{-1} \circ \phi = \varepsilon
+		\implies (\phi \circ \phi^{-1})(s) = (\phi^{-1} \circ \phi)(s) = s
+	\]
+	
+	Where $\phi : S \to S$ is a permutation on the set $S$ and $\varepsilon$ is the permutation identity.
+\end{itemize}
+
+As we have proven, permutations satisfy all the conditions a group has, which means that the set of all permutations of an arbitrary set $S$ is a group $(S_S, \circ)$ under the composition operation $\circ$.
