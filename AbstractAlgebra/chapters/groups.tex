@@ -445,3 +445,44 @@ Now, let $\phi : G \to H$ be defined as $\phi(g) = \pi_g, g \in G$. We can check
 \end{itemize}
 
 Therefore, we have proven additionally that there is at least a isomprhism between $G$ and an arbitrary group of permutations of $G$, which means that $G \cong H \le \Sym(G)$.
+
+% Author: Álvaro Fernández Barrero
+% Date: 2026-12-24
+\subsection{Direct product}
+
+Given two arbitrary groups $(G, \ast)$ and $(H, \odot)$, we define the direct product between them as:
+\[
+	G \times H := \{(g, h) :  g \in G, h \in H\}
+\]
+
+Since each element of the pairs in $G \times H$ has its own operation, when we combine them we must apply the corresponding one for each. For instance, let $(g, h), (g', h') \in G \times H$:
+\[
+	(g, h)(g', h') = (g \ast g', h \odot h')
+\]
+
+It would be riveting if it turns out that this structure is also a group itself, so let us verify it. Let $(g, h), (g', h'), (g'', h'') \in G \times H$.
+
+\begin{itemize}
+	\item \textbf{Closure:} As $G$ and $H$ are both groups, $g \ast g' \in G$ and $h \odot h' \in H$. Therefore, $(g, h)(g', h') = (g \ast g', h \odot h') \in G \times H$.
+	
+	\item \textbf{Identity:}  Again, as $G$ and $H$ are both groups, both contain an identity $g_e \in G$ and $h_e \in H$. That means that $g \ast g_e = g$ and $h \odot h_e = h$. Thus:
+	\[
+		(g, h) = (g \ast g_e, h \odot h_e) = (g, h)(g_e, h_e) \in G \times H
+	\]
+	
+	\item \textbf{Inverse:} Anew, as $G$ and $H$ are both groups, both contains for each element an inverse $g^{-1} \in G$ and $h^{-1} \in H$ such that $g \ast g^{-1} = g^{-1} \ast g = g_e$ and $h \odot h^{-1} = h^{-1} \odot h = h_e$ where $g_e \in G, h_e \in H$ are the identities of each group. Hence:
+	\[
+		(g_e, h_e) = (g \ast g^{-1}, h \odot h^{-1}) = (g, h)(g^{-1}, h^{-1}) \in G \times H
+	\]
+	
+	\item \textbf{Associatibity:}
+	\[
+		\begin{aligned}
+			& (g, h)[(g', h')(g'', h'')] = (g, h)(g' \ast g'', h' \odot h'') = (g \ast g' \ast g'', h \odot h' \odot h'')
+			\\
+			& = ([g \ast g'] \ast g'', [h \odot h'] \odot h'') = (g \ast g', h \odot h')(g'', h'') = [(g, h)(h', h')](g'', h'')
+		\end{aligned}
+	\]
+\end{itemize}
+
+Thus, the direct product gives as a result indeed another group.
