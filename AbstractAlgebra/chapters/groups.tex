@@ -1,3 +1,8 @@
+\newcommand\Sym{\operatorname{Sym}}
+\newcommand\ord{\operatorname{ord}}
+\newcommand\card{\operatorname{card}}
+\newcommand\im{\operatorname{im}}
+
 % Author: Álvaro Fernández Barrero
 % Date: 2026-12-11
 \section{Group theory}
@@ -101,6 +106,14 @@ Hence:
 		& \implies g_2^{-1} \ast g_1^{-1} = (g_1 \ast g_2)^{-1}
 	\end{aligned}
 \]
+
+% Author: Álvaro Fernández Barrero
+% Date: 2026-12-24
+\subsection{Order of a group and an element}
+
+The order of a group represents the amount of elements the group has $|G| = \card(G)$ and is the same as the cardinality of the set involved in it.
+
+On the other hand, the order of an element of a group $g \in G$ where $g_e \in G$ in the identity of the set such as $\ord(g) = \min\{n \in \mathbb{Z}^+ : g^n = g_e\} \in \mathbb{Z}^+$. If this set is empty, we will state that $\ord(g) = \infty$.
 
 % Author: Álvaro Fernández Barrero
 % Date: 2026-12-12
@@ -334,7 +347,7 @@ Given an homomorphism $\phi : G_1 \to G_2$ between two groups $(G_1, \ast)$ and 
 	
 	$\ker(\phi) = \{g_{e_1}\}$.
 	
-	\item \textbf{Surjectivity:} $\forall g_2 \in G_2, \exists g_1 : \phi(g_1) = g_2 \implies \operatorname{im}(\phi) = G_2$
+	\item \textbf{Surjectivity:} $\forall g_2 \in G_2, \exists g_1 : \phi(g_1) = g_2 \implies \im(\phi) = G_2$
 	\item \textbf{Bijectivity:}: The homomorphism is both injective and surjective.
 \end{itemize}
 
@@ -391,9 +404,9 @@ We can define a permutation a bijective map $\phi : A \to A$ from a set to itsel
 	Where $\phi : A \to A$ is a permutation on the set $A$ and $\varepsilon$ is the permutation identity.
 \end{itemize}
 
-As we have proven, permutations satisfy all the conditions a group has. That means that a setcontaining all permutations of an arbitrary set $A$ makes a group $\operatorname{Sym}(A)$ under the composition operation $\circ$, which is called a symmetric group.
+As we have proven, permutations satisfy all the conditions a group has. That means that a setcontaining all permutations of an arbitrary set $A$ makes a group $\Sym(A)$ under the composition operation $\circ$, which is called a symmetric group.
 
-Additionally, a permutation group is a subgroup of a symmetric group $(P, \circ) \le \operatorname{Sym}(A)$.
+Additionally, a permutation group is a subgroup of a symmetric group $(P, \circ) \le \Sym(A)$.
 
 % Author: Álvaro Fernández Barrero
 % Date: 2026-12-24
@@ -421,7 +434,7 @@ Thus, we define $H := \{\pi_g : g \in G\}$ as a set of permutations but, now, to
 	\item \textbf{Inverse:} As we have proven that $\forall g, g' \in G, \pi_g \circ \pi_{g'} = \pi_{g \ast g'}$, we can state that $\pi_g \circ \pi_{g^{-1}} = \pi_{g \ast g^{-1}} = \pi_{g_e}$ and, thus, there is an inverse for each permutation in $H$.
 \end{itemize}
 
-Therefore, $H \le \operatorname{Sym}(G)$ which means it is indeed a permutation group.
+Therefore, $H \le \Sym(G)$ which means it is indeed a permutation group.
 
 Now, let $\phi : G \to H$ be defined as $\phi(g) = \pi_g, g \in G$. We can check if this map is also bijective:
 
@@ -431,4 +444,4 @@ Now, let $\phi : G \to H$ be defined as $\phi(g) = \pi_g, g \in G$. We can check
 	\item \textbf{Surjectivity:} Every $\pi_g \in H$ is the image if $g \in G$, that is $\phi(g) = \pi_g$.
 \end{itemize}
 
-Therefore, we have proven additionally that there is at least a isomprhism between $G$ and an arbitrary group of permutations of $G$, which means that $G \cong H \le \operatorname{Sym}(G)$.
+Therefore, we have proven additionally that there is at least a isomprhism between $G$ and an arbitrary group of permutations of $G$, which means that $G \cong H \le \Sym(G)$.
