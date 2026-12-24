@@ -358,26 +358,26 @@ An isomorphism $\phi : G_1 \to G_2$ is a bijective homomorphism.
 
 % Author: Álvaro Fernández Barrero
 % Date: 2026-12-23
-\subsection{Permutation groups}
+\subsection{Permutation \& symmetric groups}
 
-We can define a permutation as an isomorphism $\phi : S \to S$ from a set to itself. Following this definition, we can state a few laws permutations have:
+We can define a permutation as an isomorphism $\phi : A \to A$ from a set to itself. Following this definition, we can state a few laws permutations have:
 
 \begin{itemize}
-	\item \textbf{Composition:} Let $\alpha, \beta$ be two permutations over an arbitrary set $S$. By definition, everything that comes out of a these maps are permutations, if we have the composition $\alpha \circ \beta$ is also a permutation.
+	\item \textbf{Composition:} Let $\alpha, \beta$ be two permutations over an arbitrary set $A$. By definition, everything that comes out of a these maps are permutations, if we have the composition $\alpha \circ \beta$ is also a permutation.
 	
-	\item \textbf{Associativity:} Given three permutations $\alpha, \beta, \gamma$ over a set $S$ where $s \in S$, the permutation $[\alpha \circ (\beta \circ \gamma)](s) = \alpha((\beta \circ \gamma)(s)) = \alpha(\beta(\gamma(s)))$, by definition, can be expressed as $\alpha(\beta(\gamma(s))) = (\alpha \circ \beta)(\gamma(s)) = [(\alpha \circ \beta) \circ \gamma](s)$. Thus: $[\alpha \circ (\beta \circ \gamma)](s) = [(\alpha \circ \beta) \circ \gamma](s)$.
+	\item \textbf{Associativity:} Given three permutations $\alpha, \beta, \gamma$ over a set $A$ where $a \in A$, the permutation $[\alpha \circ (\beta \circ \gamma)](a) = \alpha((\beta \circ \gamma)(a)) = \alpha(\beta(\gamma(a)))$, by definition, can be expressed as $\alpha(\beta(\gamma(a))) = (\alpha \circ \beta)(\gamma(a)) = [(\alpha \circ \beta) \circ \gamma](a)$. Thus: $[\alpha \circ (\beta \circ \gamma)](a) = [(\alpha \circ \beta) \circ \gamma](a)$.
 	
 	\item \textbf{Closure:} As a composition of permutations is also a permutation, they also satisfy this law.
 	
-	\item \textbf{Identity:}  Let $S$ be a set and $\varepsilon : S \to S$ be a permutation identity where $\varepsilon(s) = s, \forall s \in S$. Furthermore, by that definition, we can additionally state that, being $\phi : S \to S$ a permutation:
+	\item \textbf{Identity:}  Let $A$ be a set and $\varepsilon : A \to A$ be a permutation identity where $\varepsilon(a) = a, \forall a \in A$. Furthermore, by that definition, we can additionally state that, being $\phi : A \to A$ a permutation:
 	
 	\[
 		\begin{aligned}
 			& \varepsilon \circ \phi = \phi \circ \varepsilon = \phi
 			\\
-			& \varepsilon \circ \phi(s) = \varepsilon(\phi(s)) = \phi(s)
+			& \varepsilon \circ \phi(a) = \varepsilon(\phi(a)) = \phi(a)
 			\\
-			& \phi \circ \varepsilon = \phi(\varepsilon(s)) = \phi(s)
+			& \phi \circ \varepsilon = \phi(\varepsilon(a)) = \phi(a)
 		\end{aligned}
 	\]
 	
@@ -385,10 +385,12 @@ We can define a permutation as an isomorphism $\phi : S \to S$ from a set to its
 	
 	\[
 		\phi \circ \phi^{-1} = \phi^{-1} \circ \phi = \varepsilon
-		\implies (\phi \circ \phi^{-1})(s) = (\phi^{-1} \circ \phi)(s) = s
+		\implies (\phi \circ \phi^{-1})(a) = (\phi^{-1} \circ \phi)(a) = a
 	\]
 	
-	Where $\phi : S \to S$ is a permutation on the set $S$ and $\varepsilon$ is the permutation identity.
+	Where $\phi : A \to A$ is a permutation on the set $A$ and $\varepsilon$ is the permutation identity.
 \end{itemize}
 
-As we have proven, permutations satisfy all the conditions a group has, which means that the set of all permutations of an arbitrary set $S$ is a group $(S_S, \circ)$ under the composition operation $\circ$.
+As we have proven, permutations satisfy all the conditions a group has. That means that the set $S_A$ which contains all permutations of an arbitrary set $A$ makes a group $(S_A, \circ)$ under the composition operation $\circ$. This is called a symmetric group and it has that notation, but if we are dealing with a set of all permutation of integers from $1$ through $n$, we can write $S_n$ instead.
+
+Additionally, a permutation group is a subgroup of a symmetric group $(P, \circ) \le (S_A, \circ)$.
