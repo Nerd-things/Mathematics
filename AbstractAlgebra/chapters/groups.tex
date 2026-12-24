@@ -360,7 +360,7 @@ An isomorphism $\phi : G_1 \to G_2$ is a bijective homomorphism.
 % Date: 2026-12-23
 \subsection{Permutation \& symmetric groups}
 
-We can define a permutation as an isomorphism $\phi : A \to A$ from a set to itself. Following this definition, we can state a few laws permutations have:
+We can define a permutation a bijective map $\phi : A \to A$ from a set to itself. Following this definition, we can state a few laws permutations have:
 
 \begin{itemize}
 	\item \textbf{Composition:} Let $\alpha, \beta$ be two permutations over an arbitrary set $A$. By definition, everything that comes out of a these maps are permutations, if we have the composition $\alpha \circ \beta$ is also a permutation.
@@ -381,7 +381,7 @@ We can define a permutation as an isomorphism $\phi : A \to A$ from a set to its
 		\end{aligned}
 	\]
 	
-	\item \textbf{Inverse:} Every isomorphism has an inverse which is also an isomorphism. Thus, as a permutation is an isomorphism by definition, we can ensure every permutation has an inverse such that:
+	\item \textbf{Inverse:} Every bijective map has an inverse which is also a bijective map. Thus, as a permutation is a bijective map by definition, we can ensure every permutation has an inverse such that:
 	
 	\[
 		\phi \circ \phi^{-1} = \phi^{-1} \circ \phi = \varepsilon
@@ -394,3 +394,41 @@ We can define a permutation as an isomorphism $\phi : A \to A$ from a set to its
 As we have proven, permutations satisfy all the conditions a group has. That means that the set $S_A$ which contains all permutations of an arbitrary set $A$ makes a group $(S_A, \circ)$ under the composition operation $\circ$. This is called a symmetric group and it has that notation, but if we are dealing with a set of all permutation of integers from $1$ through $n$, we can write $S_n$ instead.
 
 Additionally, a permutation group is a subgroup of a symmetric group $(P, \circ) \le (S_A, \circ)$.
+
+% Author: Álvaro Fernández Barrero
+% Date: 2026-12-24
+\subsubsection{Cayley's theorem}
+
+Let $(G, \ast)$ be an arbitrary group and $g \in G$ be an arbitrary element of the group. Now, consider a permutation of this group $\pi_g : G \to G$ where $\pi_g(x) = g \ast x$.
+
+First, we need to check if this permutation is indeed a permutation and, for that, we need to show bijectivity:
+
+\begin{itemize}
+	\item \textbf{Injectivity:} If $\pi_g(x) = \pi_g(x') \implies g \ast x = g \ast x' \implies x = x'$.
+	\item \textbf{Surjectivity:} If $\alpha \in G, g^{-1} \ast \alpha \in G \implies \pi_g(g^{-1} \ast \alpha) = g \ast (g^{-1} \ast \alpha) = (g \ast g^{-1}) \ast \alpha = \alpha$.
+\end{itemize}
+
+Thus, we define $H := \{\pi_g : g \in G\}$ as a set of permutations but, now, to ensure that this is actually a permutation and not a random bijective automorphism, we need to check whether $H \le S_G$:
+
+\begin{itemize}
+	\item \textbf{Closure:} Given $g, g' \in G$:
+	\[
+		(\pi_g \circ \pi_{g'})(x) = \pi_g(\pi_{g'}(x)) = \pi_g(g' \ast x) = g \ast g' \ast x = \pi_{g \ast g'}(x) \implies \pi_{g \ast g'} \in H
+	\]
+	
+	\item \textbf{Identity:} Notice that, by definition, if we take $g_e \in G$ as the identity of the group, the permutation identity here is $\pi_{g_e} \in H$ as $\pi_{g_e}(x) = g_e \ast x = x$.
+	
+	\item \textbf{Inverse:} As we have proven that $\forall g, g' \in G, \pi_g \circ \pi_{g'} = \pi_{g \ast g'}$, we can state that $\pi_g \circ \pi_{g^{-1}} = \pi_{g \ast g^{-1}} = \pi_{g_e}$ and, thus, there is an inverse for each permutation in $H$.
+\end{itemize}
+
+Therefore, $H \le \operatorname{Sym}(G)$ which means it is indeed a permutation group.
+
+Now, let $\phi : G \to H$ be defined as $\phi(g) = \pi_g, g \in G$. We can check if this map is also bijective:
+
+\begin{itemize}
+	\item \textbf{Injectivity:} If $\phi(g) = \phi(g') \implies \pi_g = \pi_{g'} \implies \pi_g(x) = \pi_{g'}(x) \implies g \ast x = g' \ast x \implies g = g'$.
+	
+	\item \textbf{Surjectivity:} Every $\pi_g \in H$ is the image if $g \in G$, that is $\phi(g) = \pi_g$.
+\end{itemize}
+
+Therefore, we have proven additionally that there is at least a isomprhism between $G$ and an arbitrary group of permutations of $G$, which means that $G \cong H \le \operatorname{Sym}(G)$.
