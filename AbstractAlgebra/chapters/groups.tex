@@ -1,4 +1,5 @@
 \newcommand\Sym{\operatorname{Sym}}
+\newcommand\Aut{\operatorname{Aut}}
 \newcommand\ord{\operatorname{ord}}
 \newcommand\card{\operatorname{card}}
 \newcommand\im{\operatorname{im}}
@@ -353,7 +354,13 @@ Given an homomorphism $\phi : G_1 \to G_2$ between two groups $(G_1, \ast)$ and 
 
 % Author: Álvaro Fernández Barrero
 % Date: 2026-12-16
-\subsection{Isomorphism}
+\subsubsection{Endomorphisms}
+
+An endomorphism $\phi : G \to G$ is a homomorphism from a group $G$ to itself.
+
+% Author: Álvaro Fernández Barrero
+% Date: 2026-12-16
+\subsection{Isomorphisms}
 
 An isomorphism $\phi : G_1 \to G_2$ is a bijective homomorphism.
 
@@ -368,6 +375,34 @@ An isomorphism $\phi : G_1 \to G_2$ is a bijective homomorphism.
 % Author: Álvaro Fernández Barrero
 % Date: 2026-12-19
 \subsubsection{Third isomorphism theorem}
+
+% Author: Álvaro Fernández Barrero
+% Date: 2026-12-25
+\subsubsection{Automorphisms}
+
+An automorphism $\phi : G \to G$ is an isomorphism from a group $G$ to itself.
+
+Additionally, we can define $\Aut(G)$ as the group with all automorphisms of $G$. Thus, let us verify it is indeed a group:
+
+\begin{itemize}
+	\item \textbf{Closure:} Given two automorphism $\alpha, \beta \in \Aut(g)$, by definition, $\alpha \circ \beta \in \Aut(G)$ and, in the same way, $\beta \circ \alpha \in \Aut(G)$.
+	
+	\item \textbf{Identity:} Let $\varepsilon \in \Aut(G)$ be an automorphism such that $\varepsilon(g) = g$, where $g \in G$. Therefore, $\forall \phi \in \Aut(G), \varepsilon \circ \phi = \phi \circ \varepsilon = \phi$.
+	
+	\item \textbf{Inverse:} As any automorphism is, by definition, an isomorphism and every isomorphism $\phi \in \Aut(G)$ has an inverse $\phi^{-1} \in \Aut(G)$, every automorphism has an inverse as well such that $\phi \circ \phi^{-1} = \phi^{-1} \circ \phi = \varepsilon$, where $\varepsilon \in \Aut(G)$ is the identity.
+	
+	\item \textbf{Associatibity:} Given three automorphisms $\alpha, \beta, \gamma \in \Aut(G)$ and an arbitrary element $g \in G$:
+	\[
+		[\alpha \circ (\beta \circ \gamma)](g)
+		= \alpha \circ (\beta \circ \gamma(g))
+		= \alpha \circ (\beta(\gamma(g)))
+		= \alpha(\beta(\gamma(g)))
+		= [\alpha \circ \beta](\gamma(g))
+		= ([\alpha \circ \beta] \circ \gamma)(g)
+	\]
+\end{itemize}
+
+Hence, the group $\Aut(G)$ is a group under the binary composition operator $\circ$.
 
 % Author: Álvaro Fernández Barrero
 % Date: 2026-12-23
