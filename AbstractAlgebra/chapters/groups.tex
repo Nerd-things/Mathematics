@@ -248,12 +248,37 @@ Now, we need to verify if these are groups too.
 			= (g \ast g' \ast g'') \ast H
 			\\
 			& = [g \ast H] \ast [(g' \ast g'') \ast H]
-			= [g \ast H] = ([g' \ast H] \ast [g'' \ast H])
+			= [g \ast H] \ast ([g' \ast H] \ast [g'' \ast H])
 		\end{aligned}
 	\]
 \end{itemize}
 
 Hence, quotient groups are groups under the same operation as the groups involved in it.
+
+% Author: Álvaro Fernández Barrero
+% Date: 2026-12-26
+\subsubsection{Index}
+
+Let $H \le G$ be a subgroup of the group $(G, \ast)$. We define the index of $H$ in $G$, written as $[G:H]$, as:
+\[
+	[G:H] := |G/H| = |H \setminus G|
+\]
+
+% Author: Álvaro Fernández Barrero
+% Date: 2026-12-26
+\subsubsection{Lagrange's theorem}
+
+Let $(G, \ast)$ a finite group $(|G| < \infty)$ and $H \le G$ a subgroup. We know that $G/H = (\{g_1 \ast H, g_2 \ast H, \cdots, g_{[G:H]} \ast H\}, \ast)$ is a partition of $G$. Thus:
+
+\[
+	|G| = \sum_{\mu = 1}^{[G:H]} |g_\mu \ast H| = \sum_{\mu = 1}^{[G:H]} |H| = [G:H]|H|
+\]
+
+Therefore:
+
+\[
+	|G| = [G:H]|H| \implies [G:H] = \frac{|G|}{|H|}
+\]
 
 % Author: Álvaro Fernández Barrero
 % Date: 2026-12-14
@@ -569,3 +594,11 @@ Thus, the direct product gives as a result indeed another group.
 % Author: Álvaro Fernández Barrero
 % Date: 2026-12-24
 \subsubsection{Semidirect product}
+
+Let $(G, \ast)$, $(H, \odot)$ be two groups and $\varphi : H \to \Aut(G)$ be a homomorphism that takes an arbitrary element in $H$ and gives an automorphism in $G$. With it, we can define another operation semidirect product $G \rtimes_\varphi H$ as:
+
+\[
+	G \rtimes_\varphi H := (G \times H, \diamond), \text{ where } (g, h) \diamond (g', h') = (g \ast \varphi_h(g'), h \odot h')
+\]
+
+This is what we call as the exterior semidirect product, but there is an interior semidirect product too.
