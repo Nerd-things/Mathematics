@@ -194,22 +194,66 @@ Hence, $H = \langle g^\xi \rangle$ and, as $H$ is any arbitrary subgroup of $\la
 Let $(H, \ast) \leq (G, \ast)$ and $g \in G$. Then, a coset is defined as:
 
 \[
-	gH := \{g \ast h, h \in H\} \hspace{6em}  \quad Hg := \{h \ast g, h \in H\}
+	g \ast H := \{g \ast h, h \in H\} \hspace{6em} H \ast g := \{h \ast g, h \in H\}
 \]
-
-And the set of all cosets can be defined as:
-
-\[
-	G/H := \{gH, g \in G\} \hspace{6em} H \setminus G := \{Hg, g \in G\}
-\]
-
-Cosets can be ither disjoint or equal, which means that given any two elements $g_1, g_2  \in G$, either $g_1H = g_2H$ or $g_1 H \cap g_2 H = \varnothing$.
 
 % Author: Álvaro Fernández Barrero
 % Date: 2026-12-19
 \subsection{Normal subgroups}
 
-A group $H \unlhd G$ is a normal subgroup to another if and only if $gHg^{-1} \subseteq H, \forall g \in G$.
+A group $H \unlhd G$ is a normal subgroup to another group $G$ whose identity is $g_e$ if and only if $\forall g \in G, g \ast H = H \ast g$. Equivalently, if we add to both parts of the rquation the term $g^{-1}$:
+
+\[
+	\begin{aligned}
+		& g \ast H \ast g^{-1} = H \ast g \ast g^{-1}
+		\\
+		& \implies g \ast H \ast g^{-1} = H \ast g_e
+		\\
+		& \implies g \ast H \ast g^{-1} = H
+	\end{aligned}
+\]
+
+% Author: Álvaro Fernández Barrero
+% Date: 2026-12-26
+\subsection{Quotient groups}
+
+Let $H \unlhd G$ be a subgroup of the group $(G, \ast)$. Then, we define a quotient group as:
+\[
+	G/H := (\{g \ast H, g \in G\}, \ast) \hspace{6em} H \setminus G := (\{H \ast g, g \in G\}, \ast)
+\]
+
+Furthermore, using the properties of a normal subgroup, let $(g \ast H), (g' \ast H) \in G/H$ where $g' \in G$:
+\[
+	(g \ast H) \ast (g' \ast H)
+	= g \ast (H \ast g') \ast H
+	= g \ast (g' \ast H) \ast H
+	= g \ast g' \ast (H \ast H)
+	= (g \ast g') \ast H
+\]
+
+Now, we need to verify if these are groups too.
+
+\begin{itemize} 
+	\item \textbf{Closure:} Let $g \ast H, g' \ast H \in G/H$, thus $(g \ast H) \ast (g' \ast H) = (g \ast g') \ast H$ and, as $g \ast g' \in G$, $(g \ast g') \ast H \in G/H$.
+	
+	\item \textbf{Identity:} If we take any $g \ast H \in G/H$, $g \ast H = (g \ast g_e) \ast H$ if we consider $g_e \in G$ be the identity of the group. Thus, $(g \ast g_e) \ast H = (g \ast H) \ast (g_e \ast H)$ Therefore, $(g_e \ast H) \in G/H$ is an identity.
+	
+	\item \textbf{Inverse:} In a similar way and as we have proven that $g_e \ast H$ is the identity in $G/H$ where $g_e \in G$ is the identity of G, $g_e \ast H = (g \ast g^{-1}) \ast H$ where $g \in G$. Furthermore, $(g \ast g^{-1}) \ast H = (g \ast H) \ast (g^{-1} \ast H)$.
+	
+	\item \textbf{Associatibity:} Let $g \ast H, g' \ast H, g'' \ast H \in G/H$:
+	\[
+		\begin{aligned}
+			& ([g \ast H] \ast [g' \ast H]) \ast [g'' \ast H]
+			= [(g \ast g') \ast H] \ast [g'' \ast H]
+			= (g \ast g' \ast g'') \ast H
+			\\
+			& = [g \ast H] \ast [(g' \ast g'') \ast H]
+			= [g \ast H] = ([g' \ast H] \ast [g'' \ast H])
+		\end{aligned}
+	\]
+\end{itemize}
+
+Hence, quotient groups are groups under the same operation as the groups involved in it.
 
 % Author: Álvaro Fernández Barrero
 % Date: 2026-12-14
