@@ -198,6 +198,22 @@ Let $(H, \ast) \leq (G, \ast)$ and $g \in G$. Then, a coset is defined as:
 \]
 
 % Author: Álvaro Fernández Barrero
+% Date: 2026-12-27
+\subsubsection{Cosets are either disjoint or equal}
+
+Let $(H, \ast) \le (G, \ast)$. Consider the coset $[H \ast b], b \in G$ and an element $a \in [H \ast b]$ which implies that $a = h \ast b, h \in H$. Taking $x \in [H \ast a]$:
+\[
+	x = h' \ast a = h' \ast (h \ast b) = (h' \ast h) \ast b \in [H \ast b] \implies [H \ast a] \subseteq [H \ast b]
+\]
+
+Again, take $x' \in [H \ast b]$:
+\[
+	x' = h'' \ast b = h'' \ast (h^{-1} \ast a) = (h'' \ast h^{-1}) \ast a \in [H \ast a] \implies [H \ast b] \subseteq [H \ast a]
+\]
+
+As $[H \ast a] \subseteq [H \ast b]$ and $[H \ast b] \subseteq [H \ast a]$, $[H \ast a] = [H \ast b]$. In other words, if we have two cosets that at least share one element, these two cosets are equal. Therefore, as the only way possible to have two different cosets is that hey do not share any element, $[H \ast a] \cap [H \ast b] = \varnothing$.
+
+% Author: Álvaro Fernández Barrero
 % Date: 2026-12-19
 \subsection{Normal subgroups}
 
