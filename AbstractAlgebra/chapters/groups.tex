@@ -214,6 +214,18 @@ Again, take $x' \in [H \ast b]$:
 As $[H \ast a] \subseteq [H \ast b]$ and $[H \ast b] \subseteq [H \ast a]$, $[H \ast a] = [H \ast b]$. In other words, if we have two cosets that at least share one element, these two cosets are equal. Therefore, as the only way possible to have two different cosets is that hey do not share any element, $[H \ast a] \cap [H \ast b] = \varnothing$.
 
 % Author: Álvaro Fernández Barrero
+% Date: 2026-12-28
+\subsubsection{Cosets properties}
+
+There are a couple of interesting properties when it comes to cosets. Let $H \le G$ be a subset of the group $(G, \ast)$ with the elements $g, g' \in G$:
+
+\begin{itemize}
+	\item If $[H \ast g] = [H \ast g'], g \in [H \ast g'] \implies g = h \ast g'$ where $h \in H$. Thus $h = g \ast {g'}^{-1} \in H$. Therefore, as these two cosets are equal, $g \ast {g'}^{-1} \in H$.
+	
+	\item Following the previous proof, if we set $g' = h_e$ where $h_e \in H$ is the identity and set the same requisite $[H \ast g] = [H \ast h_e] = H$, it implies that $g \ast h_e^{-1} = g \in H$
+\end{itemize}
+
+% Author: Álvaro Fernández Barrero
 % Date: 2026-12-19
 \subsection{Normal subgroups}
 
@@ -395,6 +407,8 @@ Let $\phi : G_1 \to G_2$ be a homomorphism where $(G_1, \ast)$ and $(G_2, \ast)$
 	\item The \textbf{image} of $\phi$ as $\operatorname{im}(\phi) := \{\phi(g) : g \in G_1\}$
 \end{itemize}
 
+And $\ker(\phi) \unlhd G_1$, $\im(\phi) \le G_2$.
+
 % Author: Álvaro Fernández Barrero
 % Date: 2026-12-19
 \subsubsection{Injectivity, surjectivity \& bijectivity}
@@ -436,6 +450,28 @@ Given an homomorphism $\phi : G_1 \to G_2$ between two groups $(G_1, \ast)$ and 
 	\item \textbf{Surjectivity:} $\forall g_2 \in G_2, \exists g_1 : \phi(g_1) = g_2 \implies \im(\phi) = G_2$
 	\item \textbf{Bijectivity:}: The homomorphism is both injective and surjective.
 \end{itemize}
+
+% Author: Álvaro Fernández Barrero
+% Date: 2026-12-28
+\subsubsection{Cosets with kernels}
+
+Let $\phi : G \to H$ be a homomorphism where $(G, \ast)$ and $(H, \odot)$ are two groups with $g_e \in G, h_e \in H$ as identities and let $g, g' \in G$ two elements of the group such that $\phi(g) = \phi(g')$:
+
+\[
+\begin{aligned}
+	\phi(g) &= \phi(g')
+	\\
+	\implies \phi(g) \odot \phi(g')^{-1} &= \phi(g') \odot \phi(g')^{-1}
+	\\
+	\implies \phi(g) \odot \phi(g')^{-1} &= h_e
+	\\
+	\implies \phi(g) \odot \phi({g'}^{-1}) &= h_e
+	\\
+	\implies \phi(g \ast {g'}^{-1}) &= h_e
+\end{aligned}
+\]
+
+Therefore, we know by that that $g \ast {g'}^{-1} \in \ker(\phi) \implies \ker(\phi) \ast g = \ker(\phi) \ast g'$.
 
 % Author: Álvaro Fernández Barrero
 % Date: 2026-12-16
