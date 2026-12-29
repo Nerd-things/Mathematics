@@ -489,6 +489,119 @@ An isomorphism $\phi : G_1 \to G_2$ is a bijective homomorphism.
 % Date: 2026-12-19
 \subsubsection{First isomorphism theorem}
 
+Let $\phi : G_1 \to G_2$ be a homomorphism between the groups  $(G_1, \ast)$ and $(G_2, \odot)$, where $g_{e_1} \in G_1$ and $g_{e_2} \in G_2$ are the identities of their respective groups.
+
+As $\ker(\phi) \unlhd G_1$, we can define a new map  $\varphi : G_1/\ker(\phi) \to \im(\phi)$ such that:
+\[
+	\varphi(g \ast \ker(\phi)) = \phi(g)
+\]
+
+Now, we need to verify whether this map is well-defined,  whether it is a homomorphism and whether it is bijective.
+
+\begin{itemize}
+	\item \textbf{Well-definedness:} Let $g, g' \in G_1$ be two elements such that $g \ast \ker(\phi) = g' \ast \ker(\phi)$. As $\ker(\phi)$ is a normal subgroup, by the properties of cosets, $g \ast {g'}^{-1} \in \ker(\phi)$. Hence, by the definition of the kernel and the properties of homomorphisms:
+	
+	\[
+		\begin{aligned}
+			& \phi(g \ast {g'}^{-1}) = g_{e_2}
+			\\
+			& \implies \phi(g) \odot \phi({g'}^{-1}) 
+			= g_{e_2}
+			\\
+			& \implies \phi(g) \odot \phi(g')^{-1} 
+			= g_{e_2}
+			\\
+			& \implies \phi(g) = \phi(g')
+		\end{aligned}
+	\]
+	
+	Therefore:
+	
+	\[
+		\varphi(g \ast \ker(\phi)) = \varphi(g' \ast \ker(\phi))
+	\]
+	
+	Hence, $\varphi$ is well-defined, as its result does not  depend on the representative chosen for each coset.
+	
+	\item \textbf{Homomorphism:} Let $x, y \in G_1/\ker(\phi)$ be two arbitrary elements of the quotient group. These two elements can be written as  $x = g \ast \ker(\phi), y = g' \ast \ker(\phi)$, where $g, g' \in G_1$. Thus:
+	
+	\[
+		\begin{aligned}
+			\varphi(x \ast y)
+			&= \varphi((g \ast \ker(\phi)) 
+			\ast (g' \ast \ker(\phi)))
+			\\
+			&= \varphi((g \ast g') \ast \ker(\phi))
+			\\
+			&= \phi(g \ast g')
+			\\
+			&= \phi(g) \odot \phi(g')
+			\\
+			&= \varphi(g \ast \ker(\phi)) 
+			\odot \varphi(g' \ast \ker(\phi))
+			\\
+			&= \varphi(x) \odot \varphi(y)
+		\end{aligned}
+	\]
+	
+	Therefore, $\varphi$ is a homomorphism.
+	
+	\item \textbf{Injectivity:} Let $g, g' \in G_1$ be two elements such that: $\varphi(g \ast \ker(\phi)) = \varphi(g' \ast \ker(\phi))$. By the definition of $\varphi$:
+	
+	\[
+		\begin{aligned}
+			& \phi(g) = \phi(g')
+			\\
+			& \implies \phi(g) \odot \phi(g')^{-1} 
+			= g_{e_2}
+			\\
+			& \implies \phi(g) \odot \phi({g'}^{-1}) 
+			= g_{e_2}
+			\\
+			& \implies \phi(g \ast {g'}^{-1}) = g_{e_2}
+			\\
+			& \implies g \ast {g'}^{-1} \in \ker(\phi)
+		\end{aligned}
+	\]
+	
+	By the properties of cosets and the normality of $\ker(\phi)$:
+	
+	\[
+		g \ast \ker(\phi) = g' \ast \ker(\phi)
+	\]
+	
+	Therefore, $\varphi$ is injective.
+	
+	\item \textbf{Surjectivity:} Let $g_2 \in \im(\phi)$ be an arbitrary element of the image of $\phi$. By definition:
+	
+	\[
+		\exists g_1 \in G_1 : \phi(g_1) = g_2
+	\]
+	
+	Furthermore, as $g_1 \ast \ker(\phi) \in G_1/\ker(\phi)$:
+	
+	\[
+		\varphi(g_1 \ast \ker(\phi)) = \phi(g_1) = g_2
+	\]
+	
+	Therefore, every element of $\im(\phi)$ has at least one preimage in $G_1/\ker(\phi)$, meaning that $\varphi$ is surjective.
+\end{itemize}
+
+Hence, as $\varphi$ is a bijective homomorphism, it is an isomorphism and, therefore, $G_1/\ker(\phi) \cong \im(\phi)$.
+
+Furthermore, if $\phi$ is surjective, then $\im(\phi) = G_2$  and, consequently:
+
+\[
+	G_1/\ker(\phi) \cong G_2
+\]
+
+In case that, by any chance, this map is not surjective, we can force it and lead with the following and more general result:
+
+\[
+	G_1/\ker(\phi) \cong \im(\phi)
+\]
+
+
 % Author: Álvaro Fernández Barrero
 % Date: 2026-12-19
 \subsubsection{Second isomorphism theorem}
