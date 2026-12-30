@@ -1,5 +1,10 @@
 \newcommand\Sym{\operatorname{Sym}}
 \newcommand\Aut{\operatorname{Aut}}
+\newcommand\Inn{\operatorname{Inn}}
+\newcommand\Syl{\operatorname{Syl}}
+\newcommand\Orb{\operatorname{Orb}}
+\newcommand\Stab{\operatorname{Stab}}
+
 \newcommand\ord{\operatorname{ord}}
 \newcommand\card{\operatorname{card}}
 \newcommand\im{\operatorname{im}}
@@ -8,31 +13,29 @@
 % Date: 2026-12-11
 \section{Group theory}
 
-A group $(G, \ast)$ is a monoid that obeys the following additional condition:
+A group $(G, \ast, g_e)$ is a monoid that obeys the following additional condition:
 
 \begin{itemize}
-	\item \textbf{Inverse:} $\forall g \in G, \exists g^{-1} : g \ast g^{-1} = g^{-1} \ast g = g_e$
+	\item \textbf{Inverse:} $\forall g \in G, \exists g^{-1} \in G : g \ast g^{-1} = g^{-1} \ast g = g_e$.
 \end{itemize}
 
-Where $g_e$ is the neutral element of the group.
-
-Two neat examples are the groups $(\mathbb{Z}, +)$ and $(\mathbb{Q} \setminus \{0\}, \cdot)$.
+Two neat examples are the groups $(\mathbb{Z}, +, 0)$ and $(\mathbb{Q} \setminus \{0\}, \cdot, 1)$.
 
 % Author: Álvaro Fernández Barrero
 % Date: 2026-12-11
 \subsection{Abelian groups}
 
-An abelian or commutative group is a group $(G, \ast)$ which also satisfies:
+An abelian or commutative group is a group $(G, \ast, g_e)$ which also satisfies:
 
 \begin{itemize}
-	\item \textbf{Commutativity:} $\forall g_1, g_2 \in G, g_1 \ast g_2 = g_2 \ast g_1$
+	\item \textbf{Commutativity:} $\forall g_1, g_2 \in G, g_1 \ast g_2 = g_2 \ast g_1$.
 \end{itemize}
 
 % Author: Álvaro Fernández Barrero
 % Date: 2026-12-12
 \subsection{Inverse uniqueness}
 
-Let $g_1^{-1}, g_2^{-1} \in G$ be inverses of the element $g \in G$ and $g_e \in G$ be the identity in the group $(G, \ast)$. Thus:
+Let $g_1^{-1}, g_2^{-1} \in G$ be inverses of the element $g \in G$ in the group $(G, \ast, g_e)$. Thus:
 
 \[
 	g_1^{-1}
@@ -49,7 +52,7 @@ Therefore, as $g_1^{-1} = g_2^{-1}$, there can only be a single inverse for any 
 % Date: 2026-12-13
 \subsection{Inverse preservation}
 
-Let $g, g_e \in G$ in the group$(G, \ast)$ where $g_e$ is the identity. Therefore:
+Let $g \in G$ in the group $(G, \ast, g_e)$. Therefore:
 
 \[
 	\begin{aligned}
@@ -59,7 +62,7 @@ Let $g, g_e \in G$ in the group$(G, \ast)$ where $g_e$ is the identity. Therefor
 	\end{aligned}
 \]
 
-Hence:
+Hence, by the uniqueness of the inverse:
 
 \[
 	g = (g^{-1})^{-1}
@@ -69,15 +72,33 @@ Hence:
 % Date: 2026-12-12
 \subsection{Cancellation law}
 
-	Let $g_1, g_2, g_3 \in G$ be three elements in the group  $(G, \ast)$ where $g_1 \ast g_2 = g_1 \ast g_3$. by applying the operator $\ast$ both parts of the equiation by $g_1^{-1}$:
+Let $g_1, g_2, g_3 \in G$ be three elements in the group $(G, \ast, g_e)$ where $g_1 \ast g_2 = g_1 \ast g_3$. By applying the operator $\ast$ to both parts of the equation by $g_1^{-1}$:
 
 \[
 	\begin{aligned}
-		& g_1^{-1} \ast (g_1 \ast g_2) = g_1^{-1} \ast (g_1 \ast g_3)
+		& g_1^{-1} \ast (g_1 \ast g_2)
+		= g_1^{-1} \ast (g_1 \ast g_3)
 		\\
-		& (g_1^{-1} \ast g_1) \ast g_2 = (g_1^{-1} \ast g_1) \ast g_3
+		& (g_1^{-1} \ast g_1) \ast g_2
+		= (g_1^{-1} \ast g_1) \ast g_3
 		\\
 		& g_e \ast g_2 = g_e \ast g_3
+		\\
+		& g_2 = g_3
+	\end{aligned}
+\]
+
+In a similar way, if $g_2 \ast g_1 = g_3 \ast g_1$:
+
+\[
+	\begin{aligned}
+		& (g_2 \ast g_1) \ast g_1^{-1}
+		= (g_3 \ast g_1) \ast g_1^{-1}
+		\\
+		& g_2 \ast (g_1 \ast g_1^{-1})
+		= g_3 \ast (g_1 \ast g_1^{-1})
+		\\
+		& g_2 \ast g_e = g_3 \ast g_e
 		\\
 		& g_2 = g_3
 	\end{aligned}
@@ -87,7 +108,8 @@ Hence:
 % Date: 2026-12-12
 \subsection{The Socks-Shoes property}
 
-Let $g_1, g_2 \in G$ be two elements in the group $(G, \ast)$. Thus:
+Let $g_1, g_2 \in G$ be two elements in the group $(G, \ast, g_e)$. Thus:
+
 \[
 	(g_1 \ast g_2) \ast (g_2^{-1} \ast g_1^{-1})
 	= g_1 \ast (g_2 \ast g_2^{-1}) \ast g_1^{-1}
@@ -104,7 +126,8 @@ Hence:
 		= g_e
 		= (g_1 \ast g_2) \ast (g_1 \ast g_2)^{-1}
 		\\
-		& \implies g_2^{-1} \ast g_1^{-1} = (g_1 \ast g_2)^{-1}
+		& \implies g_2^{-1} \ast g_1^{-1}
+		= (g_1 \ast g_2)^{-1}
 	\end{aligned}
 \]
 
@@ -114,38 +137,316 @@ Hence:
 
 The order of a group represents the amount of elements the group has $|G| = \card(G)$ and is the same as the cardinality of the set involved in it.
 
-On the other hand, the order of an element of a group $g \in G$ where $g_e \in G$ in the identity of the set such as $\ord(g) = \min\{n \in \mathbb{Z}^+ : g^n = g_e\} \in \mathbb{Z}^+$. If this set is empty, we will state that $\ord(g) = \infty$.
+On the other hand, the order of an element $g \in G$ of a group $(G, \ast, g_e)$ is defined as:
+
+\[
+	\ord(g) := \min\{n \in \mathbb{Z}^+ : g^n = g_e\}
+\]
+
+If this set is empty, we will state that $\ord(g) = \infty$.
+
+\subsubsection{Powers of an element}
+
+Let $g \in G$ be an arbitrary element of the group $(G, \ast, g_e)$. We can define its integer powers as:
+
+\[
+	g^n :=
+	\begin{cases}
+		\underbrace{g \ast g \ast \cdots \ast g}_{n \text{ times}}
+		& n > 0
+		\\
+		g_e & n = 0
+		\\
+		(g^{-1})^{-n} & n < 0
+	\end{cases}
+\]
+
+By the associativity of $\ast$ and the properties of inverses, these powers satisfy:
+
+\[
+	\forall \mu, \nu \in \mathbb{Z},
+	\quad
+	g^\mu \ast g^\nu = g^{\mu + \nu}
+\]
+
+\[
+	(g^\mu)^\nu = g^{\mu \nu}
+	\hspace{4em}
+	(g^\mu)^{-1} = g^{-\mu}
+\]
+
+\subsubsection{Properties of the order of an element}
+
+Let $g \in G$ be an element of the group $(G, \ast, g_e)$ such that $\ord(g) < \infty$ and let $\mu \in \mathbb{Z}$. We can prove that:
+
+\[
+	g^\mu = g_e \iff \ord(g) \mid \mu
+\]
+
+Indeed, if $\ord(g) \mid \mu$, there must be a number $q \in \mathbb{Z}$ such that $\mu = \ord(g) \cdot q$. Hence:
+
+\[
+	g^\mu = g^{\ord(g) \cdot q} = (g^{\ord(g)})^q = g_e^q = g_e
+\]
+
+On the other hand, assume that $g^\mu = g_e$. By Euclid's division lemma, there are two numbers $q, r \in \mathbb{Z}$ where $0 \leqslant r < \ord(g)$ such that $\mu = \ord(g) \cdot q + r$. Thus:
+
+\[
+	\begin{aligned}
+		g_e
+		& = g^\mu
+		= g^{\ord(g) \cdot q + r}
+		= (g^{\ord(g)})^q \ast g^r
+		\\
+		& = g_e \ast g^r
+		= g^r
+	\end{aligned}
+\]
+
+As $\ord(g)$ is the smallest positive integer such that $g^{\ord(g)} = g_e$, it necessarily happens that $r = 0$. Therefore, $\ord(g) \mid \mu$.
+
+Furthermore, given two integers $\mu, \nu \in \mathbb{Z}$:
+
+\[
+	\begin{aligned}
+		g^\mu = g^\nu
+		&\iff g^\mu \ast g^{-\nu} = g_e
+		\\
+		&\iff g^{\mu - \nu} = g_e
+		\\
+		&\iff \ord(g) \mid (\mu - \nu)
+		\\
+		&\iff \mu \equiv \nu \pmod{\ord(g)}
+	\end{aligned}
+\]
+
+Another interesting property is the order of an arbitrary power $g^\mu$. As:
+
+\[
+	\gcd\left(
+		\frac{\ord(g)}{\gcd(\ord(g), \mu)},
+		\frac{\mu}{\gcd(\ord(g), \mu)}
+	\right) = 1
+\]
+
+For any $k \in \mathbb{Z}^+$:
+
+\[
+	\begin{aligned}
+		(g^\mu)^k = g_e
+		&\iff g^{\mu k} = g_e
+		\\
+		&\iff \ord(g) \mid \mu k
+		\\
+		&\iff
+		\frac{\ord(g)}{\gcd(\ord(g), \mu)}
+		\mid
+		\frac{\mu k}{\gcd(\ord(g), \mu)}
+		\\
+		&\iff
+		\frac{\ord(g)}{\gcd(\ord(g), \mu)} \mid k
+	\end{aligned}
+\]
+
+Therefore, the smallest positive value of $k$ satisfying this condition is $\frac{\ord(g)}{\gcd(\ord(g), \mu)}$:
+
+\[
+	\boxed{\ord(g^\mu) = \frac{\ord(g)}{\gcd(\ord(g), \mu)}}
+\]
+
+In particular, $\ord(g^{-1}) = \ord(g)$.
 
 % Author: Álvaro Fernández Barrero
 % Date: 2026-12-12
 \subsection{Subgroups}
 
-Let $(G, \ast)$ be a group and $H \subseteq G$ where $H \ne \varnothing$. If it happens that $(H, \ast)$ is a group under the same operation $\ast$, then $H$ is a subgroup of $G$ written as $H \le G$.
+Let $(G, \ast, g_e)$ be a group and $H \subseteq G$ where $H \ne \varnothing$. If it happens that $(H, \ast, g_e)$ is a group under the same operation $\ast$, then $H$ is a subgroup of $G$ written as $H \leqslant G$.
 
 There are two essential subgroups to any group:
 
 \begin{itemize}
-	\item Trivial group: $(\{g_e\}, \ast) \le G$. Where $g_e$ is the group's identity.
-	\item The group itself: $G \le G$
+	\item Trivial group: $(\{g_e\}, \ast, g_e) \leqslant G$.
+	\item The group itself: $G \leqslant G$.
 \end{itemize}
 
-Furthermore, if $H \le G$, $h_e = g_e$ where $h_e$ is the identity of $H$ and $g_e$ is the identity of $G$.
+Furthermore, if $(H, \ast, h_e) \leqslant (G, \ast, g_e)$, it necessarily happens that $h_e = g_e$.
+
+Indeed:
+
+\[
+	h_e \ast h_e = h_e = h_e \ast g_e
+\]
+
+By the cancellation law:
+
+\[
+	h_e = g_e
+\]
+
+\subsubsection{Subgroup criterion}
+
+Let $(G, \ast, g_e)$ be a group and $H \subseteq G$ where $H \ne \varnothing$. Then:
+
+\[
+	H \leqslant G
+	\iff
+	\forall h_1, h_2 \in H,
+	\quad h_1 \ast h_2^{-1} \in H
+\]
+
+If $H \leqslant G$, this property follows directly from the definition of a group. Now, we need to verify the converse.
+
+\begin{itemize}
+	\item \textbf{Identity:} As $H \ne \varnothing$, we can take an arbitrary element $h \in H$. Thus:
+
+	\[
+		h \ast h^{-1} = g_e \in H
+	\]
+
+	\item \textbf{Inverse:} Given $h \in H$, as $g_e \in H$:
+
+	\[
+		g_e \ast h^{-1} = h^{-1} \in H
+	\]
+
+	\item \textbf{Closure:} Let $h_1, h_2 \in H$. Since $h_2^{-1} \in H$:
+
+	\[
+		h_1 \ast (h_2^{-1})^{-1}
+		= h_1 \ast h_2 \in H
+	\]
+
+	\item \textbf{Associativity:} As every element in $H$ is also contained in $G$, the associativity of $\ast$ in $H$ follows from the associativity of $\ast$ in $G$.
+\end{itemize}
+
+Therefore, $(H, \ast, g_e)$ is a group and $H \leqslant G$.
 
 % Author: Álvaro Fernández Barrero
 % Date: 2026-12-12
 \subsubsection{Subgroups intersection}
 
-Let $(H_\mu, \ast) \le (G, \ast)$ where $\mu \in M \subseteq \mathbb{N}_0$ and $h_{\mu_1}, h_{\mu_2} \in \bigcap_{\mu \in M}H_\mu$. That means that $\forall H_\mu, h_{\mu_1}, h_{\mu_2} \in H_\mu$. As $H_\mu \le G$ and $h_{\mu_1} \ast h_{\mu_2}^{-1} \in H_\mu$, $\forall \mu \in M \implies h_{\mu_1} \ast h_{\mu_2}^{-1} \in \bigcap_{\mu \in M}H_\mu$. Therefore:
+Let $(H_\mu, \ast, g_e) \leqslant (G, \ast, g_e)$ where $\mu \in M$ and $M$ is an arbitrary nonempty index set.
+
+As $\forall \mu \in M, g_e \in H_\mu$:
 
 \[
-	\bigcap_{\mu \in M}H_\mu \le G
+	g_e \in \bigcap_{\mu \in M} H_\mu
+\]
+
+Now, let $h_1, h_2 \in \bigcap_{\mu \in M} H_\mu$. That means that $\forall \mu \in M, h_1, h_2 \in H_\mu$. As $H_\mu \leqslant G$ and $h_1 \ast h_2^{-1} \in H_\mu$:
+
+\[
+	\forall \mu \in M,
+	\quad h_1 \ast h_2^{-1} \in H_\mu
+	\implies
+	h_1 \ast h_2^{-1} \in \bigcap_{\mu \in M} H_\mu
+\]
+
+Therefore:
+
+\[
+	\bigcap_{\mu \in M} H_\mu \leqslant G
+\]
+
+\subsection{Generating sets}
+
+Let $(G, \ast, g_e)$ be a group and $S \subseteq G$ an arbitrary subset of it. We define the subgroup generated by $S$ as the intersection of all subgroups of $G$ that contain $S$:
+
+\[
+	\langle S \rangle :=
+	\bigcap_{\substack{H \leqslant G \\ S \subseteq H}} H
+\]
+
+By the properties of subgroups intersection:
+
+\[
+	\langle S \rangle \leqslant G
+\]
+
+Furthermore, as every subgroup involved in this intersection contains $S$, $\langle S \rangle$ is the smallest subgroup of $G$ that contains $S$.
+
+If it happens that $\langle S \rangle = G$, we will state that $S$ is a generating set of $G$.
+
+\subsubsection{Elements of a generated subgroup}
+
+Let $S \subseteq G$ be a subset of the group $(G, \ast, g_e)$. We can define another subset $S^{-1}$ as:
+
+\[
+	S^{-1} := \{s^{-1} : s \in S\}
+\]
+
+Now, consider the set:
+
+\[
+	P :=
+	\{g_e\}
+	\cup
+	\left\{
+		s_1 \ast s_2 \ast \cdots \ast s_n :
+		n \in \mathbb{Z}^+, \ 
+		s_1, \ldots, s_n \in S \cup S^{-1}
+	\right\}
+\]
+
+Let $x, y \in P$ be two elements that can be written as $x = s_1 \ast \cdots \ast s_n$ and $y = t_1 \ast \cdots \ast t_m$. By the Socks-Shoes property:
+
+\[
+	\begin{aligned}
+		x \ast y^{-1}
+		& = (s_1 \ast \cdots \ast s_n)
+		\ast (t_1 \ast \cdots \ast t_m)^{-1}
+		\\
+		& = s_1 \ast \cdots \ast s_n
+		\ast t_m^{-1} \ast \cdots \ast t_1^{-1}
+		\in P
+	\end{aligned}
+\]
+
+The same holds if either $x$ or $y$ is $g_e$. Therefore, $P \leqslant G$.
+
+As $P$ contains $S$, $\langle S \rangle \subseteq P$. On the other hand, any subgroup containing $S$ must contain all the products of its elements and their inverses. Thus, $P \subseteq \langle S \rangle$.
+
+Hence:
+
+\[
+	\boxed{
+		\langle S \rangle =
+		\{g_e\}
+		\cup
+		\left\{
+			s_1 \ast \cdots \ast s_n :
+			n \in \mathbb{Z}^+, \ 
+			s_1, \ldots, s_n \in S \cup S^{-1}
+		\right\}
+	}
+\]
+
+\subsubsection{Finitely generated groups}
+
+A group $(G, \ast, g_e)$ is said to be finitely generated if there is a finite subset $S \subseteq G$ such that:
+
+\[
+	G = \langle S \rangle
+\]
+
+If $S = \{g_1, g_2, \ldots, g_n\}$, this group can also be written as:
+
+\[
+	G = \langle g_1, g_2, \ldots, g_n \rangle
+\]
+
+Notice that a finitely generated group does not necessarily have a finite order. For instance, $(\mathbb{Z}, +, 0)$ is an infinite group generated by a single element:
+
+\[
+	\mathbb{Z} = \langle 1 \rangle
 \]
 
 % Author: Álvaro Fernández Barrero
 % Date: 2026-12-12
 \subsection{Cyclic groups}
 
-A cyclic group $(G, \ast)$ is a group that contains an element $g \in G$ such that: 
+A cyclic group $(G, \ast, g_e)$ is a group that contains an element $g \in G$ such that:
+
 \[
 	G = \langle g \rangle = \{g^n : n \in \mathbb{Z}\}
 \]
@@ -154,20 +455,28 @@ A cyclic group $(G, \ast)$ is a group that contains an element $g \in G$ such th
 % Date: 2026-12-12
 \subsubsection{Cyclic subgroups}
 
-Let $g \in G$ be an element of the group $(G, \ast)$ and $g_1', g_2' \in \langle g \rangle$. We can trivially state that $g \in \langle g \rangle$ as well. These two elements can be written as $g_1' = g^\mu, g_2' = g^\nu, \mu,\nu \in \mathbb{Z}$. Hence:
+Let $g \in G$ be an element of the group $(G, \ast, g_e)$ and $g_1', g_2' \in \langle g \rangle$. We can trivially state that $g \in \langle g \rangle$ as well. These two elements can be written as $g_1' = g^\mu, g_2' = g^\nu, \mu, \nu \in \mathbb{Z}$. Hence:
+
 \[
-	g_1' \ast g_2' = g^\mu \ast (g^\nu)^{-1} = g^\mu \ast g^{-\nu} = g^{\mu - \nu} \in \langle g \rangle
+	g_1' \ast (g_2')^{-1}
+	= g^\mu \ast (g^\nu)^{-1}
+	= g^\mu \ast g^{-\nu}
+	= g^{\mu - \nu} \in \langle g \rangle
 \]
 
-Therefore, $\langle g \rangle \le G$.
+Therefore, $\langle g \rangle \leqslant G$.
 
 % Author: Álvaro Fernández Barrero
 % Date: 2026-12-12
 \subsubsection{Commutativity of cyclic groups}
 
-Let $g^\mu, g^\nu \in \langle g \rangle, \mu,\nu \in \mathbb{Z}$. Hence:
+Let $g^\mu, g^\nu \in \langle g \rangle, \mu, \nu \in \mathbb{Z}$. Hence:
+
 \[
-	g^\mu \ast g^\nu = g^{\mu + \nu} = g^{\nu + \mu} = g^\nu \ast g^\mu
+	g^\mu \ast g^\nu
+	= g^{\mu + \nu}
+	= g^{\nu + \mu}
+	= g^\nu \ast g^\mu
 \]
 
 Therefore, any cyclic group is abelian.
@@ -176,60 +485,200 @@ Therefore, any cyclic group is abelian.
 % Date: 2026-12-12
 \subsubsection{Subgroups of cyclic groups are also cyclic}
 
-Let $H \le \langle g \rangle$ and $h \in H \implies h \in \langle g \rangle \implies h = g^\mu, \mu \in \mathbb{Z}$. Furthermore, let's define another number as $\xi = \min\{n \in \mathbb{Z}^+ : g^n \in \langle g \rangle\}$.
+Let $H \leqslant \langle g \rangle$ and $h \in H \implies h \in \langle g \rangle \implies h = g^\mu, \mu \in \mathbb{Z}$.
 
-By the Euclid's division lemma, we can find three numbers $q, r \in \mathbb{Z}$ where $0 \leqslant r < \xi$ such that $\mu = \xi q + r \implies r = \mu - \xi q$. Hence:
+If $H = \{g_e\}$, then $H = \langle g_e \rangle$ and, thus, $H$ is cyclic.
+
+Otherwise, as $H$ contains a nonidentity power of $g$ and also its inverse, we can define another number as:
+
 \[
-	g^r = g^{\mu - \xi q} = g^\mu \ast (g^\xi)^{-q} \in H
+	\xi = \min\{n \in \mathbb{Z}^+ : g^n \in H\}
 \]
 
-By how we have defined $\xi$, r must be 0 and, therefore, $g^\mu = g^{\xi q} = (g^\xi)^q \in \langle g^\xi \rangle$.
+By Euclid's division lemma, we can find two numbers $q, r \in \mathbb{Z}$ where $0 \leqslant r < \xi$ such that $\mu = \xi q + r \implies r = \mu - \xi q$. Hence:
 
-Hence, $H = \langle g^\xi \rangle$ and, as $H$ is any arbitrary subgroup of $\langle g \rangle$, we can claim that any subgroup of a cyclic group is, indeed, another cyclic group.
+\[
+	g^r
+	= g^{\mu - \xi q}
+	= g^\mu \ast (g^\xi)^{-q}
+	\in H
+\]
+
+By how we have defined $\xi$, $r$ must be $0$ and, therefore, $g^\mu = g^{\xi q} = (g^\xi)^q \in \langle g^\xi \rangle$.
+
+Hence, $H \subseteq \langle g^\xi \rangle$. Furthermore, as $g^\xi \in H$ and $H$ is a subgroup, $\langle g^\xi \rangle \subseteq H$.
+
+Therefore, $H = \langle g^\xi \rangle$ and, as $H$ is any arbitrary subgroup of $\langle g \rangle$, we can claim that any subgroup of a cyclic group is, indeed, another cyclic group.
+
+\subsubsection{Order of a cyclic subgroup}
+
+Let $g \in G$ be an element of the group $(G, \ast, g_e)$ such that $\ord(g) < \infty$. As every integer $\mu$ can be written as $\mu = \ord(g) \cdot q + r$ where $0 \leqslant r < \ord(g)$:
+
+\[
+	g^\mu
+	= g^{\ord(g) \cdot q + r}
+	= (g^{\ord(g)})^q \ast g^r
+	= g^r
+\]
+
+Therefore:
+
+\[
+	\langle g \rangle = \{g_e, g, g^2, \ldots, g^{\ord(g) - 1}\}
+\]
+
+Furthermore, these elements must be different from each other as, if $0 \leqslant \mu < \nu < \ord(g)$:
+
+\[
+	g^\mu = g^\nu
+	\implies g^{\nu - \mu} = g_e
+\]
+
+Which contradicts the minimality of $\ord(g)$.
+
+On the other hand, if $\ord(g) = \infty$, no two different integer powers of $g$ can be equal, as it would imply that some positive power of $g$ is $g_e$.
+
+Hence:
+
+\[
+	\boxed{|\langle g \rangle| = \ord(g)}
+\]
+
+Where both sides are understood to be infinite when $g$ has an infinite order.
 
 % Author: Álvaro Fernández Barrero
 % Date: 2026-12-19
 \subsection{Cosets}
 
-Let $(H, \ast) \leq (G, \ast)$ and $g \in G$. Then, a coset is defined as:
+Let $(H, \ast, g_e) \leqslant (G, \ast, g_e)$ and $g \in G$. Then, a coset is defined as:
 
 \[
-	g \ast H := \{g \ast h, h \in H\} \hspace{6em} H \ast g := \{h \ast g, h \in H\}
+	g \ast H := \{g \ast h : h \in H\}
+	\hspace{6em}
+	H \ast g := \{h \ast g : h \in H\}
+\]
+
+The coset $g \ast H$ is called a left coset, whereas $H \ast g$ is called a right coset.
+
+Furthermore, given two subsets $A, B \subseteq G$, we can extend the operation $\ast$ to these subsets as:
+
+\[
+	A \ast B := \{a \ast b : a \in A, \ b \in B\}
 \]
 
 % Author: Álvaro Fernández Barrero
 % Date: 2026-12-27
 \subsubsection{Cosets are either disjoint or equal}
 
-Let $(H, \ast) \le (G, \ast)$. Consider the coset $[H \ast b], b \in G$ and an element $a \in [H \ast b]$ which implies that $a = h \ast b, h \in H$. Taking $x \in [H \ast a]$:
+Let $(H, \ast, g_e) \leqslant (G, \ast, g_e)$. Consider the coset $H \ast b$, $b \in G$ and an element $a \in H \ast b$ which implies that $a = h \ast b$, $h \in H$. Taking $x \in H \ast a$:
+
 \[
-	x = h' \ast a = h' \ast (h \ast b) = (h' \ast h) \ast b \in [H \ast b] \implies [H \ast a] \subseteq [H \ast b]
+	x = h' \ast a
+	= h' \ast (h \ast b)
+	= (h' \ast h) \ast b
+	\in H \ast b
+	\implies H \ast a \subseteq H \ast b
 \]
 
-Again, take $x' \in [H \ast b]$:
+Again, take $x' \in H \ast b$:
+
 \[
-	x' = h'' \ast b = h'' \ast (h^{-1} \ast a) = (h'' \ast h^{-1}) \ast a \in [H \ast a] \implies [H \ast b] \subseteq [H \ast a]
+	x' = h'' \ast b
+	= h'' \ast (h^{-1} \ast a)
+	= (h'' \ast h^{-1}) \ast a
+	\in H \ast a
+	\implies H \ast b \subseteq H \ast a
 \]
 
-As $[H \ast a] \subseteq [H \ast b]$ and $[H \ast b] \subseteq [H \ast a]$, $[H \ast a] = [H \ast b]$. In other words, if we have two cosets that at least share one element, these two cosets are equal. Therefore, as the only way possible to have two different cosets is that hey do not share any element, $[H \ast a] \cap [H \ast b] = \varnothing$.
+As $H \ast a \subseteq H \ast b$ and $H \ast b \subseteq H \ast a$, $H \ast a = H \ast b$.
+
+Now, assume that there is an element $x \in (H \ast a) \cap (H \ast b)$. By what we have just proven:
+
+\[
+	H \ast x = H \ast a
+	\hspace{4em}
+	H \ast x = H \ast b
+\]
+
+Thus:
+
+\[
+	H \ast a = H \ast x = H \ast b
+\]
+
+In other words, if we have two cosets that at least share one element, these two cosets are equal. Therefore, the only way possible to have two different cosets is that they do not share any element:
+
+\[
+	H \ast a \ne H \ast b
+	\implies
+	(H \ast a) \cap (H \ast b) = \varnothing
+\]
+
+The same result can be proven for left cosets.
 
 % Author: Álvaro Fernández Barrero
 % Date: 2026-12-28
 \subsubsection{Cosets properties}
 
-There are a couple of interesting properties when it comes to cosets. Let $H \le G$ be a subset of the group $(G, \ast)$ with the elements $g, g' \in G$:
+There are a couple of interesting properties when it comes to cosets. Let $H \leqslant G$ be a subset of the group $(G, \ast, g_e)$ with the elements $g, g' \in G$:
 
 \begin{itemize}
-	\item If $[H \ast g] = [H \ast g'], g \in [H \ast g'] \implies g = h \ast g'$ where $h \in H$. Thus $h = g \ast {g'}^{-1} \in H$. Therefore, as these two cosets are equal, $g \ast {g'}^{-1} \in H$.
-	
-	\item Following the previous proof, if we set $g' = h_e$ where $h_e \in H$ is the identity and set the same requisite $[H \ast g] = [H \ast h_e] = H$, it implies that $g \ast h_e^{-1} = g \in H$
+	\item If $H \ast g = H \ast g'$, $g \in H \ast g' \implies g = h \ast g'$ where $h \in H$. Thus $h = g \ast {g'}^{-1} \in H$.
+
+	Conversely, if $g \ast {g'}^{-1} \in H$, then:
+
+	\[
+		g = (g \ast {g'}^{-1}) \ast g' \in H \ast g'
+	\]
+
+	Therefore:
+
+	\[
+		H \ast g = H \ast g'
+		\iff g \ast {g'}^{-1} \in H
+	\]
+
+	\item Following an analogous proof for left cosets:
+
+	\[
+		g \ast H = g' \ast H
+		\iff {g'}^{-1} \ast g \in H
+	\]
+
+	\item Following the previous proof, if we set $g' = g_e$ and set the same requisite $H \ast g = H \ast g_e = H$, it implies that $g \ast g_e^{-1} = g \in H$.
+
+	\[
+		H \ast g = H
+		\iff g \in H
+		\iff g \ast H = H
+	\]
+
+	\item Let $\phi : H \to g \ast H$ be a map such that $\phi(h) = g \ast h$. Given two elements $h_1, h_2 \in H$:
+
+	\[
+		\phi(h_1) = \phi(h_2)
+		\implies g \ast h_1 = g \ast h_2
+		\implies h_1 = h_2
+	\]
+
+	Furthermore, every element $x \in g \ast H$ can be written as $x = g \ast h = \phi(h)$ where $h \in H$. Therefore, $\phi$ is bijective and, consequently:
+
+	\[
+		|g \ast H| = |H|
+	\]
+
+	Analogously:
+
+	\[
+		|H \ast g| = |H|
+	\]
 \end{itemize}
 
 % Author: Álvaro Fernández Barrero
 % Date: 2026-12-19
 \subsection{Normal subgroups}
 
-A group $H \unlhd G$ is a normal subgroup to another group $G$ whose identity is $g_e$ if and only if $\forall g \in G, g \ast H = H \ast g$. Equivalently, if we add to both parts of the rquation the term $g^{-1}$:
+A group $H \unlhd G$ is a normal subgroup of another group $(G, \ast, g_e)$ if and only if $\forall g \in G, g \ast H = H \ast g$. Equivalently, if we apply to both parts of the equation the term $g^{-1}$:
 
 \[
 	\begin{aligned}
@@ -241,16 +690,59 @@ A group $H \unlhd G$ is a normal subgroup to another group $G$ whose identity is
 	\end{aligned}
 \]
 
+Therefore:
+
+\[
+	H \unlhd G
+	\iff
+	\forall g \in G, \quad g \ast H \ast g^{-1} = H
+\]
+
+In a similar way, we can express this condition in terms of the elements in $H$:
+
+\[
+	H \unlhd G
+	\iff
+	\forall g \in G, \ \forall h \in H,
+	\quad g \ast h \ast g^{-1} \in H
+\]
+
+Indeed, if $g \ast H \ast g^{-1} \subseteq H$ for every $g \in G$, then:
+
+\[
+	g^{-1} \ast H \ast g \subseteq H
+	\implies H \subseteq g \ast H \ast g^{-1}
+\]
+
+Therefore, both subsets must be equal.
+
+\subsubsection{Normal subgroups of abelian groups}
+
+Let $(G, \ast, g_e)$ be an abelian group and $H \leqslant G$. Given two arbitrary elements $g \in G$ and $h \in H$:
+
+\[
+	g \ast h \ast g^{-1}
+	= h \ast g \ast g^{-1}
+	= h \ast g_e
+	= h \in H
+\]
+
+Therefore, every subgroup of an abelian group is a normal subgroup.
+
 % Author: Álvaro Fernández Barrero
 % Date: 2026-12-26
 \subsection{Quotient groups}
 
-Let $H \unlhd G$ be a subgroup of the group $(G, \ast)$. Then, we define a quotient group as:
+Let $H \unlhd G$ be a subgroup of the group $(G, \ast, g_e)$. Then, we define a quotient group as:
+
 \[
-	G/H := (\{g \ast H, g \in G\}, \ast) \hspace{6em} H \setminus G := (\{H \ast g, g \in G\}, \ast)
+	G/H := (\{g \ast H : g \in G\}, \ast, H)
+	\hspace{4em}
+	H \setminus G := (\{H \ast g : g \in G\}, \ast, H)
 \]
 
-Furthermore, using the properties of a normal subgroup, let $(g \ast H), (g' \ast H) \in G/H$ where $g' \in G$:
+Furthermore, using the properties of a normal subgroup, let $g \ast H, g' \ast H \in G/H$:
+
 \[
 	(g \ast H) \ast (g' \ast H)
 	= g \ast (H \ast g') \ast H
@@ -261,52 +753,183 @@ Furthermore, using the properties of a normal subgroup, let $(g \ast H), (g' \as
 
 Now, we need to verify if these are groups too.
 
-\begin{itemize} 
-	\item \textbf{Closure:} Let $g \ast H, g' \ast H \in G/H$, thus $(g \ast H) \ast (g' \ast H) = (g \ast g') \ast H$ and, as $g \ast g' \in G$, $(g \ast g') \ast H \in G/H$.
-	
-	\item \textbf{Identity:} If we take any $g \ast H \in G/H$, $g \ast H = (g \ast g_e) \ast H$ if we consider $g_e \in G$ be the identity of the group. Thus, $(g \ast g_e) \ast H = (g \ast H) \ast (g_e \ast H)$ Therefore, $(g_e \ast H) \in G/H$ is an identity.
-	
-	\item \textbf{Inverse:} In a similar way and as we have proven that $g_e \ast H$ is the identity in $G/H$ where $g_e \in G$ is the identity of G, $g_e \ast H = (g \ast g^{-1}) \ast H$ where $g \in G$. Furthermore, $(g \ast g^{-1}) \ast H = (g \ast H) \ast (g^{-1} \ast H)$.
-	
-	\item \textbf{Associatibity:} Let $g \ast H, g' \ast H, g'' \ast H \in G/H$:
+\begin{itemize}
+	\item \textbf{Well-definedness:} Let $g \ast H = x \ast H$ and $g' \ast H = y \ast H$. By the properties of cosets, there are two elements $h_1, h_2 \in H$ such that $g = x \ast h_1$ and $g' = y \ast h_2$. Hence:
+
 	\[
 		\begin{aligned}
-			& ([g \ast H] \ast [g' \ast H]) \ast [g'' \ast H]
-			= [(g \ast g') \ast H] \ast [g'' \ast H]
-			= (g \ast g' \ast g'') \ast H
+			g \ast g'
+			& = x \ast h_1 \ast y \ast h_2
 			\\
-			& = [g \ast H] \ast [(g' \ast g'') \ast H]
-			= [g \ast H] \ast ([g' \ast H] \ast [g'' \ast H])
+			& = x \ast y
+			\ast (y^{-1} \ast h_1 \ast y)
+			\ast h_2
+		\end{aligned}
+	\]
+
+	As $H \unlhd G$, $y^{-1} \ast h_1 \ast y \in H$ and, consequently:
+
+	\[
+		(y^{-1} \ast h_1 \ast y) \ast h_2 \in H
+	\]
+
+	Therefore:
+
+	\[
+		(g \ast g') \ast H = (x \ast y) \ast H
+	\]
+
+	Hence, the result of the operation does not depend on the representative chosen for each coset.
+
+	\item \textbf{Closure:} Let $g \ast H, g' \ast H \in G/H$, thus $(g \ast H) \ast (g' \ast H) = (g \ast g') \ast H$ and, as $g \ast g' \in G$, $(g \ast g') \ast H \in G/H$.
+
+	\item \textbf{Identity:} If we take any $g \ast H \in G/H$:
+
+	\[
+		\begin{aligned}
+			(g \ast H) \ast H
+			& = (g \ast H) \ast (g_e \ast H)
+			\\
+			& = (g \ast g_e) \ast H
+			= g \ast H
+		\end{aligned}
+	\]
+
+	In a similar way, $H \ast (g \ast H) = g \ast H$. Therefore, $H \in G/H$ is the identity.
+
+	\item \textbf{Inverse:} In a similar way and as we have proven that $H$ is the identity in $G/H$:
+
+	\[
+		(g \ast H) \ast (g^{-1} \ast H)
+		= (g \ast g^{-1}) \ast H
+		= g_e \ast H
+		= H
+	\]
+
+	Analogously:
+
+	\[
+		(g^{-1} \ast H) \ast (g \ast H) = H
+	\]
+
+	Therefore:
+
+	\[
+		(g \ast H)^{-1} = g^{-1} \ast H
+	\]
+
+	\item \textbf{Associativity:} Let $g \ast H, g' \ast H, g'' \ast H \in G/H$:
+
+	\[
+		\begin{aligned}
+			& ((g \ast H) \ast (g' \ast H))
+			\ast (g'' \ast H)
+			\\
+			& = ((g \ast g') \ast H)
+			\ast (g'' \ast H)
+			\\
+			& = (g \ast g' \ast g'') \ast H
+			\\
+			& = (g \ast H)
+			\ast ((g' \ast g'') \ast H)
+			\\
+			& = (g \ast H)
+			\ast ((g' \ast H) \ast (g'' \ast H))
 		\end{aligned}
 	\]
 \end{itemize}
 
-Hence, quotient groups are groups under the same operation as the groups involved in it.
+Hence, quotient groups are groups under the operation induced by the groups involved in them.
 
 % Author: Álvaro Fernández Barrero
 % Date: 2026-12-26
 \subsubsection{Index}
 
-Let $H \le G$ be a subgroup of the group $(G, \ast)$. We define the index of $H$ in $G$, written as $[G:H]$, as:
+Let $H \leqslant G$ be a subgroup of the group $(G, \ast, g_e)$. We define the index of $H$ in $G$, written as $[G : H]$, as:
+
 \[
-	[G:H] := |G/H| = |H \setminus G|
+	[G : H] := |\{g \ast H : g \in G\}|
+	= |\{H \ast g : g \in G\}|
+\]
+
+Indeed, we can define a bijective map between the sets of left and right cosets as:
+
+\[
+	\phi(g \ast H) := H \ast g^{-1}
+\]
+
+If $H \unlhd G$, these sets are also quotient groups and, therefore:
+
+\[
+	[G : H] = |G/H| = |H \setminus G|
 \]
 
 % Author: Álvaro Fernández Barrero
 % Date: 2026-12-26
 \subsubsection{Lagrange's theorem}
 
-Let $(G, \ast)$ a finite group $(|G| < \infty)$ and $H \le G$ a subgroup. We know that $G/H = (\{g_1 \ast H, g_2 \ast H, \cdots, g_{[G:H]} \ast H\}, \ast)$ is a partition of $G$. Thus:
+Let $(G, \ast, g_e)$ be a finite group $(|G| < \infty)$ and $H \leqslant G$ a subgroup. We know that the set of its distinct left cosets:
 
 \[
-	|G| = \sum_{\mu = 1}^{[G:H]} |g_\mu \ast H| = \sum_{\mu = 1}^{[G:H]} |H| = [G:H]|H|
+	\{g_1 \ast H, g_2 \ast H, \cdots, g_{[G : H]} \ast H\}
+\]
+
+Is a partition of $G$. Thus:
+
+\[
+	|G|
+	= \sum_{\mu = 1}^{[G : H]} |g_\mu \ast H|
+	= \sum_{\mu = 1}^{[G : H]} |H|
+	= [G : H]|H|
 \]
 
 Therefore:
 
 \[
-	|G| = [G:H]|H| \implies [G:H] = \frac{|G|}{|H|}
+	|G| = [G : H]|H|
+	\implies
+	\boxed{[G : H] = \frac{|G|}{|H|}}
 \]
+
+Hence, the order of any subgroup of a finite group must divide the order of the group itself:
+
+\[
+	H \leqslant G \implies |H| \mid |G|
+\]
+
+\subsubsection{Consequences of Lagrange's theorem}
+
+Let $(G, \ast, g_e)$ be a finite group and $g \in G$. As $\langle g \rangle \leqslant G$, by Lagrange's theorem:
+
+\[
+	|\langle g \rangle| \mid |G|
+	\implies \ord(g) \mid |G|
+\]
+
+Furthermore, we can write $|G| = q\ord(g)$ where $q \in \mathbb{Z}^+$. Therefore:
+
+\[
+	g^{|G|}
+	= g^{q\ord(g)}
+	= (g^{\ord(g)})^q
+	= g_e^q
+	= g_e
+\]
+
+Another consequence of this theorem is that every group of prime order is cyclic. Indeed, let $|G| = p$ where $p$ is a prime number and take an arbitrary element $g \in G \setminus \{g_e\}$. By Lagrange's theorem:
+
+\[
+	\ord(g) \mid p
+\]
+
+As $g \ne g_e$, $\ord(g) \ne 1$ and, therefore, $\ord(g) = p$. Hence:
+
+\[
+	|\langle g \rangle| = p = |G|
+	\implies G = \langle g \rangle
+\]
+
+Therefore, any group of prime order is cyclic and, consequently, abelian.
 
 % Author: Álvaro Fernández Barrero
 % Date: 2026-12-14
@@ -315,169 +938,289 @@ Therefore:
 A homomorphism is a map $\phi : G_1 \to G_2$ such that:
 
 \begin{itemize}
-	\item $(G_1, \ast)$ and $(G_2, \odot)$ are two groups that may or may not have the same operator.
-	\item $\forall g_1, g_2 \in G_1, \phi(g_1 \ast g_2) = \phi(g_1) \odot \phi(g_2)$
+	\item $(G_1, \ast, g_{e_1})$ and $(G_2, \odot, g_{e_2})$ are two groups that may or may not have the same operator.
+	\item $\forall g_1, g_2 \in G_1, \phi(g_1 \ast g_2) = \phi(g_1) \odot \phi(g_2)$.
 \end{itemize}
 
 % Author: Álvaro Fernández Barrero
 % Date: 2026-12-15
 \subsubsection{Identity leads to identity}
 
-Let $\phi : G_1 \to G_2$ be a homomorphism from the group $(G_1, \ast)$ to the group $(G_2, \odot)$ and $g_{e_1} \in G_1, g_{e_2} \in G_2$ be the identities of their respective groups. Then:
+Let $\phi : G_1 \to G_2$ be a homomorphism from the group $(G_1, \ast, g_{e_1})$ to the group $(G_2, \odot, g_{e_2})$. Then:
 
 \[
-	\phi(g_{e_1}) =	\phi(g_{e_1} \ast g_{e_1}) = \phi(g_{e_1}) \odot \phi(g_{e_1})
+	\phi(g_{e_1})
+	= \phi(g_{e_1} \ast g_{e_1})
+	= \phi(g_{e_1}) \odot \phi(g_{e_1})
 \]
 
 Thus, we are left with the equation:
 
 \[
-	\phi(g_{e_1}) = \phi(g_{e_1}) \odot \phi(g_{e_1})
+	\phi(g_{e_1})
+	= \phi(g_{e_1}) \odot \phi(g_{e_1})
 \]
 
-As the inverse must exist, we can add to both sides of the equation the inverse of the result:
+As the inverse must exist, we can apply to both sides of the equation the inverse of the result:
 
 \[
-	\phi(g_{e_1})^{-1} \odot \phi(g_{e_1}) = \phi(g_{e_1})^{-1} \odot \phi(g_{e_1}) \odot \phi(g_{e_1})
+	\phi(g_{e_1})^{-1} \odot \phi(g_{e_1})
+	= \phi(g_{e_1})^{-1}
+	\odot \phi(g_{e_1}) \odot \phi(g_{e_1})
 \]
 
-Since $\phi(g_{e_1}) \in G_2$, we have in both sides of the equation an element of the group $G_2$ with its inverse, which gave the identity:
+Since $\phi(g_{e_1}) \in G_2$, we have in both sides of the equation an element of the group $G_2$ with its inverse, which gives the identity:
 
 \[
-	g_{e_2} = g_{e_2} \odot \phi(g_{e_1}) = \phi(g_{e_1})
+	g_{e_2} = g_{e_2} \odot \phi(g_{e_1})
+	= \phi(g_{e_1})
 \]
 
 % Author: Álvaro Fernández Barrero
 % Date: 2026-12-16
 \subsubsection{Inverse of a homomorphism}
 
-Let $\phi : G_1 \to G_2$ be a homomorphism between the groups $(G_1, \ast)$, $(G_2. \odot)$, $g_1 \in G_1$ and $g_2 \in G_2$ be two elements of these groups and $g_{e_1} \in G_1$, $g_{e_2} \in G_2$ the identities of each group. By the last theorem proven:
+Let $\phi : G_1 \to G_2$ be a homomorphism between the groups $(G_1, \ast, g_{e_1})$, $(G_2, \odot, g_{e_2})$ and $g_1 \in G_1$. By the last theorem proven:
 
 \[
-	\phi(g_{e_1}) = \phi(g_1^{-1} \ast g_1) = g_{e_2}
+	\phi(g_{e_1})
+	= \phi(g_1^{-1} \ast g_1)
+	= g_{e_2}
 \]
 
 By the homomorphism's definition:
 
 \[
-	\phi(g_1^{-1} \ast g_1) = \phi(g_1^{-1}) \odot \phi(g_1) = g_{e_2}
+	\phi(g_1^{-1} \ast g_1)
+	= \phi(g_1^{-1}) \odot \phi(g_1)
+	= g_{e_2}
 \]
 
-We add to both sides of the equation the term $\phi(g_1)^{-1}$:
+We apply to both sides of the equation the term $\phi(g_1)^{-1}$:
 
 \[
 	\begin{aligned}
-		& \phi(g_1^{-1}) \odot \phi(g_1) \odot \phi(g_1)^{-1} = g_{e_2} \odot \phi(g_1)^{-1}
+		& \phi(g_1^{-1}) \odot \phi(g_1)
+		\odot \phi(g_1)^{-1}
+		= g_{e_2} \odot \phi(g_1)^{-1}
 		\\
-		& \implies \phi(g_1^{-1}) \odot g_{e_2} = \phi(g_1)^{-1}
+		& \implies \phi(g_1^{-1}) \odot g_{e_2}
+		= \phi(g_1)^{-1}
 		\\
 		& \implies \phi(g_1^{-1}) = \phi(g_1)^{-1}
 	\end{aligned}
 \]
 
-Therefore, the inverse of the homomorphism of an arbitrary element of a group is the same as the proper homomorphism of the inverse fo that arbitrary element.
+Therefore, the inverse of the homomorphism of an arbitrary element of a group is the same as the proper homomorphism of the inverse of that arbitrary element.
 
 % Author: Álvaro Fernández Barrero
 % Date: 2026-12-17
 \subsubsection{Power of a homomorphism}
 
-Let $\phi : G_1 \to G_2$ be a homomorphism between two groups $(G_1, \ast)$ and $(G_2, \odot)$ and $g \in G_1$ be an element in the domain. Thus, we can state by the homomorphisms's definition that:
+Let $\phi : G_1 \to G_2$ be a homomorphism between two groups $(G_1, \ast, g_{e_1})$ and $(G_2, \odot, g_{e_2})$ and $g \in G_1$ be an element in the domain. Thus, we can state by the homomorphism's definition that, for $\mu \in \mathbb{Z}^+$:
 
 \[
 	\phi(g^\mu)
 	= \phi(g \ast g \ast g \ast \cdots \ast g)
-	= \phi(g) \odot \phi(g) \odot \phi(g) \odot \cdots \odot \phi(g)
+	= \phi(g) \odot \phi(g) \odot \phi(g)
+	\odot \cdots \odot \phi(g)
+	= \phi(g)^\mu
+\]
+
+Furthermore, if $\mu = 0$:
+
+\[
+	\phi(g^0) = \phi(g_{e_1})
+	= g_{e_2}
+	= \phi(g)^0
+\]
+
+If $\mu < 0$:
+
+\[
+	\phi(g^\mu)
+	= \phi((g^{-1})^{-\mu})
+	= \phi(g^{-1})^{-\mu}
+	= (\phi(g)^{-1})^{-\mu}
 	= \phi(g)^\mu
 \]
 
 Therefore:
 
 \[
-	\phi(g^\mu) = \phi(g)^\mu
+	\forall \mu \in \mathbb{Z},
+	\quad \phi(g^\mu) = \phi(g)^\mu
 \]
 
 % Author: Álvaro Fernández Barrero
 % Date: 2026-12-19
 \subsubsection{Kernel \& image}
 
-Let $\phi : G_1 \to G_2$ be a homomorphism where $(G_1, \ast)$ and $(G_2, \ast)$ are groups and $g_{e_2} \in G_2$ be identity if $G_2$. Given this situation, we can define two new essential concepts:
+Let $\phi : G_1 \to G_2$ be a homomorphism where $(G_1, \ast, g_{e_1})$ and $(G_2, \odot, g_{e_2})$ are groups. Given this situation, we can define two new essential concepts:
 
 \begin{itemize}
-	\item The \textbf{kernel} of $\phi$ as $\ker(\phi) := \{g \in G_1 : \phi(g) = g_{e_2}$\}
-	\item The \textbf{image} of $\phi$ as $\operatorname{im}(\phi) := \{\phi(g) : g \in G_1\}$
+	\item The \textbf{kernel} of $\phi$ as $\ker(\phi) := \{g \in G_1 : \phi(g) = g_{e_2}\}$.
+	\item The \textbf{image} of $\phi$ as $\im(\phi) := \{\phi(g) : g \in G_1\}$.
 \end{itemize}
 
-And $\ker(\phi) \unlhd G_1$, $\im(\phi) \le G_2$.
+Now, we need to verify that $\ker(\phi) \unlhd G_1$ and $\im(\phi) \leqslant G_2$.
+
+Let $k_1, k_2 \in \ker(\phi)$. By the properties of homomorphisms:
+
+\[
+	\phi(k_1 \ast k_2^{-1})
+	= \phi(k_1) \odot \phi(k_2)^{-1}
+	= g_{e_2} \odot g_{e_2}^{-1}
+	= g_{e_2}
+\]
+
+Therefore, $k_1 \ast k_2^{-1} \in \ker(\phi)$ and, as $g_{e_1} \in \ker(\phi)$:
+
+\[
+	\ker(\phi) \leqslant G_1
+\]
+
+Furthermore, if $g \in G_1$ and $k \in \ker(\phi)$:
+
+\[
+	\begin{aligned}
+		\phi(g \ast k \ast g^{-1})
+		& = \phi(g) \odot \phi(k) \odot \phi(g)^{-1}
+		\\
+		& = \phi(g) \odot g_{e_2} \odot \phi(g)^{-1}
+		\\
+		& = g_{e_2}
+	\end{aligned}
+\]
+
+Hence:
+
+\[
+	g \ast k \ast g^{-1} \in \ker(\phi)
+	\implies \ker(\phi) \unlhd G_1
+\]
+
+On the other hand, let $h_1, h_2 \in \im(\phi)$. By definition, there are two elements $g_1, g_2 \in G_1$ such that $h_1 = \phi(g_1)$ and $h_2 = \phi(g_2)$. Thus:
+
+\[
+	h_1 \odot h_2^{-1}
+	= \phi(g_1) \odot \phi(g_2)^{-1}
+	= \phi(g_1 \ast g_2^{-1})
+	\in \im(\phi)
+\]
+
+Therefore, by the subgroup criterion:
+
+\[
+	\boxed{\ker(\phi) \unlhd G_1
+	\hspace{4em}
+	\im(\phi) \leqslant G_2}
+\]
 
 % Author: Álvaro Fernández Barrero
 % Date: 2026-12-19
 \subsubsection{Injectivity, surjectivity \& bijectivity}
 
-Given an homomorphism $\phi : G_1 \to G_2$ between two groups $(G_1, \ast)$ and $(G_2, \odot)$ with identities $g_{e_1} \in G_1$ and $g_{e_2} \in G_2$ respectively, we can analyze the behaviour of it and defined a few more concepts to describe it:
+Given a homomorphism $\phi : G_1 \to G_2$ between two groups $(G_1, \ast, g_{e_1})$ and $(G_2, \odot, g_{e_2})$, we can analyze the behaviour of it and define a few more concepts to describe it:
 
 \begin{itemize}
-	\item
-	\textbf{Injectivity:} $\forall g_1, g_1' \in G_1, \phi(g_1) = \phi(g_1') \iff g_1 = g_1' \implies \ker(\phi) = \{g_{e_2}\}$
-	
-	Another way to think if injectivity is following the definition's equation:
-	
+	\item \textbf{Injectivity:} $\forall g_1, g_1' \in G_1, \phi(g_1) = \phi(g_1') \iff g_1 = g_1'$.
+
+	Another way to think of injectivity is following the definition's equation:
+
 	\[
-	\phi(g_1) = \phi(g_1') \iff g_1 = g_1'
+		\phi(g_1) = \phi(g_1')
+		\iff g_1 = g_1'
 	\]
-	
+
 	If we include in both sides of the equation the term $\phi(g_1')^{-1}$:
-	
+
 	\[
-	\begin{aligned}
-		& \phi(g_1) \odot \phi(g_1')^{-1} = \phi(g_1') \odot \phi(g_1')^{-1}
-		\\
-		& \phi(g_1) \odot \phi(g_1'^{-1}) = g_{e_2}
-		\\
-		& \phi(g_1 \ast g_1'^{-1}) = g_{e_2}
-	\end{aligned}
+		\begin{aligned}
+			& \phi(g_1) \odot \phi(g_1')^{-1}
+			= \phi(g_1') \odot \phi(g_1')^{-1}
+			\\
+			& \phi(g_1) \odot \phi(g_1'^{-1}) = g_{e_2}
+			\\
+			& \phi(g_1 \ast g_1'^{-1}) = g_{e_2}
+		\end{aligned}
 	\]
-	
-	As we know by definition that $g_1$ must be equal to $g_1'$, $g_1 \ast g_1'^{-1} = g_{e_1}$:
-	
+
+	As $\phi$ is injective, comparing any $k \in \ker(\phi)$ with $g_{e_1}$:
+
 	\[
-	\phi(g_1 \ast g_1'^{-1}) = \phi(g_{e_1}) = g_{e_2}
+		\phi(k) = g_{e_2} = \phi(g_{e_1})
+		\implies k = g_{e_1}
 	\]
-	
-	Thus, we see that necessarily, the only element in $G_1$ that maps to $g_{e_2}$ assuming injectivity is $g_{e_1}$, which allow us to write another definition of injectivity as:
-	
-	$\ker(\phi) = \{g_{e_1}\}$.
-	
-	\item \textbf{Surjectivity:} $\forall g_2 \in G_2, \exists g_1 : \phi(g_1) = g_2 \implies \im(\phi) = G_2$
-	\item \textbf{Bijectivity:}: The homomorphism is both injective and surjective.
+
+	Conversely, if $\ker(\phi) = \{g_{e_1}\}$:
+
+	\[
+		\begin{aligned}
+			\phi(g_1) = \phi(g_1')
+			&\implies g_1 \ast g_1'^{-1} \in \ker(\phi)
+			\\
+			&\implies g_1 \ast g_1'^{-1} = g_{e_1}
+			\\
+			&\implies g_1 = g_1'
+		\end{aligned}
+	\]
+
+	Therefore, we can write another definition of injectivity as:
+
+	\[
+		\phi \text{ is injective}
+		\iff \ker(\phi) = \{g_{e_1}\}
+	\]
+
+	\item \textbf{Surjectivity:} $\forall g_2 \in G_2, \exists g_1 \in G_1 : \phi(g_1) = g_2$.
+
+	\[
+		\phi \text{ is surjective}
+		\iff \im(\phi) = G_2
+	\]
+
+	\item \textbf{Bijectivity:} The homomorphism is both injective and surjective.
 \end{itemize}
 
 % Author: Álvaro Fernández Barrero
 % Date: 2026-12-28
 \subsubsection{Cosets with kernels}
 
-Let $\phi : G \to H$ be a homomorphism where $(G, \ast)$ and $(H, \odot)$ are two groups with $g_e \in G, h_e \in H$ as identities and let $g, g' \in G$ two elements of the group such that $\phi(g) = \phi(g')$:
+Let $\phi : G \to H$ be a homomorphism where $(G, \ast, g_e)$ and $(H, \odot, h_e)$ are two groups and let $g, g' \in G$ be two elements of the group such that $\phi(g) = \phi(g')$:
 
 \[
-\begin{aligned}
-	\phi(g) &= \phi(g')
-	\\
-	\implies \phi(g) \odot \phi(g')^{-1} &= \phi(g') \odot \phi(g')^{-1}
-	\\
-	\implies \phi(g) \odot \phi(g')^{-1} &= h_e
-	\\
-	\implies \phi(g) \odot \phi({g'}^{-1}) &= h_e
-	\\
-	\implies \phi(g \ast {g'}^{-1}) &= h_e
-\end{aligned}
+	\begin{aligned}
+		\phi(g) & = \phi(g')
+		\\
+		\implies \phi(g) \odot \phi(g')^{-1}
+		& = \phi(g') \odot \phi(g')^{-1}
+		\\
+		\implies \phi(g) \odot \phi(g')^{-1}
+		& = h_e
+		\\
+		\implies \phi(g) \odot \phi({g'}^{-1})
+		& = h_e
+		\\
+		\implies \phi(g \ast {g'}^{-1})
+		& = h_e
+	\end{aligned}
 \]
 
 Therefore, we know by that that $g \ast {g'}^{-1} \in \ker(\phi) \implies \ker(\phi) \ast g = \ker(\phi) \ast g'$.
+
+As every step in the previous proof is reversible and $\ker(\phi) \unlhd G$, we can additionally state that:
+
+\[
+	\phi(g) = \phi(g')
+	\iff g \ast \ker(\phi) = g' \ast \ker(\phi)
+\]
 
 % Author: Álvaro Fernández Barrero
 % Date: 2026-12-16
 \subsubsection{Endomorphisms}
 
-An endomorphism $\phi : G \to G$ is a homomorphism from a group $G$ to itself.
+An endomorphism $\phi : G \to G$ is a homomorphism from a group $(G, \ast, g_e)$ to itself.
 
 % Author: Álvaro Fernández Barrero
 % Date: 2026-12-16
@@ -485,77 +1228,113 @@ An endomorphism $\phi : G \to G$ is a homomorphism from a group $G$ to itself.
 
 An isomorphism $\phi : G_1 \to G_2$ is a bijective homomorphism.
 
+If there is an isomorphism between two groups, we will state that these two groups are isomorphic:
+
+\[
+	G_1 \cong G_2
+\]
+
+\subsubsection{Inverse of an isomorphism}
+
+Let $\phi : G_1 \to G_2$ be an isomorphism between the groups $(G_1, \ast, g_{e_1})$ and $(G_2, \odot, g_{e_2})$. As $\phi$ is bijective, there is an inverse map $\phi^{-1} : G_2 \to G_1$ which is also bijective.
+
+Let $h_1, h_2 \in G_2$ and $g_1 = \phi^{-1}(h_1)$, $g_2 = \phi^{-1}(h_2)$. Thus:
+
+\[
+	\begin{aligned}
+		\phi^{-1}(h_1 \odot h_2)
+		& = \phi^{-1}(\phi(g_1) \odot \phi(g_2))
+		\\
+		& = \phi^{-1}(\phi(g_1 \ast g_2))
+		\\
+		& = g_1 \ast g_2
+		\\
+		& = \phi^{-1}(h_1) \ast \phi^{-1}(h_2)
+	\end{aligned}
+\]
+
+Therefore, the inverse of an isomorphism is also an isomorphism.
+
 % Author: Álvaro Fernández Barrero
 % Date: 2026-12-19
 \subsubsection{First isomorphism theorem}
 
-Let $\phi : G_1 \to G_2$ be a homomorphism between the groups  $(G_1, \ast)$ and $(G_2, \odot)$, where $g_{e_1} \in G_1$ and $g_{e_2} \in G_2$ are the identities of their respective groups.
+Let $\phi : G_1 \to G_2$ be a homomorphism between the groups $(G_1, \ast, g_{e_1})$ and $(G_2, \odot, g_{e_2})$.
 
-As $\ker(\phi) \unlhd G_1$, we can define a new map  $\varphi : G_1/\ker(\phi) \to \im(\phi)$ such that:
+As $\ker(\phi) \unlhd G_1$, we can define a new map $\varphi : G_1/\ker(\phi) \to \im(\phi)$ such that:
+
 \[
 	\varphi(g \ast \ker(\phi)) = \phi(g)
 \]
 
-Now, we need to verify whether this map is well-defined,  whether it is a homomorphism and whether it is bijective.
+Now, we need to verify whether this map is well-defined, whether it is a homomorphism and whether it is bijective.
 
 \begin{itemize}
 	\item \textbf{Well-definedness:} Let $g, g' \in G_1$ be two elements such that $g \ast \ker(\phi) = g' \ast \ker(\phi)$. As $\ker(\phi)$ is a normal subgroup, by the properties of cosets, $g \ast {g'}^{-1} \in \ker(\phi)$. Hence, by the definition of the kernel and the properties of homomorphisms:
-	
+
 	\[
 		\begin{aligned}
 			& \phi(g \ast {g'}^{-1}) = g_{e_2}
 			\\
-			& \implies \phi(g) \odot \phi({g'}^{-1}) 
+			& \implies \phi(g) \odot \phi({g'}^{-1})
 			= g_{e_2}
 			\\
-			& \implies \phi(g) \odot \phi(g')^{-1} 
+			& \implies \phi(g) \odot \phi(g')^{-1}
 			= g_{e_2}
 			\\
 			& \implies \phi(g) = \phi(g')
 		\end{aligned}
 	\]
-	
+
 	Therefore:
-	
+
 	\[
-		\varphi(g \ast \ker(\phi)) = \varphi(g' \ast \ker(\phi))
+		\varphi(g \ast \ker(\phi))
+		= \varphi(g' \ast \ker(\phi))
 	\]
-	
-	Hence, $\varphi$ is well-defined, as its result does not  depend on the representative chosen for each coset.
-	
-	\item \textbf{Homomorphism:} Let $x, y \in G_1/\ker(\phi)$ be two arbitrary elements of the quotient group. These two elements can be written as  $x = g \ast \ker(\phi), y = g' \ast \ker(\phi)$, where $g, g' \in G_1$. Thus:
-	
+
+	Hence, $\varphi$ is well-defined, as its result does not depend on the representative chosen for each coset.
+
+	\item \textbf{Homomorphism:} Let $x, y \in G_1/\ker(\phi)$ be two arbitrary elements of the quotient group. These two elements can be written as $x = g \ast \ker(\phi), y = g' \ast \ker(\phi)$, where $g, g' \in G_1$. Thus:
+
 	\[
 		\begin{aligned}
 			\varphi(x \ast y)
-			&= \varphi((g \ast \ker(\phi)) 
+			& = \varphi((g \ast \ker(\phi))
 			\ast (g' \ast \ker(\phi)))
 			\\
-			&= \varphi((g \ast g') \ast \ker(\phi))
+			& = \varphi((g \ast g') \ast \ker(\phi))
 			\\
-			&= \phi(g \ast g')
+			& = \phi(g \ast g')
 			\\
-			&= \phi(g) \odot \phi(g')
+			& = \phi(g) \odot \phi(g')
 			\\
-			&= \varphi(g \ast \ker(\phi)) 
+			& = \varphi(g \ast \ker(\phi))
 			\odot \varphi(g' \ast \ker(\phi))
 			\\
-			&= \varphi(x) \odot \varphi(y)
+			& = \varphi(x) \odot \varphi(y)
 		\end{aligned}
 	\]
-	
+
 	Therefore, $\varphi$ is a homomorphism.
-	
-	\item \textbf{Injectivity:} Let $g, g' \in G_1$ be two elements such that: $\varphi(g \ast \ker(\phi)) = \varphi(g' \ast \ker(\phi))$. By the definition of $\varphi$:
-	
+
+	\item \textbf{Injectivity:} Let $g, g' \in G_1$ be two elements such that:
+
+	\[
+		\varphi(g \ast \ker(\phi))
+		= \varphi(g' \ast \ker(\phi))
+	\]
+
+	By the definition of $\varphi$:
+
 	\[
 		\begin{aligned}
 			& \phi(g) = \phi(g')
 			\\
-			& \implies \phi(g) \odot \phi(g')^{-1} 
+			& \implies \phi(g) \odot \phi(g')^{-1}
 			= g_{e_2}
 			\\
-			& \implies \phi(g) \odot \phi({g'}^{-1}) 
+			& \implies \phi(g) \odot \phi({g'}^{-1})
 			= g_{e_2}
 			\\
 			& \implies \phi(g \ast {g'}^{-1}) = g_{e_2}
@@ -563,207 +1342,732 @@ Now, we need to verify whether this map is well-defined,  whether it is a homomo
 			& \implies g \ast {g'}^{-1} \in \ker(\phi)
 		\end{aligned}
 	\]
-	
+
 	By the properties of cosets and the normality of $\ker(\phi)$:
-	
+
 	\[
 		g \ast \ker(\phi) = g' \ast \ker(\phi)
 	\]
-	
+
 	Therefore, $\varphi$ is injective.
-	
+
 	\item \textbf{Surjectivity:} Let $g_2 \in \im(\phi)$ be an arbitrary element of the image of $\phi$. By definition:
-	
+
 	\[
 		\exists g_1 \in G_1 : \phi(g_1) = g_2
 	\]
-	
+
 	Furthermore, as $g_1 \ast \ker(\phi) \in G_1/\ker(\phi)$:
-	
+
 	\[
 		\varphi(g_1 \ast \ker(\phi)) = \phi(g_1) = g_2
 	\]
-	
+
 	Therefore, every element of $\im(\phi)$ has at least one preimage in $G_1/\ker(\phi)$, meaning that $\varphi$ is surjective.
 \end{itemize}
 
-Hence, as $\varphi$ is a bijective homomorphism, it is an isomorphism and, therefore, $G_1/\ker(\phi) \cong \im(\phi)$.
+Hence, as $\varphi$ is a bijective homomorphism, it is an isomorphism and, therefore:
 
-Furthermore, if $\phi$ is surjective, then $\im(\phi) = G_2$  and, consequently:
+\[
+	\boxed{G_1/\ker(\phi) \cong \im(\phi)}
+\]
+
+Furthermore, if $\phi$ is surjective, then $\im(\phi) = G_2$ and, consequently:
 
 \[
 	G_1/\ker(\phi) \cong G_2
 \]
 
-In case that, by any chance, this map is not surjective, we can force it and lead with the following and more general result:
-
-\[
-	G_1/\ker(\phi) \cong \im(\phi)
-\]
-
-
 % Author: Álvaro Fernández Barrero
 % Date: 2026-12-19
 \subsubsection{Second isomorphism theorem}
+
+Let $(G, \ast, g_e)$ be a group and $H \leqslant G$, $N \unlhd G$ be two subgroups of it. Then:
+
+\[
+	\boxed{H/(H \cap N) \cong (H \ast N)/N}
+\]
+
+First, we need to verify that $H \ast N \leqslant G$, $H \cap N \unlhd H$ and $N \unlhd H \ast N$.
+
+Let $x, y \in H \ast N$. By definition, there are four elements $h_1, h_2 \in H$ and $n_1, n_2 \in N$ such that $x = h_1 \ast n_1$ and $y = h_2 \ast n_2$. Hence:
+
+\[
+	\begin{aligned}
+		x \ast y^{-1}
+		& = h_1 \ast n_1 \ast (h_2 \ast n_2)^{-1}
+		\\
+		& = h_1 \ast n_1 \ast n_2^{-1} \ast h_2^{-1}
+		\\
+		& = (h_1 \ast h_2^{-1})
+		\ast (h_2 \ast n_1 \ast n_2^{-1} \ast h_2^{-1})
+	\end{aligned}
+\]
+
+As $h_1 \ast h_2^{-1} \in H$ and, by the normality of $N$, $h_2 \ast n_1 \ast n_2^{-1} \ast h_2^{-1} \in N$:
+
+\[
+	x \ast y^{-1} \in H \ast N
+	\implies H \ast N \leqslant G
+\]
+
+Furthermore, let $h \in H$ and $x \in H \cap N$. As $x \in H$ and $H \leqslant G$:
+
+\[
+	h \ast x \ast h^{-1} \in H
+\]
+
+On the other hand, as $x \in N$ and $N \unlhd G$:
+
+\[
+	h \ast x \ast h^{-1} \in N
+\]
+
+Therefore:
+
+\[
+	h \ast x \ast h^{-1} \in H \cap N
+	\implies H \cap N \unlhd H
+\]
+
+Finally, as $N \unlhd G$ and $N \leqslant H \ast N \leqslant G$, it necessarily happens that $N \unlhd H \ast N$.
+
+Now, consider the map $\phi : H \to (H \ast N)/N$ such that:
+
+\[
+	\phi(h) := h \ast N
+\]
+
+Let $h_1, h_2 \in H$. Thus:
+
+\[
+	\phi(h_1 \ast h_2)
+	= (h_1 \ast h_2) \ast N
+	= (h_1 \ast N) \ast (h_2 \ast N)
+	= \phi(h_1) \ast \phi(h_2)
+\]
+
+Hence, $\phi$ is a homomorphism.
+
+Furthermore, we can analyze the kernel and image of it:
+
+\begin{itemize}
+	\item \textbf{Kernel:}
+
+	\[
+		\begin{aligned}
+			\ker(\phi)
+			& = \{h \in H : \phi(h) = N\}
+			\\
+			& = \{h \in H : h \ast N = N\}
+			\\
+			& = \{h \in H : h \in N\}
+			\\
+			& = H \cap N
+		\end{aligned}
+	\]
+
+	\item \textbf{Image:} Let $x \ast N \in (H \ast N)/N$. As $x \in H \ast N$, there are two elements $h \in H$ and $n \in N$ such that $x = h \ast n$. Thus:
+
+	\[
+		x \ast N
+		= (h \ast n) \ast N
+		= h \ast (n \ast N)
+		= h \ast N
+		= \phi(h)
+	\]
+
+	Therefore, $\im(\phi) = (H \ast N)/N$.
+\end{itemize}
+
+By the first isomorphism theorem:
+
+\[
+	H/\ker(\phi) \cong \im(\phi)
+	\implies
+	\boxed{H/(H \cap N) \cong (H \ast N)/N}
+\]
 
 % Author: Álvaro Fernández Barrero
 % Date: 2026-12-19
 \subsubsection{Third isomorphism theorem}
 
+Let $(G, \ast, g_e)$ be a group and $N, H \unlhd G$ be two normal subgroups such that $N \leqslant H$. Then:
+
+\[
+	\boxed{(G/N)/(H/N) \cong G/H}
+\]
+
+First, we need to show that $H/N \unlhd G/N$. Given $g \ast N \in G/N$ and $h \ast N \in H/N$:
+
+\[
+	\begin{aligned}
+		& (g \ast N) \ast (h \ast N)
+		\ast (g \ast N)^{-1}
+		\\
+		& = (g \ast N) \ast (h \ast N)
+		\ast (g^{-1} \ast N)
+		\\
+		& = (g \ast h \ast g^{-1}) \ast N
+	\end{aligned}
+\]
+
+As $H \unlhd G$, $g \ast h \ast g^{-1} \in H$. Hence:
+
+\[
+	(g \ast h \ast g^{-1}) \ast N \in H/N
+	\implies H/N \unlhd G/N
+\]
+
+Now, consider the map $\phi : G/N \to G/H$ such that:
+
+\[
+	\phi(g \ast N) := g \ast H
+\]
+
+We need to verify whether this map is well-defined and whether it is a homomorphism.
+
+\begin{itemize}
+	\item \textbf{Well-definedness:} Let $g \ast N = g' \ast N$. By the properties of cosets:
+
+	\[
+		{g'}^{-1} \ast g \in N
+		\subseteq H
+		\implies g \ast H = g' \ast H
+	\]
+
+	Therefore:
+
+	\[
+		\phi(g \ast N) = \phi(g' \ast N)
+	\]
+
+	\item \textbf{Homomorphism:} Let $g \ast N, g' \ast N \in G/N$:
+
+	\[
+		\begin{aligned}
+			\phi((g \ast N) \ast (g' \ast N))
+			& = \phi((g \ast g') \ast N)
+			\\
+			& = (g \ast g') \ast H
+			\\
+			& = (g \ast H) \ast (g' \ast H)
+			\\
+			& = \phi(g \ast N) \ast \phi(g' \ast N)
+		\end{aligned}
+	\]
+\end{itemize}
+
+Furthermore:
+
+\[
+	\begin{aligned}
+		\ker(\phi)
+		& = \{g \ast N \in G/N : \phi(g \ast N) = H\}
+		\\
+		& = \{g \ast N \in G/N : g \ast H = H\}
+		\\
+		& = \{g \ast N : g \in H\}
+		\\
+		& = H/N
+	\end{aligned}
+\]
+
+As every element $g \ast H \in G/H$ can be written as $\phi(g \ast N)$, $\phi$ is surjective. Thus, by the first isomorphism theorem:
+
+\[
+	(G/N)/\ker(\phi) \cong G/H
+	\implies
+	\boxed{(G/N)/(H/N) \cong G/H}
+\]
+
+\subsubsection{Correspondence theorem}
+
+Let $(G, \ast, g_e)$ be a group and $N \unlhd G$. There is a bijective correspondence between the subgroups of $G$ containing $N$ and the subgroups of $G/N$:
+
+\[
+	\{H \leqslant G : N \leqslant H\}
+	\longleftrightarrow
+	\{K \leqslant G/N\}
+\]
+
+Indeed, let $\pi : G \to G/N$ be the canonical projection:
+
+\[
+	\pi(g) := g \ast N
+\]
+
+We can define two maps:
+
+\[
+	\begin{aligned}
+		\Phi(H) & := H/N
+		\\
+		\Psi(K) & := \pi^{-1}(K)
+	\end{aligned}
+\]
+
+Where $\pi^{-1}(K)$ represents the preimage of $K$ under $\pi$.
+
+Now, let $N \leqslant H \leqslant G$. Thus:
+
+\[
+	\begin{aligned}
+		\Psi(\Phi(H))
+		& = \pi^{-1}(H/N)
+		\\
+		& = \{g \in G : g \ast N \in H/N\}
+		\\
+		& = H
+	\end{aligned}
+\]
+
+On the other hand, let $K \leqslant G/N$. As $\pi$ is surjective:
+
+\[
+	\Phi(\Psi(K))
+	= \pi(\pi^{-1}(K))
+	= K
+\]
+
+Therefore, $\Phi$ and $\Psi$ are inverses of each other and the correspondence is bijective.
+
+Additionally, this correspondence preserves inclusions and normality:
+
+\[
+	H_1 \leqslant H_2
+	\iff H_1/N \leqslant H_2/N
+\]
+
+\[
+	H \unlhd G
+	\iff H/N \unlhd G/N
+\]
+
+The last equivalence follows from the fact that:
+
+\[
+	\begin{aligned}
+		& (g \ast N) \ast (h \ast N)
+		\ast (g^{-1} \ast N)
+		\\
+		& = (g \ast h \ast g^{-1}) \ast N
+	\end{aligned}
+\]
+
+And, since $N \leqslant H$:
+
+\[
+	(g \ast h \ast g^{-1}) \ast N \in H/N
+	\iff g \ast h \ast g^{-1} \in H
+\]
+
+\subsubsection{Classification of cyclic groups}
+
+Let $(G, \ast, g_e)$ be a cyclic group where $G = \langle g \rangle$. Consider the map $\phi : \mathbb{Z} \to G$ such that:
+
+\[
+	\phi(n) := g^n
+\]
+
+Given $\mu, \nu \in \mathbb{Z}$:
+
+\[
+	\phi(\mu + \nu)
+	= g^{\mu + \nu}
+	= g^\mu \ast g^\nu
+	= \phi(\mu) \ast \phi(\nu)
+\]
+
+Therefore, $\phi$ is a homomorphism and, as $G = \langle g \rangle$, it is also surjective.
+
+Now, we can distinguish two different situations:
+
+\begin{itemize}
+	\item If $\ord(g) = \infty$:
+
+	\[
+		\ker(\phi) = \{0\}
+	\]
+
+	By the first isomorphism theorem:
+
+	\[
+		G \cong \mathbb{Z}
+	\]
+
+	\item If $\ord(g) < \infty$:
+
+	\[
+		\begin{aligned}
+			\ker(\phi)
+			& = \{\mu \in \mathbb{Z} : g^\mu = g_e\}
+			\\
+			& = \{\mu \in \mathbb{Z} : \ord(g) \mid \mu\}
+			\\
+			& = \ord(g)\mathbb{Z}
+		\end{aligned}
+	\]
+
+	Therefore, by the first isomorphism theorem:
+
+	\[
+		G \cong \mathbb{Z}/\ord(g)\mathbb{Z}
+	\]
+\end{itemize}
+
+Hence, every infinite cyclic group is isomorphic to $(\mathbb{Z}, +, 0)$ and every finite cyclic group of order $n$ is isomorphic to $(\mathbb{Z}/n\mathbb{Z}, +, [0])$.
+
 % Author: Álvaro Fernández Barrero
 % Date: 2026-12-25
 \subsubsection{Automorphisms}
 
-An automorphism $\phi : G \to G$ is an isomorphism from a group $G$ to itself.
+An automorphism $\phi : G \to G$ is an isomorphism from a group $(G, \ast, g_e)$ to itself.
 
 Additionally, we can define $\Aut(G)$ as the group with all automorphisms of $G$. Thus, let us verify it is indeed a group:
 
 \begin{itemize}
-	\item \textbf{Closure:} Given two automorphism $\alpha, \beta \in \Aut(g)$, by definition, $\alpha \circ \beta \in \Aut(G)$ and, in the same way, $\beta \circ \alpha \in \Aut(G)$.
-	
-	\item \textbf{Identity:} Let $\varepsilon \in \Aut(G)$ be an automorphism such that $\varepsilon(g) = g$, where $g \in G$. Therefore, $\forall \phi \in \Aut(G), \varepsilon \circ \phi = \phi \circ \varepsilon = \phi$.
-	
-	\item \textbf{Inverse:} As any automorphism is, by definition, an isomorphism and every isomorphism $\phi \in \Aut(G)$ has an inverse $\phi^{-1} \in \Aut(G)$, every automorphism has an inverse as well such that $\phi \circ \phi^{-1} = \phi^{-1} \circ \phi = \varepsilon$, where $\varepsilon \in \Aut(G)$ is the identity.
-	
-	\item \textbf{Associatibity:} Given three automorphisms $\alpha, \beta, \gamma \in \Aut(G)$ and an arbitrary element $g \in G$:
+	\item \textbf{Closure:} Given two automorphisms $\alpha, \beta \in \Aut(G)$, their composition is bijective and:
+
 	\[
-		[\alpha \circ (\beta \circ \gamma)](g)
-		= \alpha \circ (\beta \circ \gamma(g))
-		= \alpha \circ (\beta(\gamma(g)))
-		= \alpha(\beta(\gamma(g)))
-		= [\alpha \circ \beta](\gamma(g))
-		= ([\alpha \circ \beta] \circ \gamma)(g)
+		\begin{aligned}
+			(\alpha \circ \beta)(g \ast g')
+			& = \alpha(\beta(g \ast g'))
+			\\
+			& = \alpha(\beta(g) \ast \beta(g'))
+			\\
+			& = \alpha(\beta(g)) \ast \alpha(\beta(g'))
+			\\
+			& = (\alpha \circ \beta)(g)
+			\ast (\alpha \circ \beta)(g')
+		\end{aligned}
+	\]
+
+	Therefore, $\alpha \circ \beta \in \Aut(G)$ and, in the same way, $\beta \circ \alpha \in \Aut(G)$.
+
+	\item \textbf{Identity:} Let $\varepsilon \in \Aut(G)$ be an automorphism such that $\varepsilon(g) = g$, where $g \in G$. Therefore, $\forall \phi \in \Aut(G), \varepsilon \circ \phi = \phi \circ \varepsilon = \phi$.
+
+	\item \textbf{Inverse:} As any automorphism is, by definition, an isomorphism and every isomorphism $\phi \in \Aut(G)$ has an inverse $\phi^{-1} \in \Aut(G)$, every automorphism has an inverse as well such that $\phi \circ \phi^{-1} = \phi^{-1} \circ \phi = \varepsilon$.
+
+	\item \textbf{Associativity:} Given three automorphisms $\alpha, \beta, \gamma \in \Aut(G)$ and an arbitrary element $g \in G$:
+
+	\[
+		\begin{aligned}
+			[\alpha \circ (\beta \circ \gamma)](g)
+			& = \alpha((\beta \circ \gamma)(g))
+			\\
+			& = \alpha(\beta(\gamma(g)))
+			\\
+			& = (\alpha \circ \beta)(\gamma(g))
+			\\
+			& = [(\alpha \circ \beta) \circ \gamma](g)
+		\end{aligned}
 	\]
 \end{itemize}
 
-Hence, the group $\Aut(G)$ is a group under the binary composition operator $\circ$.
+Hence, $(\Aut(G), \circ, \varepsilon)$ is a group under the binary composition operator $\circ$.
 
 % Author: Álvaro Fernández Barrero
 % Date: 2026-12-23
 \subsection{Permutation \& symmetric groups}
 
-We can define a permutation a bijective map $\phi : A \to A$ from a set to itself. Following this definition, we can state a few laws permutations have:
+We can define a permutation as a bijective map $\phi : A \to A$ from a set to itself. Following this definition, we can state a few laws permutations have:
 
 \begin{itemize}
-	\item \textbf{Composition:} Let $\alpha, \beta$ be two permutations over an arbitrary set $A$. By definition, everything that comes out of a these maps are permutations, if we have the composition $\alpha \circ \beta$ is also a permutation.
-	
-	\item \textbf{Associativity:} Given three permutations $\alpha, \beta, \gamma$ over a set $A$ where $a \in A$, the permutation $[\alpha \circ (\beta \circ \gamma)](a) = \alpha((\beta \circ \gamma)(a)) = \alpha(\beta(\gamma(a)))$, by definition, can be expressed as $\alpha(\beta(\gamma(a))) = (\alpha \circ \beta)(\gamma(a)) = [(\alpha \circ \beta) \circ \gamma](a)$. Thus: $[\alpha \circ (\beta \circ \gamma)](a) = [(\alpha \circ \beta) \circ \gamma](a)$.
-	
+	\item \textbf{Composition:} Let $\alpha, \beta$ be two permutations over an arbitrary set $A$. As a composition of bijective maps is also bijective, the composition $\alpha \circ \beta$ is also a permutation.
+
+	\item \textbf{Associativity:} Given three permutations $\alpha, \beta, \gamma$ over a set $A$ where $a \in A$, the permutation $[\alpha \circ (\beta \circ \gamma)](a) = \alpha((\beta \circ \gamma)(a)) = \alpha(\beta(\gamma(a)))$, by definition, can be expressed as $\alpha(\beta(\gamma(a))) = (\alpha \circ \beta)(\gamma(a)) = [(\alpha \circ \beta) \circ \gamma](a)$. Thus:
+
+	\[
+		[\alpha \circ (\beta \circ \gamma)](a)
+		= [(\alpha \circ \beta) \circ \gamma](a)
+	\]
+
 	\item \textbf{Closure:} As a composition of permutations is also a permutation, they also satisfy this law.
-	
-	\item \textbf{Identity:}  Let $A$ be a set and $\varepsilon : A \to A$ be a permutation identity where $\varepsilon(a) = a, \forall a \in A$. Furthermore, by that definition, we can additionally state that, being $\phi : A \to A$ a permutation:
-	
+
+	\item \textbf{Identity:} Let $A$ be a set and $\varepsilon : A \to A$ be a permutation identity where $\varepsilon(a) = a, \forall a \in A$. Furthermore, by that definition, we can additionally state that, being $\phi : A \to A$ a permutation:
+
 	\[
 		\begin{aligned}
 			& \varepsilon \circ \phi = \phi \circ \varepsilon = \phi
 			\\
-			& \varepsilon \circ \phi(a) = \varepsilon(\phi(a)) = \phi(a)
+			& (\varepsilon \circ \phi)(a)
+			= \varepsilon(\phi(a)) = \phi(a)
 			\\
-			& \phi \circ \varepsilon = \phi(\varepsilon(a)) = \phi(a)
+			& (\phi \circ \varepsilon)(a)
+			= \phi(\varepsilon(a)) = \phi(a)
 		\end{aligned}
 	\]
-	
+
 	\item \textbf{Inverse:} Every bijective map has an inverse which is also a bijective map. Thus, as a permutation is a bijective map by definition, we can ensure every permutation has an inverse such that:
-	
+
 	\[
-		\phi \circ \phi^{-1} = \phi^{-1} \circ \phi = \varepsilon
-		\implies (\phi \circ \phi^{-1})(a) = (\phi^{-1} \circ \phi)(a) = a
+		\phi \circ \phi^{-1}
+		= \phi^{-1} \circ \phi
+		= \varepsilon
+		\implies
+		(\phi \circ \phi^{-1})(a)
+		= (\phi^{-1} \circ \phi)(a) = a
 	\]
-	
-	Where $\phi : A \to A$ is a permutation on the set $A$ and $\varepsilon$ is the permutation identity.
 \end{itemize}
 
-As we have proven, permutations satisfy all the conditions a group has. That means that a setcontaining all permutations of an arbitrary set $A$ makes a group $\Sym(A)$ under the composition operation $\circ$, which is called a symmetric group.
+As we have proven, permutations satisfy all the conditions a group has. That means that a set containing all permutations of an arbitrary set $A$ makes a group $(\Sym(A), \circ, \varepsilon)$ under the composition operation $\circ$, which is called a symmetric group.
 
-Additionally, a permutation group is a subgroup of a symmetric group $(P, \circ) \le \Sym(A)$.
+Additionally, a permutation group is a subgroup of a symmetric group $(P, \circ, \varepsilon) \leqslant (\Sym(A), \circ, \varepsilon)$.
+
+\subsubsection{Finite symmetric groups}
+
+Let $A = \{a_1, a_2, \ldots, a_n\}$ be a finite set such that $|A| = n$. The symmetric group of this set can also be written as $S_n$.
+
+If we consider an arbitrary permutation $\sigma : A \to A$, there are $n$ possible images of $a_1$. As $\sigma$ is injective, there are $n - 1$ remaining possible images of $a_2$, $n - 2$ possible images of $a_3$ and so on.
+
+Therefore:
+
+\[
+	|S_n| = n(n - 1)(n - 2)\cdots 2 \cdot 1 = n!
+\]
+
+\subsubsection{Cycles \& transpositions}
+
+Let $\sigma \in S_n$ and let $a_1, a_2, \ldots, a_k \in A$ be different elements such that:
+
+\[
+	\begin{aligned}
+		\sigma(a_1) & = a_2
+		\\
+		\sigma(a_2) & = a_3
+		\\
+		&\vdots
+		\\
+		\sigma(a_k) & = a_1
+	\end{aligned}
+\]
+
+If $\sigma$ leaves every other element unchanged, we can express this permutation as a cycle:
+
+\[
+	\sigma = (a_1\ a_2\ \cdots\ a_k)
+\]
+
+A cycle of length $2$ is called a transposition:
+
+\[
+	\tau = (a_1\ a_2)
+\]
+
+Let $\sigma \in S_n$ and $a \in A$. As $A$ is finite, there must be two integers $0 \leqslant \mu < \nu$ such that:
+
+\[
+	\sigma^\mu(a) = \sigma^\nu(a)
+	\implies a = \sigma^{\nu - \mu}(a)
+\]
+
+Therefore, by repeatedly applying $\sigma$ to $a$, we will eventually obtain a cycle.
+
+If two such cycles share an element, they must consist of the same elements. Hence, every permutation of a finite set can be expressed as the composition of disjoint cycles:
+
+\[
+	\sigma = c_1 \circ c_2 \circ \cdots \circ c_m
+\]
+
+Since disjoint cycles affect different elements of $A$, they commute with each other.
+
+Furthermore, every cycle of length $k \geqslant 2$ can be decomposed into $k - 1$ transpositions:
+
+\[
+	(a_1\ a_2\ \cdots\ a_k)
+	=
+	(a_1\ a_k) \circ
+	(a_1\ a_{k - 1}) \circ \cdots \circ
+	(a_1\ a_2)
+\]
+
+Therefore, every permutation can be expressed as a composition of transpositions.
+
+\subsubsection{Order of a permutation}
+
+Let $\sigma \in S_n$ be a permutation that can be decomposed into disjoint cycles:
+
+\[
+	\sigma = c_1 \circ c_2 \circ \cdots \circ c_m
+\]
+
+Where each $c_i$ is a cycle of length $k_i$.
+
+As these cycles commute with each other, for any $r \in \mathbb{Z}^+$:
+
+\[
+	\sigma^r = c_1^r \circ c_2^r \circ \cdots \circ c_m^r
+\]
+
+Furthermore, as the cycles are disjoint:
+
+\[
+	\sigma^r = \varepsilon
+	\iff
+	\forall i \in \{1, \ldots, m\}, \quad c_i^r = \varepsilon
+\]
+
+A cycle of length $k_i$ has order $k_i$. Thus:
+
+\[
+	\sigma^r = \varepsilon
+	\iff
+	\forall i \in \{1, \ldots, m\}, \quad k_i \mid r
+\]
+
+Therefore:
+
+\[
+	\boxed{\ord(\sigma) = \operatorname{lcm}(k_1, k_2, \ldots, k_m)}
+\]
+
+For the identity permutation, $\ord(\varepsilon) = 1$.
+
+\subsubsection{Alternating groups}
+
+Let $\sigma \in S_n$ where the elements of the underlying set are identified with $\{1, \ldots, n\}$. We define the sign of a permutation as:
+
+\[
+	\operatorname{sgn}(\sigma)
+	:=
+	\prod_{1 \leqslant i < j \leqslant n}
+	\frac{\sigma(j) - \sigma(i)}{j - i}
+\]
+
+As $\sigma$ permutes the elements, the absolute value of this product is $1$. Therefore:
+
+\[
+	\operatorname{sgn}(\sigma) \in \{-1, 1\}
+\]
+
+Furthermore, given $\sigma, \tau \in S_n$:
+
+\[
+	\begin{aligned}
+		\operatorname{sgn}(\sigma \circ \tau)
+		& =
+		\prod_{i < j}
+		\frac{\sigma(\tau(j)) - \sigma(\tau(i))}{j - i}
+		\\
+		& =
+		\prod_{i < j}
+		\frac{\sigma(\tau(j)) - \sigma(\tau(i))}
+		{\tau(j) - \tau(i)}
+		\cdot
+		\prod_{i < j}
+		\frac{\tau(j) - \tau(i)}{j - i}
+		\\
+		& = \operatorname{sgn}(\sigma)
+		\cdot \operatorname{sgn}(\tau)
+	\end{aligned}
+\]
+
+Where the first product in the second equality is $\operatorname{sgn}(\sigma)$, as $\tau$ permutes the unordered pairs of different elements and reversing a pair changes the sign of both its numerator and denominator.
+
+Therefore, the map:
+
+\[
+	\operatorname{sgn} : S_n \to \{-1, 1\}
+\]
+
+Is a homomorphism where the codomain is the group $(\{-1, 1\}, \cdot, 1)$.
+
+Any transposition has sign $-1$. Hence, if a permutation $\sigma$ is a composition of $k$ transpositions:
+
+\[
+	\operatorname{sgn}(\sigma) = (-1)^k
+\]
+
+We define the alternating group $A_n$ as the group of all even permutations:
+
+\[
+	A_n := \ker(\operatorname{sgn})
+	= \{\sigma \in S_n : \operatorname{sgn}(\sigma) = 1\}
+\]
+
+As $A_n$ is the kernel of a homomorphism:
+
+\[
+	A_n \unlhd S_n
+\]
+
+Furthermore, if $n \geqslant 2$, the sign map is surjective and, by the first isomorphism theorem:
+
+\[
+	S_n/A_n \cong (\{-1, 1\}, \cdot, 1)
+	\implies [S_n : A_n] = 2
+\]
+
+By Lagrange's theorem:
+
+\[
+	\boxed{|A_n| = \frac{n!}{2}}
+\]
 
 % Author: Álvaro Fernández Barrero
 % Date: 2026-12-24
 \subsubsection{Cayley's theorem}
 
-Let $(G, \ast)$ be an arbitrary group and $g \in G$ be an arbitrary element of the group. Now, consider a permutation of this group $\pi_g : G \to G$ where $\pi_g(x) = g \ast x$.
+Let $(G, \ast, g_e)$ be an arbitrary group and $g \in G$ be an arbitrary element of the group. Now, consider a map of this group $\pi_g : G \to G$ where $\pi_g(x) = g \ast x$.
 
-First, we need to check if this permutation is indeed a permutation and, for that, we need to show bijectivity:
+First, we need to check if this map is indeed a permutation and, for that, we need to show bijectivity:
 
 \begin{itemize}
 	\item \textbf{Injectivity:} If $\pi_g(x) = \pi_g(x') \implies g \ast x = g \ast x' \implies x = x'$.
-	\item \textbf{Surjectivity:} If $\alpha \in G, g^{-1} \ast \alpha \in G \implies \pi_g(g^{-1} \ast \alpha) = g \ast (g^{-1} \ast \alpha) = (g \ast g^{-1}) \ast \alpha = \alpha$.
+
+	\item \textbf{Surjectivity:} If $\alpha \in G$, $g^{-1} \ast \alpha \in G \implies \pi_g(g^{-1} \ast \alpha) = g \ast (g^{-1} \ast \alpha) = (g \ast g^{-1}) \ast \alpha = \alpha$.
 \end{itemize}
 
-Thus, we define $H := \{\pi_g : g \in G\}$ as a set of permutations but, now, to ensure that this is actually a permutation and not a random bijective automorphism, we need to check whether $H \le S_G$:
+Thus, we define $H := \{\pi_g : g \in G\}$ as a set of permutations but, now, to ensure that this is actually a permutation group, we need to check whether $H \leqslant \Sym(G)$:
 
 \begin{itemize}
 	\item \textbf{Closure:} Given $g, g' \in G$:
-	\[
-		(\pi_g \circ \pi_{g'})(x) = \pi_g(\pi_{g'}(x)) = \pi_g(g' \ast x) = g \ast g' \ast x = \pi_{g \ast g'}(x) \implies \pi_{g \ast g'} \in H
-	\]
-	
-	\item \textbf{Identity:} Notice that, by definition, if we take $g_e \in G$ as the identity of the group, the permutation identity here is $\pi_{g_e} \in H$ as $\pi_{g_e}(x) = g_e \ast x = x$.
-	
-	\item \textbf{Inverse:} As we have proven that $\forall g, g' \in G, \pi_g \circ \pi_{g'} = \pi_{g \ast g'}$, we can state that $\pi_g \circ \pi_{g^{-1}} = \pi_{g \ast g^{-1}} = \pi_{g_e}$ and, thus, there is an inverse for each permutation in $H$.
-\end{itemize}
 
-Therefore, $H \le \Sym(G)$ which means it is indeed a permutation group.
-
-Now, let $\phi : G \to H$ be defined as $\phi(g) = \pi_g, g \in G$. We can check if this map is also bijective:
-
-\begin{itemize}
-	\item \textbf{Injectivity:} If $\phi(g) = \phi(g') \implies \pi_g = \pi_{g'} \implies \pi_g(x) = \pi_{g'}(x) \implies g \ast x = g' \ast x \implies g = g'$.
-	
-	\item \textbf{Surjectivity:} Every $\pi_g \in H$ is the image if $g \in G$, that is $\phi(g) = \pi_g$.
-\end{itemize}
-
-Therefore, we have proven additionally that there is at least a isomprhism between $G$ and an arbitrary group of permutations of $G$, which means that $G \cong H \le \Sym(G)$.
-
-% Author: Álvaro Fernández Barrero
-% Date: 2026-12-24
-\subsection{Direct product}
-
-Given two arbitrary groups $(G, \ast)$ and $(H, \odot)$, we define the direct product between them as:
-\[
-	G \times H := \{(g, h) :  g \in G, h \in H\}
-\]
-
-Since each element of the pairs in $G \times H$ has its own operation, when we combine them we must apply the corresponding one for each. For instance, let $(g, h), (g', h') \in G \times H$:
-\[
-	(g, h)(g', h') = (g \ast g', h \odot h')
-\]
-
-It would be riveting if it turns out that this structure is also a group itself, so let us verify it. Let $(g, h), (g', h'), (g'', h'') \in G \times H$.
-
-\begin{itemize}
-	\item \textbf{Closure:} As $G$ and $H$ are both groups, $g \ast g' \in G$ and $h \odot h' \in H$. Therefore, $(g, h)(g', h') = (g \ast g', h \odot h') \in G \times H$.
-	
-	\item \textbf{Identity:}  Again, as $G$ and $H$ are both groups, both contain an identity $g_e \in G$ and $h_e \in H$. That means that $g \ast g_e = g$ and $h \odot h_e = h$. Thus:
-	\[
-		(g, h) = (g \ast g_e, h \odot h_e) = (g, h)(g_e, h_e) \in G \times H
-	\]
-	
-	\item \textbf{Inverse:} Anew, as $G$ and $H$ are both groups, both contains for each element an inverse $g^{-1} \in G$ and $h^{-1} \in H$ such that $g \ast g^{-1} = g^{-1} \ast g = g_e$ and $h \odot h^{-1} = h^{-1} \odot h = h_e$ where $g_e \in G, h_e \in H$ are the identities of each group. Hence:
-	\[
-		(g_e, h_e) = (g \ast g^{-1}, h \odot h^{-1}) = (g, h)(g^{-1}, h^{-1}) \in G \times H
-	\]
-	
-	\item \textbf{Associatibity:}
 	\[
 		\begin{aligned}
-			& (g, h)[(g', h')(g'', h'')] = (g, h)(g' \ast g'', h' \odot h'') = (g \ast g' \ast g'', h \odot h' \odot h'')
+			(\pi_g \circ \pi_{g'})(x)
+			& = \pi_g(\pi_{g'}(x))
 			\\
-			& = ([g \ast g'] \ast g'', [h \odot h'] \odot h'') = (g \ast g', h \odot h')(g'', h'') = [(g, h)(h', h')](g'', h'')
+			& = \pi_g(g' \ast x)
+			\\
+			& = g \ast g' \ast x
+			\\
+			& = \pi_{g \ast g'}(x)
 		\end{aligned}
 	\]
+
+	Therefore, $\pi_g \circ \pi_{g'} = \pi_{g \ast g'} \in H$.
+
+	\item \textbf{Identity:} Notice that, by definition, the permutation identity here is $\pi_{g_e} \in H$ as $\pi_{g_e}(x) = g_e \ast x = x$.
+
+	\item \textbf{Inverse:} As we have proven that $\forall g, g' \in G, \pi_g \circ \pi_{g'} = \pi_{g \ast g'}$, we can state that $\pi_g \circ \pi_{g^{-1}} = \pi_{g \ast g^{-1}} = \pi_{g_e}$ and, analogously, $\pi_{g^{-1}} \circ \pi_g = \pi_{g_e}$. Thus, there is an inverse for each permutation in $H$.
 \end{itemize}
 
-Thus, the direct product gives as a result indeed another group.
+Therefore, $H \leqslant \Sym(G)$ which means it is indeed a permutation group.
 
-% Author: Álvaro Fernández Barrero
-% Date: 2026-12-24
-\subsubsection{Semidirect product}
+Now, let $\phi : G \to H$ be defined as $\phi(g) = \pi_g, g \in G$. We can check if this map is also a bijective homomorphism:
 
-Let $(G, \ast)$, $(H, \odot)$ be two groups and $\varphi : H \to \Aut(G)$ be a homomorphism that takes an arbitrary element in $H$ and gives an automorphism in $G$. With it, we can define another operation semidirect product $G \rtimes_\varphi H$ as:
+\begin{itemize}
+	\item \textbf{Homomorphism:}
+
+	\[
+		\phi(g \ast g')
+		= \pi_{g \ast g'}
+		= \pi_g \circ \pi_{g'}
+		= \phi(g) \circ \phi(g')
+	\]
+
+	\item \textbf{Injectivity:} If $\phi(g) = \phi(g') \implies \pi_g = \pi_{g'} \implies \pi_g(x) = \pi_{g'}(x) \implies g \ast x = g' \ast x \implies g = g'$.
+
+	\item \textbf{Surjectivity:} Every $\pi_g \in H$ is the image of $g \in G$, that is $\phi(g) = \pi_g$.
+\end{itemize}
+
+Therefore, we have proven additionally that there is an isomorphism between $G$ and a group of permutations of $G$, which means that:
 
 \[
-	G \rtimes_\varphi H := (G \times H, \diamond), \text{ where } (g, h) \diamond (g', h') = (g \ast \varphi_h(g'), h \odot h')
+	\boxed{G \cong H \leqslant \Sym(G)}
 \]
 
-This is what we call as the exterior semidirect product, but there is an interior semidirect product too.
+Hence, every group is isomorphic to a permutation group.
+
