@@ -2987,3 +2987,128 @@ Hence:
 \[
 	\Inn(G) \unlhd \Aut(G)
 \]
+
+% Author: Álvaro Fernández Barrero
+% Date: 2027-01-01
+\subsection{$p$-groups}
+
+Let $p$ be a prime number. A finite group $(G, \ast, g_e)$ is called a $p$-group if there is a number $n \in \mathbb{N}_0$ such that:
+
+\[
+	|G| = p^n
+\]
+
+By Lagrange's theorem, any subgroup $H$ of a finite $p$-group has an order of the form:
+
+\[
+	|H| = p^k
+	\hspace{4em}
+	0 \leqslant k \leqslant n
+\]
+
+Therefore, every subgroup of a finite $p$-group is also a $p$-group.
+
+% Author: Álvaro Fernández Barrero
+% Date: 2027-01-01
+\subsubsection{Center of a finite $p$-group}
+
+Let $(G, \ast, g_e)$ be a nontrivial finite $p$-group such that $|G| = p^n$ where $n \geqslant 1$.
+
+By the class equation:
+
+\[
+	p^n = |Z(G)| + \sum_{\mu = 1}^{m}[G : C_G(g_\mu)]
+\]
+
+As $C_G(g_\mu)$ is a proper subgroup of $G$:
+
+\[
+	|C_G(g_\mu)| = p^{k_\mu}
+	\hspace{4em}
+	0 \leqslant k_\mu < n
+\]
+
+Therefore:
+
+\[
+	[G : C_G(g_\mu)] = p^{n - k_\mu}
+\]
+
+Hence, every element of the sum involved in the class equation is divisible by $p$:
+
+\[
+	p \mid \sum_{\mu = 1}^{m}[G : C_G(g_\mu)]
+\]
+
+Furthermore, as $p \mid p^n$:
+
+\[
+	p \mid |Z(G)|
+\]
+
+As $Z(G)$ contains at least $g_e$, its order cannot be $0$. Therefore:
+
+\[
+	\boxed{|Z(G)| \geqslant p}
+\]
+
+Hence, every nontrivial finite $p$-group has a nontrivial center.
+
+% Author: Álvaro Fernández Barrero
+% Date: 2027-01-01
+\subsubsection{Groups of order $p^2$}
+
+Let $(G, \ast, g_e)$ be a group of order $p^2$ where $p$ is a prime number. By the previous theorem and Lagrange's theorem:
+
+\[
+	|Z(G)| \in \{p, p^2\}
+\]
+
+First, let us prove an interesting property of the center. If $G/Z(G)$ is cyclic, there is an element $g \in G$ such that:
+
+\[
+	G/Z(G) = \langle g \ast Z(G) \rangle
+\]
+
+Hence, for any $x, y \in G$, there are two integers $\mu, \nu \in \mathbb{Z}$ and two elements $z_1, z_2 \in Z(G)$ such that:
+
+\[
+	x = g^\mu \ast z_1
+	\hspace{4em}
+	y = g^\nu \ast z_2
+\]
+
+Therefore:
+
+\[
+	\begin{aligned}
+		x \ast y
+		& = g^\mu \ast z_1 \ast g^\nu \ast z_2
+		\\
+		& = g^{\mu + \nu} \ast z_1 \ast z_2
+		\\
+		& = g^{\nu + \mu} \ast z_2 \ast z_1
+		\\
+		& = g^\nu \ast z_2 \ast g^\mu \ast z_1
+		\\
+		& = y \ast x
+	\end{aligned}
+\]
+
+Thus, if $G/Z(G)$ is cyclic, $G$ is abelian.
+
+Now, if $|Z(G)| = p$, by Lagrange's theorem:
+
+\[
+	|G/Z(G)| = p
+\]
+
+As every group of prime order is cyclic, $G/Z(G)$ would be cyclic and, therefore, $G$ would be abelian, implying that $Z(G) = G$. However, this contradicts the fact that $|Z(G)| = p$.
+
+Consequently:
+
+\[
+	|Z(G)| = p^2 \implies Z(G) = G
+\]
+
+Hence, every group of order $p^2$ is abelian.
