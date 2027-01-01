@@ -2574,3 +2574,416 @@ Therefore:
 		\sum_{g \in G}|\operatorname{Fix}(g)|
 	}
 \]
+
+% Author: Álvaro Fernández Barrero
+% Date: 2027-01-01
+\subsection{Conjugacy}
+
+Let $(G, \ast, g_e)$ be a group and $g, h \in G$. We define the conjugation of $h$ by $g$ as:
+
+\[
+	g \triangleright h := g \ast h \ast g^{-1}
+\]
+
+Notice that this operation is indeed a group action of $G$ on itself:
+
+\[
+	g_e \triangleright h
+	= g_e \ast h \ast g_e^{-1}
+	= h
+\]
+
+Furthermore, by the Socks-Shoes property:
+
+\[
+	\begin{aligned}
+		(g \ast g') \triangleright h
+		& = (g \ast g') \ast h \ast (g \ast g')^{-1}
+		\\
+		& = g \ast g' \ast h \ast {g'}^{-1} \ast g^{-1}
+		\\
+		& = g \ast (g' \ast h \ast {g'}^{-1}) \ast g^{-1}
+		\\
+		& = g \triangleright (g' \triangleright h)
+	\end{aligned}
+\]
+
+Therefore, every group acts on itself by conjugation.
+
+% Author: Álvaro Fernández Barrero
+% Date: 2027-01-01
+\subsubsection{Conjugacy classes}
+
+Let $h \in G$ be an element of the group $(G, \ast, g_e)$. The orbit of $h$ under the conjugation action is called its conjugacy class:
+
+\[
+	[h]_G := \{g \ast h \ast g^{-1} : g \in G\}
+\]
+
+Two elements $h, h' \in G$ are said to be conjugate if there is an element $g \in G$ such that:
+
+\[
+	h' = g \ast h \ast g^{-1}
+\]
+
+As conjugacy classes are the orbits of a group action, they form a partition of $G$.
+
+% Author: Álvaro Fernández Barrero
+% Date: 2027-01-01
+\subsubsection{Conjugacy preserves the order of an element}
+
+Let $h, h' \in G$ be two conjugate elements of a group $(G, \ast, g_e)$. Thus, $h' = g \ast h \ast g^{-1}$ for some $g \in G$.
+
+We can prove by induction that, for every $n \in \mathbb{Z}^+$:
+
+\[
+	(h')^n = (g \ast h \ast g^{-1})^n
+	= g \ast h^n \ast g^{-1}
+\]
+
+Indeed, for $n = 1$, the equation is trivially satisfied. Assuming it is also satisfied for $n = k$:
+
+\[
+	\begin{aligned}
+		(h')^{k + 1}
+		& = (h')^k \ast h'
+		\\
+		& = (g \ast h^k \ast g^{-1})
+		\ast (g \ast h \ast g^{-1})
+		\\
+		& = g \ast h^k \ast (g^{-1} \ast g)
+		\ast h \ast g^{-1}
+		\\
+		& = g \ast h^{k + 1} \ast g^{-1}
+	\end{aligned}
+\]
+
+Therefore:
+
+\[
+	(h')^n = g_e
+	\iff g \ast h^n \ast g^{-1} = g_e
+	\iff h^n = g_e
+\]
+
+As these elements have exactly the same positive powers equal to the identity:
+
+\[
+	\boxed{\ord(h) = \ord(h')}
+\]
+
+% Author: Álvaro Fernández Barrero
+% Date: 2027-01-01
+\subsubsection{Centralizers}
+
+Let $h \in G$ be an element of the group $(G, \ast, g_e)$. We define the centralizer of $h$ as:
+
+\[
+	C_G(h) := \{g \in G : g \ast h = h \ast g\}
+\]
+
+Furthermore:
+
+\[
+	\begin{aligned}
+		g \in C_G(h)
+		&\iff g \ast h = h \ast g
+		\\
+		&\iff g \ast h \ast g^{-1} = h
+		\\
+		&\iff g \triangleright h = h
+		\\
+		&\iff g \in \Stab_G(h)
+	\end{aligned}
+\]
+
+Therefore, $C_G(h)$ is the stabilizer of $h$ under the conjugation action and, consequently:
+
+\[
+	C_G(h) \leqslant G
+\]
+
+Furthermore, given a subset $S \subseteq G$, we can generalize this definition as:
+
+\[
+	C_G(S) :=
+	\{g \in G : \forall s \in S, \ 
+	g \ast s = s \ast g\}
+\]
+
+Equivalently:
+
+\[
+	C_G(S) = \bigcap_{s \in S} C_G(s)
+\]
+
+By the properties of subgroups intersection, $C_G(S) \leqslant G$.
+
+% Author: Álvaro Fernández Barrero
+% Date: 2027-01-01
+\subsubsection{Center of a group}
+
+Let $(G, \ast, g_e)$ be a group. We define its center as the set of all elements that commute with every other element of the group:
+
+\[
+	Z(G) :=
+	\{z \in G : \forall g \in G, \ 
+	z \ast g = g \ast z\}
+\]
+
+Notice that:
+
+\[
+	Z(G) = C_G(G)
+	= \bigcap_{g \in G}C_G(g)
+\]
+
+Therefore, $Z(G) \leqslant G$.
+
+Furthermore, let $z \in Z(G)$ and $g \in G$. By definition:
+
+\[
+	g \ast z \ast g^{-1}
+	= z \ast g \ast g^{-1}
+	= z \ast g_e
+	= z \in Z(G)
+\]
+
+Hence:
+
+\[
+	\boxed{Z(G) \unlhd G}
+\]
+
+Additionally, a group is abelian if and only if its center is the group itself:
+
+\[
+	G \text{ is abelian} \iff Z(G) = G
+\]
+
+% Author: Álvaro Fernández Barrero
+% Date: 2027-01-01
+\subsubsection{Class equation}
+
+Let $(G, \ast, g_e)$ be a finite group and $h \in G$. By the orbit-stabilizer theorem applied to the conjugation action:
+
+\[
+	|[h]_G|
+	= [G : C_G(h)]
+	= \frac{|G|}{|C_G(h)|}
+\]
+
+Furthermore:
+
+\[
+	\begin{aligned}
+		|[h]_G| = 1
+		&\iff \forall g \in G, \ 
+		g \ast h \ast g^{-1} = h
+		\\
+		&\iff \forall g \in G, \ 
+		g \ast h = h \ast g
+		\\
+		&\iff h \in Z(G)
+	\end{aligned}
+\]
+
+Let $h_1, h_2, \ldots, h_n$ be representatives of all different conjugacy classes of $G$ that contain more than one element.
+
+As the conjugacy classes form a partition of $G$ and every element of $Z(G)$ belongs to a conjugacy class with a single element:
+
+\[
+	|G| = |Z(G)| + \sum_{\mu = 1}^{n}|[h_\mu]_G|
+\]
+
+Therefore:
+
+\[
+	\boxed{
+		|G| = |Z(G)|
+		+ \sum_{\mu = 1}^{n}[G : C_G(h_\mu)]
+	}
+\]
+
+% Author: Álvaro Fernández Barrero
+% Date: 2027-01-01
+\subsubsection{Normalizers}
+
+Let $H \leqslant G$ be a subgroup of the group $(G, \ast, g_e)$. We define its normalizer as:
+
+\[
+	N_G(H) :=
+	\{g \in G : g \ast H \ast g^{-1} = H\}
+\]
+
+Let $g, g' \in N_G(H)$. Thus:
+
+\[
+	{g'}^{-1} \ast H \ast g' = H
+\]
+
+Furthermore:
+
+\[
+	\begin{aligned}
+		(g \ast {g'}^{-1}) \ast H
+		\ast (g \ast {g'}^{-1})^{-1}
+		& = g \ast {g'}^{-1} \ast H
+		\ast g' \ast g^{-1}
+		\\
+		& = g \ast H \ast g^{-1}
+		\\
+		& = H
+	\end{aligned}
+\]
+
+Therefore, $g \ast {g'}^{-1} \in N_G(H)$ and, as $g_e \in N_G(H)$:
+
+\[
+	N_G(H) \leqslant G
+\]
+
+Furthermore, every element $h \in H$ satisfies:
+
+\[
+	h \ast H \ast h^{-1} = H
+\]
+
+Thus, $H \leqslant N_G(H)$ and, by the definition of the normalizer:
+
+\[
+	\boxed{H \unlhd N_G(H)}
+\]
+
+Additionally:
+
+\[
+	H \unlhd G \iff N_G(H) = G
+\]
+
+Therefore, $N_G(H)$ is the largest subgroup of $G$ in which $H$ is normal.
+
+% Author: Álvaro Fernández Barrero
+% Date: 2027-01-01
+\subsubsection{Inner automorphisms}
+
+Let $(G, \ast, g_e)$ be a group and $g \in G$. We can define a map $\iota_g : G \to G$ such that:
+
+\[
+	\iota_g(h) := g \ast h \ast g^{-1}
+\]
+
+First, we need to check whether this map is indeed an automorphism.
+
+\[
+	\begin{aligned}
+		\iota_g(h \ast h')
+		& = g \ast h \ast h' \ast g^{-1}
+		\\
+		& = g \ast h \ast (g^{-1} \ast g)
+		\ast h' \ast g^{-1}
+		\\
+		& = (g \ast h \ast g^{-1})
+		\ast (g \ast h' \ast g^{-1})
+		\\
+		& = \iota_g(h) \ast \iota_g(h')
+	\end{aligned}
+\]
+
+Therefore, $\iota_g$ is a homomorphism. Furthermore:
+
+\[
+	\begin{aligned}
+		(\iota_g \circ \iota_{g^{-1}})(h)
+		& = g \ast (g^{-1} \ast h \ast g) \ast g^{-1}
+		\\
+		& = h
+	\end{aligned}
+\]
+
+Analogously, $\iota_{g^{-1}} \circ \iota_g = \varepsilon$. Therefore, $\iota_g$ is an automorphism such that:
+
+\[
+	\iota_g^{-1} = \iota_{g^{-1}}
+\]
+
+We can define the group of inner automorphisms of $G$ as:
+
+\[
+	\Inn(G) := \{\iota_g : g \in G\}
+\]
+
+Consider the map $\phi : G \to \Aut(G)$ such that $\phi(g) = \iota_g$. Given $g, g' \in G$:
+
+\[
+	\begin{aligned}
+		(\iota_g \circ \iota_{g'})(h)
+		& = g \ast g' \ast h \ast {g'}^{-1} \ast g^{-1}
+		\\
+		& = (g \ast g') \ast h \ast (g \ast g')^{-1}
+		\\
+		& = \iota_{g \ast g'}(h)
+	\end{aligned}
+\]
+
+Therefore:
+
+\[
+	\phi(g \ast g')
+	= \phi(g) \circ \phi(g')
+\]
+
+As $\im(\phi) = \Inn(G)$:
+
+\[
+	\Inn(G) \leqslant \Aut(G)
+\]
+
+Furthermore:
+
+\[
+	\begin{aligned}
+		\ker(\phi)
+		& = \{g \in G : \iota_g = \varepsilon\}
+		\\
+		& = \{g \in G : \forall h \in G, \ 
+		g \ast h \ast g^{-1} = h\}
+		\\
+		& = \{g \in G : \forall h \in G, \ 
+		g \ast h = h \ast g\}
+		\\
+		& = Z(G)
+	\end{aligned}
+\]
+
+Thus, by the first isomorphism theorem:
+
+\[
+	\boxed{G/Z(G) \cong \Inn(G)}
+\]
+
+Additionally, let $\alpha \in \Aut(G)$ and $\iota_g \in \Inn(G)$. Given an arbitrary element $h \in G$:
+
+\[
+	\begin{aligned}
+		(\alpha \circ \iota_g \circ \alpha^{-1})(h)
+		& = \alpha(g \ast \alpha^{-1}(h) \ast g^{-1})
+		\\
+		& = \alpha(g) \ast h \ast \alpha(g)^{-1}
+		\\
+		& = \iota_{\alpha(g)}(h)
+	\end{aligned}
+\]
+
+Therefore:
+
+\[
+	\alpha \circ \iota_g \circ \alpha^{-1}
+	= \iota_{\alpha(g)} \in \Inn(G)
+\]
+
+Hence:
+
+\[
+	\Inn(G) \unlhd \Aut(G)
+\]
