@@ -3112,3 +3112,1121 @@ Consequently:
 \]
 
 Hence, every group of order $p^2$ is abelian.
+
+% Author: Álvaro Fernández Barrero
+% Date: 2027-01-02
+\subsection{Sylow theorems}
+
+Let $(G, \ast, g_e)$ be a finite group whose order can be expressed as:
+
+\[
+	|G| = p^n m
+\]
+
+Where $p$ is a prime number, $n \geqslant 1$ and $p \nmid m$.
+
+A subgroup $P \leqslant G$ is called a Sylow $p$-subgroup of $G$ if:
+
+\[
+	|P| = p^n
+\]
+
+We define the set of all Sylow $p$-subgroups of $G$ as:
+
+\[
+	\Syl_p(G) := \{P \leqslant G : |P| = p^n\}
+\]
+
+Additionally, we define their amount as:
+
+\[
+	n_p := |\Syl_p(G)|
+\]
+
+% Author: Álvaro Fernández Barrero
+% Date: 2027-01-02
+\subsubsection{Fixed points of a $p$-group action}
+
+Let $(P, \ast, g_e)$ be a finite $p$-group acting on a finite set $X$. We define:
+
+\[
+	X^P :=
+	\{x \in X : \forall g \in P, \ 
+	g \triangleright x = x\}
+\]
+
+As the order of every orbit divides $|P|$ by the orbit-stabilizer theorem, it must be a power of $p$.
+
+Therefore, every orbit either has order $1$ or has an order divisible by $p$. As the orbits of order $1$ correspond to the elements in $X^P$:
+
+\[
+	|X| = |X^P| + kp
+\]
+
+For some $k \in \mathbb{N}_0$. Hence:
+
+\[
+	\boxed{|X| \equiv |X^P| \pmod p}
+\]
+
+% Author: Álvaro Fernández Barrero
+% Date: 2027-01-02
+\subsubsection{First Sylow theorem}
+
+Let $(G, \ast, g_e)$ be a finite group where $|G| = p^n m$ and $p \nmid m$. Then, there is at least one Sylow $p$-subgroup of $G$:
+
+\[
+	\boxed{\exists P \leqslant G : |P| = p^n}
+\]
+
+Furthermore, every $p$-subgroup of $G$ can be extended to a Sylow $p$-subgroup.
+
+Let $P \leqslant G$ be a $p$-subgroup of maximal order among all $p$-subgroups of $G$. We can express its order as:
+
+\[
+	|P| = p^k
+	\hspace{4em}
+	0 \leqslant k \leqslant n
+\]
+
+Assume that $k < n$. Now, consider the set of left cosets of $P$ in $G$:
+
+\[
+	X := \{g \ast P : g \in G\}
+\]
+
+The group $P$ acts on this set through the operation:
+
+\[
+	a \triangleright (g \ast P)
+	:= (a \ast g) \ast P
+\]
+
+Where $a \in P$. As $|X| = [G : P]$, by Lagrange's theorem:
+
+\[
+	|X| = \frac{p^n m}{p^k}
+	= p^{n - k}m
+\]
+
+Since $k < n$, $p \mid |X|$.
+
+By the fixed points property of $p$-group actions:
+
+\[
+	|X^P| \equiv |X| \equiv 0 \pmod p
+\]
+
+Now, let $g \ast P \in X^P$. By definition:
+
+\[
+	\forall a \in P, \quad
+	(a \ast g) \ast P = g \ast P
+\]
+
+By the properties of cosets:
+
+\[
+	\begin{aligned}
+		(a \ast g) \ast P = g \ast P
+		&\iff g^{-1} \ast a \ast g \in P
+	\end{aligned}
+\]
+
+Therefore:
+
+\[
+	g \ast P \in X^P
+	\iff g^{-1} \ast P \ast g \subseteq P
+\]
+
+As $G$ is finite, $|g^{-1} \ast P \ast g| = |P|$ and, consequently:
+
+\[
+	g^{-1} \ast P \ast g \subseteq P
+	\iff g^{-1} \ast P \ast g = P
+	\iff g \in N_G(P)
+\]
+
+Thus:
+
+\[
+	X^P = \{g \ast P : g \in N_G(P)\}
+\]
+
+Hence:
+
+\[
+	|X^P| = [N_G(P) : P]
+\]
+
+As $P \unlhd N_G(P)$, we can define the quotient group $N_G(P)/P$ whose order is:
+
+\[
+	|N_G(P)/P| = [N_G(P) : P] = |X^P|
+\]
+
+As $p \mid |X^P|$, by Cauchy's theorem there is an element $g \ast P \in N_G(P)/P$ of order $p$.
+
+Consider the canonical projection:
+
+\[
+	\pi : N_G(P) \to N_G(P)/P
+\]
+
+And the subgroup:
+
+\[
+	Q := \pi^{-1}(\langle g \ast P \rangle)
+\]
+
+By the correspondence theorem, $P \leqslant Q \leqslant N_G(P)$ and:
+
+\[
+	Q/P = \langle g \ast P \rangle
+\]
+
+Therefore, by Lagrange's theorem:
+
+\[
+	|Q|
+	= |P|\,|Q/P|
+	= p^k \cdot p
+	= p^{k + 1}
+\]
+
+However, this contradicts the fact that $P$ was a $p$-subgroup of maximal order. Hence, $k = n$ and:
+
+\[
+	|P| = p^n
+\]
+
+The same argument applies when $P$ is chosen to have maximal order among the $p$-subgroups containing an arbitrary $p$-subgroup $R \leqslant G$. Therefore, every $p$-subgroup is contained in some Sylow $p$-subgroup.
+
+% Author: Álvaro Fernández Barrero
+% Date: 2027-01-02
+\subsubsection{Second Sylow theorem}
+
+Let $(G, \ast, g_e)$ be a finite group and $P, Q \in \Syl_p(G)$. Then, these two subgroups must be conjugate:
+
+\[
+	\boxed{\exists g \in G : Q = g \ast P \ast g^{-1}}
+\]
+
+More generally, every $p$-subgroup of $G$ is contained in a conjugate of $P$.
+
+Let $R \leqslant G$ be an arbitrary $p$-subgroup and consider the set:
+
+\[
+	X := \{g \ast P : g \in G\}
+\]
+
+The group $R$ acts on $X$ through the operation:
+
+\[
+	r \triangleright (g \ast P)
+	:= (r \ast g) \ast P
+\]
+
+By Lagrange's theorem:
+
+\[
+	|X| = [G : P] = \frac{p^n m}{p^n} = m
+\]
+
+As $p \nmid m$, by the fixed points property of $p$-group actions:
+
+\[
+	|X^R| \equiv m \not \equiv 0 \pmod p
+\]
+
+Therefore, $X^R \ne \varnothing$. Consequently, there is a coset $g \ast P \in X$ such that:
+
+\[
+	\forall r \in R, \quad
+	(r \ast g) \ast P = g \ast P
+\]
+
+By the properties of cosets:
+
+\[
+	\forall r \in R, \quad g^{-1} \ast r \ast g \in P
+\]
+
+Hence:
+
+\[
+	g^{-1} \ast R \ast g \subseteq P
+	\implies R \subseteq g \ast P \ast g^{-1}
+\]
+
+In particular, if $R = Q$, where $Q$ is also a Sylow $p$-subgroup:
+
+\[
+	|Q| = p^n = |g \ast P \ast g^{-1}|
+\]
+
+Therefore:
+
+\[
+	Q = g \ast P \ast g^{-1}
+\]
+
+Hence, all Sylow $p$-subgroups of $G$ are conjugate to each other.
+
+% Author: Álvaro Fernández Barrero
+% Date: 2027-01-02
+\subsubsection{Third Sylow theorem}
+
+Let $(G, \ast, g_e)$ be a finite group where $|G| = p^n m$ and $p \nmid m$. If $n_p = |\Syl_p(G)|$, then:
+
+\[
+	\boxed{
+		n_p \equiv 1 \pmod p
+		\hspace{4em}
+		n_p \mid m
+	}
+\]
+
+First, consider the action of $G$ on $\Syl_p(G)$ by conjugation:
+
+\[
+	g \triangleright P := g \ast P \ast g^{-1}
+\]
+
+By the second Sylow theorem, this action is transitive. Furthermore, given an arbitrary $P \in \Syl_p(G)$:
+
+\[
+	\Stab_G(P)
+	= \{g \in G : g \ast P \ast g^{-1} = P\}
+	= N_G(P)
+\]
+
+By the orbit-stabilizer theorem:
+
+\[
+	n_p = [G : N_G(P)]
+\]
+
+As $P \leqslant N_G(P) \leqslant G$, by Lagrange's theorem:
+
+\[
+	[G : P]
+	= [G : N_G(P)]\,[N_G(P) : P]
+\]
+
+Hence:
+
+\[
+	m = n_p[N_G(P) : P]
+	\implies n_p \mid m
+\]
+
+Now, consider the action of $P$ on $\Syl_p(G)$ by conjugation:
+
+\[
+	a \triangleright Q := a \ast Q \ast a^{-1}
+\]
+
+Where $a \in P$ and $Q \in \Syl_p(G)$. By the properties of $p$-group actions:
+
+\[
+	n_p \equiv |\Syl_p(G)^P| \pmod p
+\]
+
+Let $Q \in \Syl_p(G)^P$. Then:
+
+\[
+	\forall a \in P, \quad a \ast Q \ast a^{-1} = Q
+	\implies P \leqslant N_G(Q)
+\]
+
+As $Q \unlhd N_G(Q)$, the set $P \ast Q$ is a subgroup of $G$. Furthermore, by the second isomorphism theorem:
+
+\[
+	P/(P \cap Q) \cong (P \ast Q)/Q
+\]
+
+Therefore, by Lagrange's theorem:
+
+\[
+	|P \ast Q| = \frac{|P|\,|Q|}{|P \cap Q|}
+\]
+
+As $P$ and $Q$ are both $p$-groups, $P \ast Q$ is also a $p$-group. However, since $Q$ is a Sylow $p$-subgroup and $Q \leqslant P \ast Q$:
+
+\[
+	P \ast Q = Q
+	\implies P \subseteq Q
+\]
+
+Furthermore, $|P| = |Q| = p^n$. Thus, $P = Q$.
+
+Since $P$ itself is necessarily fixed by this action:
+
+\[
+	\Syl_p(G)^P = \{P\}
+\]
+
+Hence:
+
+\[
+	n_p \equiv 1 \pmod p
+\]
+
+% Author: Álvaro Fernández Barrero
+% Date: 2027-01-02
+\subsubsection{Normality of Sylow subgroups}
+
+Let $(G, \ast, g_e)$ be a finite group and $P \in \Syl_p(G)$. If $n_p = 1$, every Sylow $p$-subgroup is necessarily $P$. As every conjugate of $P$ is also a Sylow $p$-subgroup:
+
+\[
+	\forall g \in G, \quad
+	g \ast P \ast g^{-1} = P
+\]
+
+Therefore, $P \unlhd G$.
+
+Conversely, if $P \unlhd G$, then:
+
+\[
+	\forall g \in G, \quad
+	g \ast P \ast g^{-1} = P
+\]
+
+As every Sylow $p$-subgroup is conjugate to $P$, there can only be one Sylow $p$-subgroup.
+
+Hence:
+
+\[
+	\boxed{P \unlhd G \iff n_p = 1}
+\]
+
+% Author: Álvaro Fernández Barrero
+% Date: 2026-12-24
+\subsection{Direct product}
+
+Given two arbitrary groups $(G, \ast, g_e)$ and $(H, \odot, h_e)$, we define the direct product between them as:
+
+\[
+	G \times H := \{(g, h) : g \in G, \ h \in H\}
+\]
+
+Since each element of the pairs in $G \times H$ has its own operation, when we combine them we must apply the corresponding one for each. For instance, let $(g, h), (g', h') \in G \times H$:
+
+\[
+	(g, h) \diamond (g', h')
+	:= (g \ast g', h \odot h')
+\]
+
+It would be riveting if it turnss out that this structure is also a group itself, so let us verify it. Let $(g, h), (g', h'), (g'', h'') \in G \times H$.
+
+\begin{itemize}
+	\item \textbf{Closure:} As $G$ and $H$ are both groups, $g \ast g' \in G$ and $h \odot h' \in H$. Therefore, $(g, h) \diamond (g', h') = (g \ast g', h \odot h') \in G \times H$.
+
+	\item \textbf{Identity:} Again, as $G$ and $H$ are both groups, both contain an identity. That means that $g \ast g_e = g$ and $h \odot h_e = h$. Thus:
+
+	\[
+		(g, h)
+		= (g \ast g_e, h \odot h_e)
+		= (g, h) \diamond (g_e, h_e)
+	\]
+
+	Analogously:
+
+	\[
+		(g_e, h_e) \diamond (g, h) = (g, h)
+	\]
+
+	\item \textbf{Inverse:} Anew, as $G$ and $H$ are both groups, both contain for each element an inverse $g^{-1} \in G$ and $h^{-1} \in H$ such that $g \ast g^{-1} = g^{-1} \ast g = g_e$ and $h \odot h^{-1} = h^{-1} \odot h = h_e$. Hence:
+
+	\[
+		(g_e, h_e)
+		= (g \ast g^{-1}, h \odot h^{-1})
+		= (g, h) \diamond (g^{-1}, h^{-1})
+	\]
+
+	Analogously:
+
+	\[
+		(g^{-1}, h^{-1}) \diamond (g, h) = (g_e, h_e)
+	\]
+
+	Therefore:
+
+	\[
+		(g, h)^{-1} = (g^{-1}, h^{-1})
+	\]
+
+	\item \textbf{Associativity:}
+
+	\[
+		\begin{aligned}
+			& (g, h) \diamond ((g', h') \diamond (g'', h''))
+			\\
+			& = (g, h) \diamond (g' \ast g'', h' \odot h'')
+			\\
+			& = (g \ast (g' \ast g''), h \odot (h' \odot h''))
+			\\
+			& = ((g \ast g') \ast g'', (h \odot h') \odot h'')
+			\\
+			& = (g \ast g', h \odot h') \diamond (g'', h'')
+			\\
+			& = ((g, h) \diamond (g', h')) \diamond (g'', h'')
+		\end{aligned}
+	\]
+\end{itemize}
+
+Thus, the direct product gives as a result indeed another group $(G \times H, \diamond, (g_e, h_e))$.
+
+% Author: Álvaro Fernández Barrero
+% Date: 2027-01-01
+\subsubsection{Order of a direct product}
+
+Let $(G, \ast, g_e)$ and $(H, \odot, h_e)$ be two finite groups. As each of the $|G|$ elements of $G$ can be paired with each of the $|H|$ elements of $H$:
+
+\[
+	|G \times H| = |G|\,|H|
+\]
+
+Furthermore, let $(g, h) \in G \times H$. By the definition of $\diamond$, for every $n \in \mathbb{Z}$:
+
+\[
+	(g, h)^n = (g^n, h^n)
+\]
+
+Therefore:
+
+\[
+	(g, h)^n = (g_e, h_e)
+	\iff g^n = g_e \ \land \ h^n = h_e
+\]
+
+If $\ord(g)$ and $\ord(h)$ are finite:
+
+\[
+	(g, h)^n = (g_e, h_e)
+	\iff \ord(g) \mid n \ \land \ \ord(h) \mid n
+\]
+
+Therefore:
+
+\[
+	\boxed{
+		\ord((g, h))
+		= \operatorname{lcm}(\ord(g), \ord(h))
+	}
+\]
+
+If either $\ord(g)$ or $\ord(h)$ is infinite, then $\ord((g, h)) = \infty$.
+
+% Author: Álvaro Fernández Barrero
+% Date: 2027-01-01
+\subsubsection{Direct product of cyclic groups}
+
+Let $(G, \ast, g_e)$ and $(H, \odot, h_e)$ be two finite cyclic groups. Then:
+
+\[
+	G \times H \text{ is cyclic}
+	\iff \gcd(|G|, |H|) = 1
+\]
+
+Indeed, let $G = \langle g \rangle$ and $H = \langle h \rangle$. By the properties of the order of an element in a direct product:
+
+\[
+	\ord((g, h))
+	= \operatorname{lcm}(|G|, |H|)
+	= \frac{|G| \cdot |H|}{\gcd(|G|, |H|)}
+\]
+
+If $\gcd(|G|, |H|) = 1$:
+
+\[
+	\ord((g, h)) = |G| \cdot |H| = |G \times H|
+\]
+
+Therefore, $G \times H = \langle (g, h) \rangle$.
+
+Conversely, assume that $G \times H$ is cyclic. Thus, there is an element $(x, y) \in G \times H$ such that:
+
+\[
+	\ord((x, y)) = |G| \cdot |H|
+\]
+
+However, by Lagrange's theorem:
+
+\[
+	\ord(x) \mid |G|
+	\hspace{4em}
+	\ord(y) \mid |H|
+\]
+
+Hence:
+
+\[
+	\begin{aligned}
+		|G| \cdot |H|
+		& = \operatorname{lcm}(\ord(x), \ord(y))
+		\\
+		&\leqslant \operatorname{lcm}(|G|, |H|)
+		\\
+		& = \frac{|G| \cdot |H|}{\gcd(|G|, |H|)}
+		\leqslant |G| \cdot |H|
+	\end{aligned}
+\]
+
+Therefore, $\gcd(|G|, |H|) = 1$.
+
+In particular:
+
+\[
+	\boxed{
+		\mathbb{Z}/m\mathbb{Z}
+		\times \mathbb{Z}/n\mathbb{Z}
+		\cong \mathbb{Z}/mn\mathbb{Z}
+		\iff \gcd(m, n) = 1
+	}
+\]
+
+% Author: Álvaro Fernández Barrero
+% Date: 2027-01-01
+\subsubsection{Internal direct product}
+
+Let $(G, \ast, g_e)$ be a group and $H, K \unlhd G$ be two normal subgroups such that:
+
+\[
+	H \cap K = \{g_e\}
+	\hspace{4em}
+	H \ast K = G
+\]
+
+We can prove that:
+
+\[
+	\boxed{G \cong H \times K}
+\]
+
+First, let $h \in H$ and $k \in K$. Consider the element:
+
+\[
+	x := h \ast k \ast h^{-1} \ast k^{-1}
+\]
+
+As $H \unlhd G$:
+
+\[
+	x = h \ast (k \ast h^{-1} \ast k^{-1}) \in H
+\]
+
+Furthermore, as $K \unlhd G$:
+
+\[
+	x = (h \ast k \ast h^{-1}) \ast k^{-1} \in K
+\]
+
+Therefore:
+
+\[
+	x \in H \cap K = \{g_e\}
+\]
+
+Hence:
+
+\[
+	h \ast k \ast h^{-1} \ast k^{-1} = g_e
+	\implies h \ast k = k \ast h
+\]
+
+Now, consider the map $\phi : H \times K \to G$ such that:
+
+\[
+	\phi(h, k) := h \ast k
+\]
+
+Let us verify whether this map is a bijective homomorphism.
+
+\begin{itemize}
+	\item \textbf{Homomorphism:}
+
+	\[
+		\begin{aligned}
+			\phi((h, k) \diamond (h', k'))
+			& = \phi(h \ast h', k \ast k')
+			\\
+			& = h \ast h' \ast k \ast k'
+			\\
+			& = h \ast k \ast h' \ast k'
+			\\
+			& = \phi(h, k) \ast \phi(h', k')
+		\end{aligned}
+	\]
+
+	\item \textbf{Injectivity:} Let $(h, k) \in \ker(\phi)$. Thus:
+
+	\[
+		h \ast k = g_e
+		\implies h = k^{-1} \in H \cap K
+	\]
+
+	As $H \cap K = \{g_e\}$, necessarily $h = k = g_e$. Therefore:
+
+	\[
+		\ker(\phi) = \{(g_e, g_e)\}
+	\]
+
+	\item \textbf{Surjectivity:} As $G = H \ast K$, every element $g \in G$ can be expressed as:
+
+	\[
+		g = h \ast k = \phi(h, k)
+	\]
+
+	Where $h \in H$ and $k \in K$.
+\end{itemize}
+
+Hence, $\phi$ is an isomorphism and $G \cong H \times K$.
+
+% Author: Álvaro Fernández Barrero
+% Date: 2026-12-24
+\subsubsection{Semidirect product}
+
+Let $(G, \ast, g_e)$, $(H, \odot, h_e)$ be two groups and $\varphi : H \to \Aut(G)$ be a homomorphism that takes an arbitrary element in $H$ and gives an automorphism in $G$. With it, we can define another operation semidirect product $G \rtimes_\varphi H$ as:
+
+\[
+	G \rtimes_\varphi H := (G \times H, \diamond, (g_e, h_e))
+\]
+
+Where:
+
+\[
+	(g, h) \diamond (g', h')
+	:= (g \ast \varphi_h(g'), h \odot h')
+\]
+
+And $\varphi_h := \varphi(h)$.
+
+This is what we call the exterior semidirect product, but there is an interior semidirect product too.
+
+First, let us verify whether the exterior semidirect product is indeed a group.
+
+\begin{itemize}
+	\item \textbf{Closure:} Given $(g, h), (g', h') \in G \times H$, as $\varphi_h(g') \in G$:
+
+	\[
+		g \ast \varphi_h(g') \in G
+		\hspace{4em}
+		h \odot h' \in H
+	\]
+
+	Therefore:
+
+	\[
+		(g, h) \diamond (g', h') \in G \times H
+	\]
+
+	\item \textbf{Identity:} By the properties of homomorphisms, $\varphi_{h_e} = \varepsilon$. Furthermore, as $\varphi_h$ is an automorphism, $\varphi_h(g_e) = g_e$. Hence:
+
+	\[
+		\begin{aligned}
+			(g, h) \diamond (g_e, h_e)
+			& = (g \ast \varphi_h(g_e), h \odot h_e)
+			\\
+			& = (g \ast g_e, h)
+			\\
+			& = (g, h)
+		\end{aligned}
+	\]
+
+	On the other hand:
+
+	\[
+		\begin{aligned}
+			(g_e, h_e) \diamond (g, h)
+			& = (g_e \ast \varphi_{h_e}(g), h_e \odot h)
+			\\
+			& = (g_e \ast g, h)
+			\\
+			& = (g, h)
+		\end{aligned}
+	\]
+
+	\item \textbf{Inverse:} Let $(x, y) \in G \times H$ be the inverse of an arbitrary element $(g, h) \in G \times H$. Then:
+
+	\[
+		(g, h) \diamond (x, y) = (g_e, h_e)
+	\]
+
+	By the definition of $\diamond$:
+
+	\[
+		(g \ast \varphi_h(x), h \odot y) = (g_e, h_e)
+	\]
+
+	Therefore:
+
+	\[
+		\begin{aligned}
+			h \odot y & = h_e
+			\implies y = h^{-1}
+			\\
+			g \ast \varphi_h(x) & = g_e
+			\implies \varphi_h(x) = g^{-1}
+		\end{aligned}
+	\]
+
+	As $\varphi_h^{-1} = \varphi_{h^{-1}}$:
+
+	\[
+		x = \varphi_{h^{-1}}(g^{-1})
+	\]
+
+	Thus:
+
+	\[
+		\begin{aligned}
+			& (\varphi_{h^{-1}}(g^{-1}), h^{-1})
+			\diamond (g, h)
+			\\
+			& = (\varphi_{h^{-1}}(g^{-1})
+			\ast \varphi_{h^{-1}}(g), h^{-1} \odot h)
+			\\
+			& = (\varphi_{h^{-1}}(g^{-1} \ast g), h_e)
+			\\
+			& = (g_e, h_e)
+		\end{aligned}
+	\]
+
+	Hence:
+
+	\[
+		\boxed{
+			(g, h)^{-1}
+			= (\varphi_{h^{-1}}(g^{-1}), h^{-1})
+		}
+	\]
+
+	\item \textbf{Associativity:} Given three elements $(g, h), (g', h'), (g'', h'') \in G \times H$:
+
+	\[
+		\begin{aligned}
+			& ((g, h) \diamond (g', h'))
+			\diamond (g'', h'')
+			\\
+			& = (g \ast \varphi_h(g'), h \odot h')
+			\diamond (g'', h'')
+			\\
+			& = (g \ast \varphi_h(g')
+			\ast \varphi_{h \odot h'}(g''),
+			h \odot h' \odot h'')
+		\end{aligned}
+	\]
+
+	As $\varphi$ is a homomorphism:
+
+	\[
+		\varphi_{h \odot h'} = \varphi_h \circ \varphi_{h'}
+	\]
+
+	Therefore:
+
+	\[
+		\begin{aligned}
+			& ((g, h) \diamond (g', h'))
+			\diamond (g'', h'')
+			\\
+			& = (g \ast \varphi_h(g')
+			\ast \varphi_h(\varphi_{h'}(g'')),
+			h \odot h' \odot h'')
+			\\
+			& = (g \ast \varphi_h(g' \ast \varphi_{h'}(g'')),
+			h \odot (h' \odot h''))
+			\\
+			& = (g, h) \diamond
+			(g' \ast \varphi_{h'}(g''), h' \odot h'')
+			\\
+			& = (g, h) \diamond
+			((g', h') \diamond (g'', h''))
+		\end{aligned}
+	\]
+\end{itemize}
+
+Hence, $(G \rtimes_\varphi H, \diamond, (g_e, h_e))$ is indeed a group.
+
+Furthermore, if $\forall h \in H, \varphi_h = \varepsilon$, the operation involved in the semidirect product becomes the same as the operation involved in the direct product:
+
+\[
+	(g, h) \diamond (g', h')
+	= (g \ast g', h \odot h')
+\]
+
+Therefore, the direct product is a particular case of the semidirect product.
+
+% Author: Álvaro Fernández Barrero
+% Date: 2027-01-02
+\subsubsection{Subgroups of the exterior semidirect product}
+
+Let $(G, \ast, g_e)$ and $(H, \odot, h_e)$ be two groups and $\varphi : H \to \Aut(G)$ a homomorphism. Consider the following two subsets of $G \rtimes_\varphi H$:
+
+\[
+	G' := \{(g, h_e) : g \in G\}
+	\hspace{4em}
+	H' := \{(g_e, h) : h \in H\}
+\]
+
+By the definition of the semidirect product:
+
+\[
+	(g, h_e) \diamond (g', h_e)
+	= (g \ast g', h_e)
+\]
+
+And:
+
+\[
+	(g_e, h) \diamond (g_e, h')
+	= (g_e, h \odot h')
+\]
+
+Therefore, the maps $g \mapsto (g, h_e)$ and $h \mapsto (g_e, h)$ are injective homomorphisms and:
+
+\[
+	G' \cong G
+	\hspace{4em}
+	H' \cong H
+\]
+
+Furthermore, consider the map $\pi : G \rtimes_\varphi H \to H$ such that:
+
+\[
+	\pi(g, h) := h
+\]
+
+As:
+
+\[
+	\begin{aligned}
+		\pi((g, h) \diamond (g', h'))
+		& = \pi(g \ast \varphi_h(g'), h \odot h')
+		\\
+		& = h \odot h'
+		\\
+		& = \pi(g, h) \odot \pi(g', h')
+	\end{aligned}
+\]
+
+The map $\pi$ is a surjective homomorphism whose kernel is precisely $G'$:
+
+\[
+	\ker(\pi) = \{(g, h_e) : g \in G\} = G'
+\]
+
+Therefore:
+
+\[
+	G' \unlhd G \rtimes_\varphi H
+\]
+
+And, by the first isomorphism theorem:
+
+\[
+	(G \rtimes_\varphi H)/G' \cong H
+\]
+
+Furthermore:
+
+\[
+	G' \cap H' = \{(g_e, h_e)\}
+\]
+
+And every element of $G \rtimes_\varphi H$ can be expressed as:
+
+\[
+	(g, h) = (g, h_e) \diamond (g_e, h)
+\]
+
+Thus:
+
+\[
+	G' \diamond H' = G \rtimes_\varphi H
+\]
+
+Notice that $H'$ is not necessarily normal.
+
+% Author: Álvaro Fernández Barrero
+% Date: 2027-01-02
+\subsubsection{Interior semidirect product}
+
+Let $(G, \ast, g_e)$ be a group and $N \unlhd G$, $H \leqslant G$ be two subgroups such that:
+
+\[
+	N \cap H = \{g_e\}
+	\hspace{4em}
+	N \ast H = G
+\]
+
+In this situation, we can define a map $\varphi : H \to \Aut(N)$ such that, $\forall h \in H, \ \forall n \in N$:
+
+\[
+	\varphi_h(n) := h \ast n \ast h^{-1}
+\]
+
+As $N \unlhd G$, this map sends every element of $N$ to another element of $N$. Furthermore, it is an automorphism as it is the restriction to $N$ of an inner automorphism of $G$.
+
+Given two elements $h, h' \in H$:
+
+\[
+	\begin{aligned}
+		\varphi_{h \ast h'}(n)
+		& = (h \ast h') \ast n \ast (h \ast h')^{-1}
+		\\
+		& = h \ast h' \ast n \ast {h'}^{-1} \ast h^{-1}
+		\\
+		& = h \ast \varphi_{h'}(n) \ast h^{-1}
+		\\
+		& = \varphi_h(\varphi_{h'}(n))
+		\\
+		& = (\varphi_h \circ \varphi_{h'})(n)
+	\end{aligned}
+\]
+
+Therefore, $\varphi$ is a homomorphism.
+
+Now, consider the map $\phi : N \rtimes_\varphi H \to G$ such that:
+
+\[
+	\phi(n, h) := n \ast h
+\]
+
+We need to verify whether this map is a bijective homomorphism.
+
+\begin{itemize}
+	\item \textbf{Homomorphism:}
+
+	\[
+		\begin{aligned}
+			\phi((n, h) \diamond (n', h'))
+			& = \phi(n \ast \varphi_h(n'), h \ast h')
+			\\
+			& = n \ast \varphi_h(n') \ast h \ast h'
+			\\
+			& = n \ast h \ast n' \ast h^{-1}
+			\ast h \ast h'
+			\\
+			& = n \ast h \ast n' \ast h'
+			\\
+			& = \phi(n, h) \ast \phi(n', h')
+		\end{aligned}
+	\]
+
+	\item \textbf{Injectivity:} Let $(n, h) \in \ker(\phi)$. Thus:
+
+	\[
+		n \ast h = g_e
+		\implies n = h^{-1} \in N \cap H
+	\]
+
+	As $N \cap H = \{g_e\}$:
+
+	\[
+		\ker(\phi) = \{(g_e, g_e)\}
+	\]
+
+	\item \textbf{Surjectivity:} As $G = N \ast H$, every element $g \in G$ can be expressed as:
+
+	\[
+		g = n \ast h = \phi(n, h)
+	\]
+
+	Where $n \in N$ and $h \in H$.
+\end{itemize}
+
+Hence, $\phi$ is an isomorphism and:
+
+\[
+	\boxed{G \cong N \rtimes_\varphi H}
+\]
+
+This situation is called the interior semidirect product of $N$ and $H$.
+
+% Author: Álvaro Fernández Barrero
+% Date: 2027-01-02
+\subsubsection{Dihedral groups as semidirect products}
+
+Let $(\mathbb{Z}/n\mathbb{Z}, +, [0]_n)$ and $(\mathbb{Z}/2\mathbb{Z}, +, [0]_2)$ be two cyclic groups, where $n \geqslant 3$. Consider a homomorphism:
+
+\[
+	\varphi :
+	\mathbb{Z}/2\mathbb{Z}
+	\to \Aut(\mathbb{Z}/n\mathbb{Z})
+\]
+
+Such that:
+
+\[
+	\varphi_{[0]_2}([k]_n) = [k]_n
+	\hspace{4em}
+	\varphi_{[1]_2}([k]_n) = [-k]_n
+\]
+
+Notice that $\varphi_{[1]_2}$ is an automorphism and:
+
+\[
+	\varphi_{[1]_2} \circ \varphi_{[1]_2}
+	= \varphi_{[0]_2}
+\]
+
+Therefore, $\varphi$ is indeed a homomorphism.
+
+We define the dihedral group $D_{2n}$ as:
+
+\[
+	D_{2n} :=
+	(\mathbb{Z}/n\mathbb{Z})
+	\rtimes_\varphi
+	(\mathbb{Z}/2\mathbb{Z})
+\]
+
+Its operation can be expressed as:
+
+\[
+	([a]_n, [b]_2) \diamond ([c]_n, [d]_2)
+	=
+	([a + (-1)^b c]_n, [b + d]_2)
+\]
+
+Let $r = ([1]_n, [0]_2)$ and $s = ([0]_n, [1]_2)$. Then:
+
+\[
+	r^n = ([0]_n, [0]_2)
+	\hspace{4em}
+	s^2 = ([0]_n, [0]_2)
+\]
+
+Furthermore:
+
+\[
+	\begin{aligned}
+		s \diamond r \diamond s^{-1}
+		& = ([0]_n, [1]_2)
+		\diamond ([1]_n, [0]_2)
+		\diamond ([0]_n, [1]_2)
+		\\
+		& = ([-1]_n, [1]_2)
+		\diamond ([0]_n, [1]_2)
+		\\
+		& = ([-1]_n, [0]_2)
+		\\
+		& = r^{-1}
+	\end{aligned}
+\]
+
+Therefore, $D_{2n}$ is generated by two elements $r$ and $s$ that satisfy:
+
+\[
+	r^n = s^2 = e
+	\hspace{4em}
+	s \diamond r \diamond s^{-1} = r^{-1}
+\]
+
+Where $e = ([0]_n, [0]_2)$.
+
+Geometrically, $r$ represents a rotation of a regular polygon of $n$ sides by an angle of $2\pi/n$, whereas $s$ represents a reflection of the polygon.
